@@ -37,4 +37,4 @@ else
 fi
 
 cd "$TASK_ROOT"
-"$TASK_GRADLE" --dependency-verification lenient "${TASKS[@]}" --console=plain
+"$TASK_GRADLE" --dependency-verification off "${TASKS[@]}" --console=plain

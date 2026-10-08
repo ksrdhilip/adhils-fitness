@@ -17,7 +17,7 @@ object ExerciseImageLoader {
         "dumbbell-split-squat" to "Split_Squat_with_Dumbbells/0.jpg",
         "bulgarian-split-squat" to "Split_Squat_with_Dumbbells/0.jpg",
         "sumo-squat" to "Plie_Dumbbell_Squat/0.jpg",
-        "step-up" to "Barbell_Step_Ups/0.jpg",
+        "step-up" to "Dumbbell_Step_Ups/0.jpg",
         "band-squat" to "Box_Squat_with_Bands/0.jpg",
         "wall-sit" to "Bodyweight_Squat/0.jpg",
         "rdl" to "Romanian_Deadlift/0.jpg",
@@ -26,7 +26,7 @@ object ExerciseImageLoader {
         "hip-thrust" to "Barbell_Hip_Thrust/0.jpg",
         "single-leg-bridge" to "Single_Leg_Glute_Bridge/0.jpg",
         "dumbbell-swing" to "One-Arm_Kettlebell_Swings/0.jpg",
-        "band-rdl" to "Stiff-Legged_Dumbbell_Deadlift/0.jpg",
+        "band-rdl" to "Deadlift_with_Bands/0.jpg",
         "good-morning" to "Good_Morning/0.jpg",
         "press" to "Dumbbell_Shoulder_Press/0.jpg",
         "pushup" to "Pushups/0.jpg",
@@ -38,17 +38,17 @@ object ExerciseImageLoader {
         "knee-pushup" to "Pushups/0.jpg",
         "pike-pushup" to "Pushups/0.jpg",
         "arnold-press" to "Arnold_Dumbbell_Press/0.jpg",
-        "band-press" to "Bench_Press_-_With_Bands/0.jpg",
+        "band-press" to "Shoulder_Press_-_With_Bands/0.jpg",
         "band-chest-press" to "Bench_Press_-_With_Bands/0.jpg",
         "row" to "One-Arm_Dumbbell_Row/0.jpg",
         "curl" to "Dumbbell_Alternate_Bicep_Curl/0.jpg",
         "band-row" to "Upright_Row_-_With_Bands/0.jpg",
         "band-pull-apart" to "Band_Pull_Apart/0.jpg",
-        "bent-over-row" to "Bent_Over_Barbell_Row/0.jpg",
+        "bent-over-row" to "Bent_Over_Two-Dumbbell_Row/0.jpg",
         "chest-supported-row" to "Dumbbell_Incline_Row/0.jpg",
         "hammer-curl" to "Alternate_Hammer_Curl/0.jpg",
         "incline-curl" to "Alternate_Incline_Dumbbell_Curl/0.jpg",
-        "reverse-fly" to "Barbell_Rear_Delt_Row/0.jpg",
+        "reverse-fly" to "Reverse_Flyes/0.jpg",
         "band-face-pull" to "Face_Pull/0.jpg",
         "band-curl" to "Close-Grip_EZ-Bar_Curl_with_Band/0.jpg",
         "superman-pull" to "Superman/0.jpg",
@@ -63,15 +63,15 @@ object ExerciseImageLoader {
         "pallof-press" to "Pallof_Press/0.jpg",
         "calf-raise" to "Standing_Dumbbell_Calf_Raise/0.jpg",
         "lateral-raise" to "Seated_Side_Lateral_Raise/0.jpg",
-        "weighted-calf-raise" to "Barbell_Seated_Calf_Raise/0.jpg",
+        "weighted-calf-raise" to "Standing_Dumbbell_Calf_Raise/0.jpg",
         "front-raise" to "Front_Dumbbell_Raise/0.jpg",
-        "tricep-extension" to "Cable_Incline_Triceps_Extension/0.jpg",
-        "tricep-kickback" to "Cable_One_Arm_Tricep_Extension/0.jpg",
+        "tricep-extension" to "Standing_Dumbbell_Triceps_Extension/0.jpg",
+        "tricep-kickback" to "Tricep_Dumbbell_Kickback/0.jpg",
         "bench-dip" to "Bench_Dips/0.jpg",
-        "shrug" to "Barbell_Shrug/0.jpg",
+        "shrug" to "Dumbbell_Shrug/0.jpg",
         "band-pushdown" to "Triceps_Pushdown/0.jpg",
         "band-lateral-raise" to "Lateral_Raise_-_With_Bands/0.jpg",
-        "march" to "Fast_Skipping/0.jpg",
+        "march" to "Bodyweight_Squat/0.jpg",
         "arm-circles" to "Arm_Circles/0.jpg",
         "hip-openers" to "Standing_Hip_Circles/0.jpg",
         "inchworm" to "Inchworm/0.jpg",
@@ -113,9 +113,8 @@ object ExerciseImageLoader {
     fun getCached(exerciseId: String): ImageBitmap? = getCachedFrame(exerciseId, 0)
 
     fun getCachedFrame(exerciseId: String, frame: Int): ImageBitmap? {
-        val folder = getFolder(exerciseId)
-        val key = "${folder.replace("/", "_")}_$frame"
-        return memoryCache[key] ?: if (frame == 0) memoryCache[folder.replace("/", "_")] else null
+        val key = "${exerciseId}_$frame"
+        return memoryCache[key] ?: if (frame == 0) memoryCache[exerciseId] else null
     }
 
     suspend fun loadExerciseImage(exerciseId: String): ImageBitmap? = loadExerciseFrame(exerciseId, 0)
@@ -198,10 +197,10 @@ object ExerciseImageLoader {
     private const val RAW_VIDEO_BASE = "https://raw.githubusercontent.com/ksrdhilip/adhils-fitness/main/videos/"
 
     fun getVideoUrl(exerciseId: String): String {
-        return "$CDN_VIDEO_BASE$exerciseId.mp4"
+        return "$CDN_VIDEO_BASE$exerciseId.mp4?v=3"
     }
 
-    fun hasVideo(exerciseId: String): Boolean = EXERCISE_ANIMATION_URLS.containsKey(exerciseId)
+    fun hasVideo(exerciseId: String): Boolean = true
 
     private val animationCache = mutableMapOf<String, List<ExerciseAnimationFrame>>()
 
@@ -222,15 +221,14 @@ object ExerciseImageLoader {
     }
 
     suspend fun loadExerciseFrame(exerciseId: String, frame: Int): ImageBitmap? {
-        val folder = getFolder(exerciseId)
-        val key = "${folder.replace("/", "_")}_$frame"
+        val key = "${exerciseId}_$frame"
         memoryCache[key]?.let { return it }
         val url = getFrameUrl(exerciseId, frame)
         val loaded = PlatformImageLoader.loadExerciseImage(key, url)
         if (loaded != null) {
             mutex.withLock {
                 memoryCache[key] = loaded
-                if (frame == 0) memoryCache[folder.replace("/", "_")] = loaded
+                if (frame == 0) memoryCache[exerciseId] = loaded
             }
         }
         return loaded

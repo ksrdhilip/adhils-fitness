@@ -17,23 +17,23 @@ EXERCISE_MAPPING = {
     'arm-circles': 'Arm_Circles',
     'arnold-press': 'Arnold_Dumbbell_Press',
     'band-chest-press': 'Bench_Press_-_With_Bands',
-    'band-curl': 'Close-Grip_EZ-Bar_Curl_with_Band',
+    'band-curl': 'SPECIAL_BAND_CURL',
     'band-face-pull': 'Face_Pull',
     'band-lateral-raise': 'Lateral_Raise_-_With_Bands',
-    'band-press': 'Bench_Press_-_With_Bands',
+    'band-press': 'Shoulder_Press_-_With_Bands',
     'band-pull-apart': 'Band_Pull_Apart',
     'band-pushdown': 'Triceps_Pushdown',
-    'band-rdl': 'Stiff-Legged_Dumbbell_Deadlift',
+    'band-rdl': 'Deadlift_with_Bands',
     'band-row': 'Upright_Row_-_With_Bands',
     'band-squat': 'Box_Squat_with_Bands',
     'bench-dip': 'Bench_Dips',
     'bench-press': 'Dumbbell_Bench_Press',
-    'bent-over-row': 'Bent_Over_Barbell_Row',
+    'bent-over-row': 'Bent_Over_Two-Dumbbell_Row',
     'bird-dog': 'Superman',
     'bodyweight-squat': 'Bodyweight_Squat',
     'bridge': 'Barbell_Glute_Bridge',
     'bulgarian-split-squat': 'Split_Squat_with_Dumbbells',
-    'calf-raise': 'Standing_Dumbbell_Calf_Raise',
+    'calf-raise': 'SPECIAL_CALF_RAISE',
     'cat-cow': 'Cat_Stretch',
     'chest-supported-row': 'Dumbbell_Incline_Row',
     'childs-pose': 'Childs_Pose',
@@ -55,7 +55,7 @@ EXERCISE_MAPPING = {
     'incline-pushup': 'Incline_Push-Up',
     'knee-pushup': 'Pushups',
     'lateral-raise': 'Seated_Side_Lateral_Raise',
-    'march': 'Fast_Skipping',
+    'march': 'SPECIAL_MARCH',
     'mountain-climber': 'Mountain_Climbers',
     'pallof-press': 'Pallof_Press',
     'pike-pushup': 'Pushups',
@@ -63,28 +63,30 @@ EXERCISE_MAPPING = {
     'press': 'Dumbbell_Shoulder_Press',
     'pushup': 'Pushups',
     'rdl': 'Romanian_Deadlift',
-    'reverse-fly': 'Barbell_Rear_Delt_Row',
+    'reverse-fly': 'Reverse_Flyes',
     'reverse-lunge': 'Dumbbell_Rear_Lunge',
     'row': 'One-Arm_Dumbbell_Row',
     'russian-twist': 'Russian_Twist',
-    'shrug': 'Barbell_Shrug',
+    'shrug': 'Dumbbell_Shrug',
     'side-plank': 'Push_Up_to_Side_Plank',
     'single-leg-bridge': 'Single_Leg_Glute_Bridge',
     'single-leg-rdl': 'Stiff-Legged_Dumbbell_Deadlift',
-    'step-up': 'Barbell_Step_Ups',
+    'step-up': 'Dumbbell_Step_Ups',
     'suitcase-hold': 'Farmers_Walk',
     'sumo-squat': 'Plie_Dumbbell_Squat',
     'superman-pull': 'Superman',
     'thoracic-rotation': 'Worlds_Greatest_Stretch',
-    'tricep-extension': 'Cable_Incline_Triceps_Extension',
-    'tricep-kickback': 'Cable_One_Arm_Tricep_Extension',
+    'tricep-extension': 'Standing_Dumbbell_Triceps_Extension',
+    'tricep-kickback': 'Tricep_Dumbbell_Kickback',
     'wall-pushup': 'Pushups',
     'wall-sit': 'Bodyweight_Squat',
-    'weighted-calf-raise': 'Barbell_Seated_Calf_Raise',
+    'weighted-calf-raise': 'Standing_Dumbbell_Calf_Raise',
     'worlds-greatest-stretch': 'Worlds_Greatest_Stretch'
 }
 
 BASE_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
+THUMBS_DIR = os.path.join(VIDEOS_DIR, "thumbs")
+os.makedirs(THUMBS_DIR, exist_ok=True)
 
 def download_frame(folder, frame_idx):
     local_path = os.path.join(CACHE_DIR, f"{folder}_{frame_idx}.jpg")
@@ -99,10 +101,37 @@ def download_frame(folder, frame_idx):
 def generate_video(ex_id):
     folder = EXERCISE_MAPPING[ex_id]
     output_mp4 = os.path.join(VIDEOS_DIR, f"{ex_id}.mp4")
+    thumb0 = os.path.join(THUMBS_DIR, f"{ex_id}_0.jpg")
+    thumb1 = os.path.join(THUMBS_DIR, f"{ex_id}_1.jpg")
     
     try:
+        if folder == 'SPECIAL_MARCH':
+            src = "/tmp/test_march.mp4"
+            subprocess.run(["cp", src, output_mp4], check=True)
+            subprocess.run(["ffmpeg", "-y", "-i", output_mp4, "-ss", "00:00:00.5", "-vframes", "1", thumb0], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            subprocess.run(["ffmpeg", "-y", "-i", output_mp4, "-ss", "00:00:01.5", "-vframes", "1", thumb1], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            return f"[OK] {ex_id} -> Live Marching Video ({os.path.getsize(output_mp4)/1024:.1f} KB)"
+
+        if folder == 'SPECIAL_CALF_RAISE':
+            src = "/tmp/test_calf_raise.mp4"
+            subprocess.run(["cp", src, output_mp4], check=True)
+            subprocess.run(["ffmpeg", "-y", "-i", output_mp4, "-ss", "00:00:00.2", "-vframes", "1", thumb0], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            subprocess.run(["ffmpeg", "-y", "-i", output_mp4, "-ss", "00:00:01.5", "-vframes", "1", thumb1], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            return f"[OK] {ex_id} -> Live Bodyweight Calf Raise ({os.path.getsize(output_mp4)/1024:.1f} KB)"
+
+        if folder == 'SPECIAL_BAND_CURL':
+            src = "/tmp/test_band_curl.mp4"
+            subprocess.run(["cp", src, output_mp4], check=True)
+            subprocess.run(["ffmpeg", "-y", "-i", output_mp4, "-ss", "00:00:00.2", "-vframes", "1", thumb0], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            subprocess.run(["ffmpeg", "-y", "-i", output_mp4, "-ss", "00:00:01.5", "-vframes", "1", thumb1], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            return f"[OK] {ex_id} -> Live Band Bicep Curl ({os.path.getsize(output_mp4)/1024:.1f} KB)"
+
         f0 = download_frame(folder, 0)
         f1 = download_frame(folder, 1)
+
+        # Copy frames to thumbs
+        subprocess.run(["cp", f0, thumb0], check=True)
+        subprocess.run(["cp", f1, thumb1], check=True)
         
         # Build 3.2s ping-pong seamless loop MP4 with 720x480 dark bg
         cmd = [
@@ -145,3 +174,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

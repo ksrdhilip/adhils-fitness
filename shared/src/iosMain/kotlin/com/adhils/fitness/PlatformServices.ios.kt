@@ -195,6 +195,41 @@ actual object PlatformImageLoader {
     @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
     actual suspend fun loadExerciseImage(exerciseId: String, url: String): androidx.compose.ui.graphics.ImageBitmap? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
         val fileManager = NSFileManager.defaultManager
+        val exIdClean = exerciseId.substringBefore("_")
+        val frameIdx = if (exerciseId.contains("_")) exerciseId.substringAfterLast("_") else "0"
+
+        // 1. Check main bundle for pre-rendered real human thumbnail
+        val bundleThumb = NSBundle.mainBundle.resourcePath?.let { "$it/videos/thumbs/${exIdClean}_$frameIdx.jpg" }
+            ?: NSBundle.mainBundle.resourcePath?.let { "$it/videos/thumbs/$exerciseId.jpg" }
+            ?: NSBundle.mainBundle.pathForResource("${exIdClean}_$frameIdx", "jpg", "videos/thumbs")
+        val bundleData = bundleThumb?.let { path ->
+            if (fileManager.fileExistsAtPath(path)) NSData.create(contentsOfFile = path) else null
+        }
+        if (bundleData != null && bundleData.length > 0u) {
+            val bytes = ByteArray(bundleData.length.toInt())
+            bytes.usePinned { pinned ->
+                memcpy(pinned.addressOf(0), bundleData.bytes, bundleData.length)
+            }
+            try {
+                return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
+            } catch (_: Throwable) {}
+        }
+
+        // 2. Check simulator workspace path
+        val workspaceThumb = "/Users/dhiliprajendran/Workspace/adhils-fitness/videos/thumbs/${exIdClean}_$frameIdx.jpg"
+        if (fileManager.fileExistsAtPath(workspaceThumb)) {
+            val data = NSData.create(contentsOfFile = workspaceThumb)
+            if (data != null && data.length > 0u) {
+                val bytes = ByteArray(data.length.toInt())
+                bytes.usePinned { pinned ->
+                    memcpy(pinned.addressOf(0), data.bytes, data.length)
+                }
+                try {
+                    return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
+                } catch (_: Throwable) {}
+            }
+        }
+
         val urls = fileManager.URLsForDirectory(NSCachesDirectory, NSUserDomainMask)
         val cacheDir = (urls.firstOrNull() as? NSURL)?.URLByAppendingPathComponent("exercise_thumbs")
         if (cacheDir != null && cacheDir.path != null) {
@@ -901,6 +936,10 @@ private class IOSLoopingVideoView : UIView(frame = platform.CoreGraphics.CGRectZ
     }
 
     private fun resolveVideoUrl(rawUrl: String): NSURL {
+        val fileManager = NSFileManager.defaultManager
+        val filename = rawUrl.substringAfterLast("/").substringBefore("?")
+        val baseName = filename.removeSuffix(".mp4")
+
         // 1. Direct local file path
         if (rawUrl.startsWith("/")) {
             return NSURL.fileURLWithPath(rawUrl)
@@ -910,17 +949,30 @@ private class IOSLoopingVideoView : UIView(frame = platform.CoreGraphics.CGRectZ
             return NSURL.fileURLWithPath(path)
         }
 
-        // 2. Check simulator workspace path if running in development
-        val filename = rawUrl.substringAfterLast("/")
+        // Cache directory reference for validation & cleanup
+        val cacheUrls = fileManager.URLsForDirectory(NSCachesDirectory, NSUserDomainMask)
+        val cacheDir = (cacheUrls.firstOrNull() as? NSURL)?.path?.let { "$it/exercise_videos" }
+
+        // 2. Check main app bundle (embedded inside iOS app target for 100% offline playback)
+        val bundlePath = NSBundle.mainBundle.pathForResource(baseName, "mp4")
+            ?: NSBundle.mainBundle.pathForResource(baseName, "mp4", "videos")
+            ?: NSBundle.mainBundle.resourcePath?.let { "$it/videos/$filename" }
+            ?: NSBundle.mainBundle.resourcePath?.let { "$it/$filename" }
+        if (bundlePath != null && fileManager.fileExistsAtPath(bundlePath)) {
+            // Bundle video is present: purge any stale legacy cached file so device stays pristine
+            if (cacheDir != null && fileManager.fileExistsAtPath("$cacheDir/$filename")) {
+                try { fileManager.removeItemAtPath("$cacheDir/$filename", null) } catch (_: Throwable) {}
+            }
+            return NSURL.fileURLWithPath(bundlePath)
+        }
+
+        // 3. Check simulator workspace path if running in development
         val workspaceLocal = "/Users/dhiliprajendran/Workspace/adhils-fitness/videos/$filename"
-        if (NSFileManager.defaultManager.fileExistsAtPath(workspaceLocal)) {
+        if (fileManager.fileExistsAtPath(workspaceLocal)) {
             return NSURL.fileURLWithPath(workspaceLocal)
         }
 
-        // 3. Check local app cache: Caches/exercise_videos/$filename
-        val fileManager = NSFileManager.defaultManager
-        val cacheUrls = fileManager.URLsForDirectory(NSCachesDirectory, NSUserDomainMask)
-        val cacheDir = (cacheUrls.firstOrNull() as? NSURL)?.path?.let { "$it/exercise_videos" }
+        // 4. Check local app cache: Caches/exercise_videos/$filename
         if (cacheDir != null) {
             val cachedFilePath = "$cacheDir/$filename"
             if (fileManager.fileExistsAtPath(cachedFilePath)) {

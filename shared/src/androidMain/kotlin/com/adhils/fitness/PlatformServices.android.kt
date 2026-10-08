@@ -115,6 +115,17 @@ actual object PlatformNotification {
 actual object PlatformImageLoader {
     actual suspend fun loadExerciseImage(exerciseId: String, url: String): androidx.compose.ui.graphics.ImageBitmap? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         val context = PlatformStorage.appContext
+
+        // Check bundled assets first
+        if (context != null) {
+            try {
+                context.assets.open("videos/thumbs/$exerciseId.jpg").use { input ->
+                    val bitmap = android.graphics.BitmapFactory.decodeStream(input)
+                    if (bitmap != null) return@withContext bitmap.asImageBitmap()
+                }
+            } catch (_: Exception) {}
+        }
+
         val baseDir = context?.cacheDir ?: PlatformStorage.storageDir ?: context?.filesDir
         val cacheDir = if (baseDir != null) File(baseDir, "exercise_thumbs").apply { mkdirs() } else null
         val diskFile = if (cacheDir != null) File(cacheDir, "$exerciseId.jpg") else null
@@ -281,13 +292,29 @@ actual fun PlatformVideoPlayer(
     }
 
     androidx.compose.runtime.LaunchedEffect(videoUrl) {
-        val fileName = videoUrl.substringAfterLast("/")
+        val fileName = videoUrl.substringAfterLast("/").substringBefore("?")
         val cacheDir = java.io.File(context.cacheDir, "exercise_videos")
         val localFile = java.io.File(cacheDir, fileName)
-        if (localFile.exists() && localFile.length() > 0) {
-            activePath = localFile.absolutePath
-        } else if (videoUrl.startsWith("http://") || videoUrl.startsWith("https://")) {
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            // 1. Try unpacking from bundled assets
+            try {
+                context.assets.open("videos/$fileName").use { input ->
+                    val assetLength = input.available().toLong()
+                    if (!localFile.exists() || localFile.length() != assetLength) {
+                        cacheDir.mkdirs()
+                        val tempFile = java.io.File(cacheDir, "$fileName.tmp")
+                        tempFile.outputStream().use { output -> input.copyTo(output) }
+                        tempFile.renameTo(localFile)
+                    }
+                }
+            } catch (_: Exception) {}
+
+            // 2. If available locally on disk, use it
+            if (localFile.exists() && localFile.length() > 0) {
+                activePath = localFile.absolutePath
+            } else if (videoUrl.startsWith("http://") || videoUrl.startsWith("https://")) {
+                // 3. Fallback download
                 try {
                     cacheDir.mkdirs()
                     val connection = java.net.URL(videoUrl).openConnection()
