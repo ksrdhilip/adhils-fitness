@@ -158,6 +158,26 @@ object ExerciseImageManager {
         val cachedMem = memoryCache[exerciseId]
         if (cachedMem != null) return@withContext cachedMem
 
+        // 1. Check bundled assets first for instant offline thumbnail
+        val exIdClean = exerciseId.substringBefore("_")
+        val frameIdx = if (exerciseId.contains("_")) exerciseId.substringAfterLast("_") else "0"
+        val assetCandidates = listOf(
+            "videos/thumbs/${exIdClean}_$frameIdx.jpg",
+            "videos/thumbs/$exerciseId.jpg",
+            "videos/thumbs/${exIdClean}_0.jpg"
+        )
+        for (assetPath in assetCandidates) {
+            try {
+                context.assets.open(assetPath).use { input ->
+                    val bitmap = BitmapFactory.decodeStream(input)
+                    if (bitmap != null) {
+                        memoryCache[exerciseId] = bitmap
+                        return@withContext bitmap
+                    }
+                }
+            } catch (_: Exception) {}
+        }
+
         val cacheDir = File(context.cacheDir, "exercise_thumbs").apply { mkdirs() }
         val diskFile = File(cacheDir, "$exerciseId.jpg")
 

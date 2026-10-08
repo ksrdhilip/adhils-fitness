@@ -118,12 +118,21 @@ actual object PlatformImageLoader {
 
         // Check bundled assets first
         if (context != null) {
-            try {
-                context.assets.open("videos/thumbs/$exerciseId.jpg").use { input ->
-                    val bitmap = android.graphics.BitmapFactory.decodeStream(input)
-                    if (bitmap != null) return@withContext bitmap.asImageBitmap()
-                }
-            } catch (_: Exception) {}
+            val exIdClean = exerciseId.substringBefore("_")
+            val frameIdx = if (exerciseId.contains("_")) exerciseId.substringAfterLast("_") else "0"
+            val assetCandidates = listOf(
+                "videos/thumbs/${exIdClean}_$frameIdx.jpg",
+                "videos/thumbs/$exerciseId.jpg",
+                "videos/thumbs/${exIdClean}_0.jpg"
+            )
+            for (assetPath in assetCandidates) {
+                try {
+                    context.assets.open(assetPath).use { input ->
+                        val bitmap = android.graphics.BitmapFactory.decodeStream(input)
+                        if (bitmap != null) return@withContext bitmap.asImageBitmap()
+                    }
+                } catch (_: Exception) {}
+            }
         }
 
         val baseDir = context?.cacheDir ?: PlatformStorage.storageDir ?: context?.filesDir
@@ -287,15 +296,16 @@ actual fun PlatformVideoPlayer(
     contentDescription: String?
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
+    val fileName = videoUrl.substringAfterLast("/").substringBefore("?")
+    val cacheDir = java.io.File(context.cacheDir, "exercise_videos")
+    val localFile = java.io.File(cacheDir, fileName)
+
     var activePath by androidx.compose.runtime.remember(videoUrl) {
-        androidx.compose.runtime.mutableStateOf<String?>(null)
+        val initialPath = if (localFile.exists() && localFile.length() > 0) localFile.absolutePath else null
+        androidx.compose.runtime.mutableStateOf<String?>(initialPath)
     }
 
     androidx.compose.runtime.LaunchedEffect(videoUrl) {
-        val fileName = videoUrl.substringAfterLast("/").substringBefore("?")
-        val cacheDir = java.io.File(context.cacheDir, "exercise_videos")
-        val localFile = java.io.File(cacheDir, fileName)
-
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             // 1. Try unpacking from bundled assets
             try {
@@ -349,6 +359,7 @@ actual fun PlatformVideoPlayer(
         factory = { ctx ->
             android.widget.VideoView(ctx).apply {
                 setBackgroundColor(android.graphics.Color.parseColor("#14151C"))
+                tag = uriToPlay
                 setVideoURI(uriToPlay)
                 setOnPreparedListener { mp ->
                     mp.isLooping = true
@@ -373,6 +384,10 @@ actual fun PlatformVideoPlayer(
             }
         },
         update = { videoView ->
+            if (videoView.tag != uriToPlay) {
+                videoView.tag = uriToPlay
+                videoView.setVideoURI(uriToPlay)
+            }
             if (isPlaying) {
                 if (!videoView.isPlaying) {
                     videoView.start()
