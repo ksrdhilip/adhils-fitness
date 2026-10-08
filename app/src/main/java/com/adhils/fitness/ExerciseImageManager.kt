@@ -145,13 +145,7 @@ object ExerciseImageManager {
     )
 
     fun getImageUrl(exerciseId: String): String {
-        val relPath = EXERCISE_IMAGE_PATHS[exerciseId]
-            ?: runCatching {
-                val e = Catalog.get(exerciseId)
-                PATTERN_FALLBACKS[e.pattern]
-            }.getOrNull()
-            ?: "Pushups/0.jpg"
-        return BASE_URL + relPath
+        return "https://raw.githubusercontent.com/ksrdhilip/adhils-fitness/main/videos/thumbs/${exerciseId}_0.jpg"
     }
 
     suspend fun loadExerciseBitmap(context: Context, exerciseId: String): Bitmap? = withContext(Dispatchers.IO) {

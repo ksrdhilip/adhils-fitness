@@ -1,8 +1,15 @@
 package com.adhils.fitness
 
 import android.content.Context
+import android.graphics.Matrix
+import android.graphics.SurfaceTexture
 import android.media.AudioManager
+import android.media.MediaPlayer
 import android.media.ToneGenerator
+import android.os.Build
+import android.view.Surface
+import android.view.TextureView
+import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
@@ -287,6 +294,198 @@ actual fun PlatformWebView(
     )
 }
 
+class AndroidLoopingVideoView(context: Context) : FrameLayout(context), TextureView.SurfaceTextureListener {
+    private val textureView = TextureView(context)
+    private var mediaPlayer: MediaPlayer? = null
+    private var surface: Surface? = null
+    private var isSurfaceAvailable = false
+    private var videoWidth = 0
+    private var videoHeight = 0
+
+    private var currentUrl: String? = null
+    private var isPlayingState = true
+    private var playbackSpeed = 1.0f
+
+    init {
+        setBackgroundColor(android.graphics.Color.parseColor("#14151C"))
+        textureView.surfaceTextureListener = this
+        addView(
+            textureView,
+            LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+        )
+    }
+
+    override fun onSurfaceTextureAvailable(surfaceTexture: SurfaceTexture, width: Int, height: Int) {
+        surface = Surface(surfaceTexture)
+        isSurfaceAvailable = true
+        mediaPlayer?.setSurface(surface)
+        adjustAspectRatio(width, height)
+        if (mediaPlayer != null && isPlayingState) {
+            try { mediaPlayer?.start() } catch (_: Throwable) {}
+        }
+    }
+
+    override fun onSurfaceTextureSizeChanged(surfaceTexture: SurfaceTexture, width: Int, height: Int) {
+        adjustAspectRatio(width, height)
+    }
+
+    override fun onSurfaceTextureDestroyed(surfaceTexture: SurfaceTexture): Boolean {
+        isSurfaceAvailable = false
+        mediaPlayer?.setSurface(null)
+        surface?.release()
+        surface = null
+        return true
+    }
+
+    override fun onSurfaceTextureUpdated(surfaceTexture: SurfaceTexture) {}
+
+    fun setVideoSource(url: String, isPlaying: Boolean, speed: Float) {
+        isPlayingState = isPlaying
+        playbackSpeed = speed
+
+        if (currentUrl == url && mediaPlayer != null) {
+            updatePlayback()
+            return
+        }
+        currentUrl = url
+        initMediaPlayer(url)
+    }
+
+    private fun initMediaPlayer(url: String) {
+        cleanupPlayer()
+
+        val mp = MediaPlayer()
+        mediaPlayer = mp
+        mp.isLooping = true
+        mp.setVolume(0f, 0f)
+
+        try {
+            val fileName = url.substringAfterLast("/").substringBefore("?")
+            var dataSourceSet = false
+
+            // 1. Try playing directly from APK assets via AssetFileDescriptor (instant, 0 disk I/O)
+            try {
+                val afd = context.assets.openFd("videos/$fileName")
+                mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+                dataSourceSet = true
+            } catch (_: Throwable) {}
+
+            // 2. Try playing from local file or cache
+            if (!dataSourceSet) {
+                val cacheDir = File(context.cacheDir, "exercise_videos")
+                val localFile = File(cacheDir, fileName)
+                if (localFile.exists() && localFile.length() > 0) {
+                    mp.setDataSource(localFile.absolutePath)
+                    dataSourceSet = true
+                } else if (url.startsWith("/")) {
+                    mp.setDataSource(url)
+                    dataSourceSet = true
+                }
+            }
+
+            // 3. Unpack asset to cache if openFd wasn't possible (e.g. compressed asset)
+            if (!dataSourceSet) {
+                try {
+                    val cacheDir = File(context.cacheDir, "exercise_videos").apply { mkdirs() }
+                    val localFile = File(cacheDir, fileName)
+                    context.assets.open("videos/$fileName").use { input ->
+                        localFile.outputStream().use { output -> input.copyTo(output) }
+                    }
+                    if (localFile.exists() && localFile.length() > 0) {
+                        mp.setDataSource(localFile.absolutePath)
+                        dataSourceSet = true
+                    }
+                } catch (_: Throwable) {}
+            }
+
+            // 4. Fallback: remote URL
+            if (!dataSourceSet) {
+                mp.setDataSource(context, android.net.Uri.parse(url))
+            }
+
+            mp.setOnVideoSizeChangedListener { _, w, h ->
+                videoWidth = w
+                videoHeight = h
+                if (width > 0 && height > 0) {
+                    adjustAspectRatio(width, height)
+                }
+            }
+
+            mp.setOnPreparedListener { player ->
+                if (isSurfaceAvailable && surface != null) {
+                    player.setSurface(surface)
+                }
+                updatePlayback()
+            }
+
+            mp.setOnErrorListener { _, _, _ ->
+                true // suppress error crash
+            }
+
+            mp.prepareAsync()
+        } catch (_: Throwable) {
+            cleanupPlayer()
+        }
+    }
+
+    private fun updatePlayback() {
+        val mp = mediaPlayer ?: return
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                val params = mp.playbackParams
+                params.speed = playbackSpeed
+                mp.playbackParams = params
+            }
+            if (isPlayingState) {
+                mp.start()
+            } else {
+                mp.pause()
+            }
+        } catch (_: Throwable) {}
+    }
+
+    private fun adjustAspectRatio(viewWidth: Int, viewHeight: Int) {
+        if (videoWidth == 0 || videoHeight == 0 || viewWidth == 0 || viewHeight == 0) return
+
+        val viewRatio = viewWidth.toFloat() / viewHeight
+        val videoRatio = videoWidth.toFloat() / videoHeight
+
+        val scaleX: Float
+        val scaleY: Float
+
+        if (viewRatio > videoRatio) {
+            scaleX = videoRatio / viewRatio
+            scaleY = 1.0f
+        } else {
+            scaleX = 1.0f
+            scaleY = viewRatio / videoRatio
+        }
+
+        val pivotX = viewWidth / 2f
+        val pivotY = viewHeight / 2f
+
+        val matrix = Matrix()
+        matrix.setScale(scaleX, scaleY, pivotX, pivotY)
+        textureView.setTransform(matrix)
+    }
+
+    fun cleanup() {
+        cleanupPlayer()
+        surface?.release()
+        surface = null
+    }
+
+    private fun cleanupPlayer() {
+        try {
+            mediaPlayer?.stop()
+            mediaPlayer?.reset()
+            mediaPlayer?.release()
+        } catch (_: Throwable) {}
+        mediaPlayer = null
+    }
+}
+
 @Composable
 actual fun PlatformVideoPlayer(
     videoUrl: String,
@@ -295,111 +494,17 @@ actual fun PlatformVideoPlayer(
     speed: Float,
     contentDescription: String?
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val fileName = videoUrl.substringAfterLast("/").substringBefore("?")
-    val cacheDir = java.io.File(context.cacheDir, "exercise_videos")
-    val localFile = java.io.File(cacheDir, fileName)
-
-    var activePath by androidx.compose.runtime.remember(videoUrl) {
-        val initialPath = if (localFile.exists() && localFile.length() > 0) localFile.absolutePath else null
-        androidx.compose.runtime.mutableStateOf<String?>(initialPath)
-    }
-
-    androidx.compose.runtime.LaunchedEffect(videoUrl) {
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            // 1. Try unpacking from bundled assets
-            try {
-                context.assets.open("videos/$fileName").use { input ->
-                    val assetLength = input.available().toLong()
-                    if (!localFile.exists() || localFile.length() != assetLength) {
-                        cacheDir.mkdirs()
-                        val tempFile = java.io.File(cacheDir, "$fileName.tmp")
-                        tempFile.outputStream().use { output -> input.copyTo(output) }
-                        tempFile.renameTo(localFile)
-                    }
-                }
-            } catch (_: Exception) {}
-
-            // 2. If available locally on disk, use it
-            if (localFile.exists() && localFile.length() > 0) {
-                activePath = localFile.absolutePath
-            } else if (videoUrl.startsWith("http://") || videoUrl.startsWith("https://")) {
-                // 3. Fallback download
-                try {
-                    cacheDir.mkdirs()
-                    val connection = java.net.URL(videoUrl).openConnection()
-                    connection.connectTimeout = 8000
-                    connection.readTimeout = 8000
-                    val tempFile = java.io.File(cacheDir, "$fileName.tmp")
-                    connection.getInputStream().use { input ->
-                        tempFile.outputStream().use { output ->
-                            input.copyTo(output)
-                        }
-                    }
-                    if (tempFile.renameTo(localFile)) {
-                        activePath = localFile.absolutePath
-                    }
-                } catch (_: Exception) {}
-            }
-        }
-    }
-
-    val uriToPlay = androidx.compose.runtime.remember(videoUrl, activePath) {
-        val pathStr = activePath
-        if (!pathStr.isNullOrBlank()) {
-            android.net.Uri.fromFile(java.io.File(pathStr))
-        } else if (videoUrl.startsWith("/")) {
-            android.net.Uri.fromFile(java.io.File(videoUrl))
-        } else {
-            android.net.Uri.parse(videoUrl)
-        }
-    }
-
     androidx.compose.ui.viewinterop.AndroidView(
         factory = { ctx ->
-            android.widget.VideoView(ctx).apply {
-                setBackgroundColor(android.graphics.Color.parseColor("#14151C"))
-                tag = uriToPlay
-                setVideoURI(uriToPlay)
-                setOnPreparedListener { mp ->
-                    mp.isLooping = true
-                    mp.setVolume(0f, 0f)
-                    try {
-                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-                            val params = mp.playbackParams
-                            params.speed = speed
-                            mp.playbackParams = params
-                        }
-                    } catch (_: Exception) {}
-                    if (isPlaying) {
-                        start()
-                    } else {
-                        pause()
-                    }
-                }
-                setOnCompletionListener { mp ->
-                    mp.start()
-                }
-                setOnErrorListener { _, _, _ -> true }
+            AndroidLoopingVideoView(ctx).apply {
+                setVideoSource(videoUrl, isPlaying, speed)
             }
         },
-        update = { videoView ->
-            if (videoView.tag != uriToPlay) {
-                videoView.tag = uriToPlay
-                videoView.setVideoURI(uriToPlay)
-            }
-            if (isPlaying) {
-                if (!videoView.isPlaying) {
-                    videoView.start()
-                }
-            } else {
-                if (videoView.isPlaying) {
-                    videoView.pause()
-                }
-            }
+        update = { view ->
+            view.setVideoSource(videoUrl, isPlaying, speed)
         },
-        onRelease = { videoView ->
-            videoView.stopPlayback()
+        onRelease = { view ->
+            view.cleanup()
         },
         modifier = modifier
     )

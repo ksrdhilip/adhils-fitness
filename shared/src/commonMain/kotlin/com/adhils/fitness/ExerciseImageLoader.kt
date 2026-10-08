@@ -105,9 +105,8 @@ object ExerciseImageLoader {
     fun getImageUrl(exerciseId: String): String = getFrameUrl(exerciseId, 0)
 
     fun getFrameUrl(exerciseId: String, frame: Int): String {
-        val folder = getFolder(exerciseId)
         val validFrame = if (frame in 0..1) frame else 0
-        return "$BASE_URL$folder/$validFrame.jpg"
+        return "${RAW_VIDEO_BASE}thumbs/${exerciseId}_$validFrame.jpg"
     }
 
     fun getCached(exerciseId: String): ImageBitmap? = getCachedFrame(exerciseId, 0)
