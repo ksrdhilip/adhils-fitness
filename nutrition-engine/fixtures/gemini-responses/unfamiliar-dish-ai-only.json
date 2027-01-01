@@ -1,0 +1,3 @@
+{"schemaVersion":"1.0","requestId":"fixture-unk-1","mealEntryId":"entry-unk-1","mealName":"Khachapuri",
+ "items":[{"name":"Khachapuri","localName":"ხაჭაპური","cuisine":"georgian","estimatedGrams":200,"confidence":0.55,
+  "nutrition":{"calories":560,"protein":21,"carbs":58,"fat":27},"calorieRange":{"low":480,"high":680}}]}

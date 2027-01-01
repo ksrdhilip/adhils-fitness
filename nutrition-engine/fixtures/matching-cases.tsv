@@ -1,0 +1,120 @@
+# query	preparation	record name pattern, or - for no match	kcal per 100 g
+idli		^idli$	110-160
+இட்லி		^idli$	110-160
+idly		^idli$	110-160
+masala dosa		masala dosa	120-230
+மசாலா தோசை		masala dosa	120-230
+plain dosa		dosa	140-260
+medu vada		vada	200-380
+ven pongal		pongal	90-220
+sambar		sambar	30-110
+coconut chutney		chutney	120-330
+curd rice		curd rice	70-160
+chapathi		chap|roti	230-330
+parotta		parotta	280-420
+chicken 65		65	180-330
+chicken chettinad		chettinad	100-260
+paneer butter masala		paneer	140-320
+mutton biryani		mutton biryani	120-260
+chicken biryani		chicken.*biryani|biryani.*chicken	110-260
+filter coffee		coffee	25-90
+cooked rice		rice	110-150
+rice		rice	110-150
+raw rice		rice	340-380
+brown rice		rice, brown|brown rice	100-180
+basmati rice	cooked	rice	110-150
+grilled chicken	grilled	chicken	130-220
+grilled chicken breast		chicken.*breast	130-190
+chicken breast	grilled	chicken.*breast	130-190
+fried chicken		chicken	200-330
+chicken breast	raw	chicken.*breast	90-180
+boiled egg		egg	130-165
+scrambled eggs		egg	130-220
+omelette		omelet|egg	110-240
+mixed vegetables		vegetable	20-110
+banana		banana	80-110
+apple		apple	45-70
+avocado		avocado	150-180
+broccoli	steamed	broccoli	25-70
+oatmeal		oat	50-120
+greek yogurt		yogurt, greek|greek yogurt	50-140
+whole milk		milk, whole	55-70
+skim milk		milk	30-40
+unsweetened almond milk		almond milk	10-25
+black coffee		coffee	0-5
+green tea		tea	0-5
+orange juice		orange juice	40-55
+coca cola		cola|soft drink	35-50
+diet coke		diet|cola	0-5
+red wine		wine	80-90
+beer		beer	30-50
+olive oil		olive	850-905
+ghee		ghee	860-905
+butter		butter	700-760
+pepperoni pizza		pizza.*pepperoni	230-340
+margherita pizza		pizza	220-300
+spaghetti bolognese		spaghetti|pasta|bolognese	90-200
+spaghetti		spaghetti|pasta	120-190
+cheeseburger		cheeseburger	210-320
+hamburger		hamburger|burger	210-310
+french fries		french fr	220-340
+caesar salad		caesar	70-200
+greek salad		greek salad	50-160
+beef burrito		burrito	140-260
+chicken taco		taco	150-260
+guacamole		guacamole	110-180
+sushi		sushi	90-200
+ramen		ramen	40-150
+pad thai		pad thai	120-220
+thai green curry		curry	60-200
+pho		pho	25-110
+kimchi		kimchi	10-40
+bibimbap		bibimbap	70-180
+fried rice		rice, fried	130-210
+chicken fried rice		rice, fried	130-220
+dumplings		dumpling	100-280
+chicken shawarma		shawarma|gyro	130-280
+falafel		falafel	220-360
+hummus		hummus	160-260
+tabbouleh		tab	70-180
+doner kebab		kebab|doner|gyro	130-290
+paella		paella	90-200
+jollof rice		jollof	110-220
+fish and chips		fish	150-300
+salmon	grilled	salmon	150-280
+steak	grilled	steak|beef	170-300
+shrimp		shrimp	80-250
+tofu		tofu|soybean curd	60-190
+pancakes		pancake	200-330
+waffles		waffle	250-380
+bagel		bagel	240-300
+croissant		croissant	380-430
+toast		bread|toast	240-330
+avocado toast		avocado toast|toast.*avocado	150-290
+chocolate chip cookie		cookie.*chocolate chip	440-520
+vanilla ice cream		ice cream	180-260
+potato chips		potato chips	500-560
+dark chocolate		chocolate	480-620
+almonds		almond	570-640
+peanut butter		peanut butter	570-630
+lentil soup		lentil	40-110
+chicken noodle soup		soup	20-70
+mac and cheese		macaroni	120-380
+feijoada		feijoada	90-220
+water		water	0-1
+米饭		rice	110-150
+ラーメン		ramen	40-150
+불고기		bulgogi	110-280
+شاورما		shawarma|gyro	120-290
+khachapuri		-	
+xyzzy		-	
+balut		-	
+casu marzu		-	
+surströmming		-	
+hákarl		-	
+deep fried mars bar		-	
+pickled herring ice cream		-	
+chocolate covered crickets		-	
+escamoles		-	
+brocoli		broccoli	25-70
+asdf qwer		-	

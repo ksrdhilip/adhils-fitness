@@ -1,0 +1,6 @@
+{"schemaVersion":"1.0","requestId":"fixture-si-1","mealEntryId":"entry-si-1","mealName":"South Indian breakfast","model":"example-model","confidence":0.86,
+ "items":[
+  {"id":"1","name":"Idli","localName":"இட்லி","quantity":{"amount":3,"unit":"piece"},"estimatedGrams":125,"gramsRange":{"low":105,"high":150},"preparation":"steamed","cuisine":"south-indian","confidence":0.95},
+  {"id":"2","name":"Sambar","quantity":{"amount":1,"unit":"katori"},"cuisine":"south-indian","confidence":0.9},
+  {"id":"3","name":"Coconut chutney","estimatedGrams":40,"confidence":0.85},
+  {"id":"4","name":"Filter coffee","quantity":{"amount":0.5,"unit":"tumbler"}}]}

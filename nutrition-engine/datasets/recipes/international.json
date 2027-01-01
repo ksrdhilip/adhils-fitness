@@ -1,0 +1,10518 @@
+[
+ {
+  "id": "chicken-tinga",
+  "name": "Chicken tinga",
+  "cuisine": "mexican",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "tinga de pollo",
+    "lang": "es"
+   },
+   {
+    "text": "tinga",
+    "lang": "es"
+   },
+   {
+    "text": "chipotle shredded chicken",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken breast, raw",
+    "fdc": 171077,
+    "grams": 600
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 400
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 180
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 25
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Dried chilies",
+    "fdc": 169396,
+    "grams": 10,
+    "proxy": "dried ancho pepper"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 780,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 230
+   }
+  ]
+ },
+ {
+  "id": "elote",
+  "name": "Elote (Mexican street corn)",
+  "cuisine": "mexican",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "elote",
+    "lang": "es"
+   },
+   {
+    "text": "elote asado",
+    "lang": "es"
+   },
+   {
+    "text": "esquites",
+    "lang": "es"
+   },
+   {
+    "text": "mexican street corn",
+    "lang": "en"
+   },
+   {
+    "text": "street corn",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Sweet corn",
+    "fdc": 169998,
+    "grams": 560
+   },
+   {
+    "name": "Mayonnaise",
+    "fdc": 2710204,
+    "grams": 50
+   },
+   {
+    "name": "Cotija cheese",
+    "fdc": 170898,
+    "grams": 60
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 20
+   },
+   {
+    "name": "Chili powder",
+    "fdc": 171319,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 640,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 ear without cob",
+    "grams": 160
+   }
+  ]
+ },
+ {
+  "id": "birria",
+  "name": "Birria de res",
+  "cuisine": "mexican",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "birria",
+    "lang": "es"
+   },
+   {
+    "text": "birria de chivo",
+    "lang": "es"
+   },
+   {
+    "text": "beef birria",
+    "lang": "en"
+   },
+   {
+    "text": "birria stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Beef chuck, raw",
+    "fdc": 171231,
+    "grams": 1100
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 900,
+    "water": true
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 250
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Dried guajillo chilies",
+    "fdc": 169396,
+    "grams": 40,
+    "proxy": "dried ancho pepper"
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 20
+   },
+   {
+    "name": "Vinegar",
+    "fdc": 172237,
+    "grams": 30
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 3
+   }
+  ],
+  "cookedYieldGrams": 1600,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl with broth",
+    "grams": 350
+   }
+  ]
+ },
+ {
+  "id": "birria-taco",
+  "name": "Birria tacos",
+  "cuisine": "mexican",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "quesabirria",
+    "lang": "es"
+   },
+   {
+    "text": "quesabirrias",
+    "lang": "es"
+   },
+   {
+    "text": "tacos de birria",
+    "lang": "es"
+   },
+   {
+    "text": "taco de birria",
+    "lang": "es"
+   },
+   {
+    "text": "birria taco",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Corn tortilla",
+    "fdc": 2707823,
+    "grams": 208
+   },
+   {
+    "name": "Beef chuck, raw",
+    "fdc": 171231,
+    "grams": 480
+   },
+   {
+    "name": "Mozzarella",
+    "fdc": 170845,
+    "grams": 120
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 50
+   },
+   {
+    "name": "Cilantro",
+    "fdc": 169997,
+    "grams": 15
+   },
+   {
+    "name": "Dried chilies",
+    "fdc": 169396,
+    "grams": 12,
+    "proxy": "dried ancho pepper"
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 60
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 720,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 taco",
+    "grams": 90
+   }
+  ]
+ },
+ {
+  "id": "chile-verde-pork",
+  "name": "Chile verde with pork",
+  "cuisine": "mexican",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "puerco en salsa verde",
+    "lang": "es"
+   },
+   {
+    "text": "cerdo en salsa verde",
+    "lang": "es"
+   },
+   {
+    "text": "pork chile verde",
+    "lang": "en"
+   },
+   {
+    "text": "pork in green salsa",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork shoulder, raw",
+    "fdc": 167843,
+    "grams": 800
+   },
+   {
+    "name": "Tomatillos",
+    "fdc": 168566,
+    "grams": 600
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Green bell pepper",
+    "fdc": 170427,
+    "grams": 150
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Cilantro",
+    "fdc": 169997,
+    "grams": 20
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1300,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 240
+   }
+  ]
+ },
+ {
+  "id": "spaghetti-carbonara",
+  "name": "Spaghetti carbonara",
+  "cuisine": "italian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "carbonara",
+    "lang": "it"
+   },
+   {
+    "text": "pasta alla carbonara",
+    "lang": "it"
+   },
+   {
+    "text": "spaghetti alla carbonara",
+    "lang": "it"
+   },
+   {
+    "text": "pasta carbonara",
+    "lang": "en"
+   },
+   {
+    "text": "カルボナーラ",
+    "lang": "ja"
+   },
+   {
+    "text": "까르보나라",
+    "lang": "ko"
+   },
+   {
+    "text": "培根蛋面",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pasta, dry",
+    "fdc": 169736,
+    "grams": 360
+   },
+   {
+    "name": "Guanciale",
+    "fdc": 168277,
+    "grams": 150,
+    "proxy": "unprepared bacon"
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 100
+   },
+   {
+    "name": "Egg yolk",
+    "fdc": 172184,
+    "grams": 36
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 80
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 2
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 480,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1060,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 265
+   }
+  ],
+  "notes": "Bacon stands for guanciale; some rendered fat stays in the sauce."
+ },
+ {
+  "id": "mushroom-risotto",
+  "name": "Mushroom risotto",
+  "cuisine": "italian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "risotto ai funghi",
+    "lang": "it"
+   },
+   {
+    "text": "risotto",
+    "lang": "it"
+   },
+   {
+    "text": "creamy risotto",
+    "lang": "en"
+   },
+   {
+    "text": "リゾット",
+    "lang": "ja"
+   },
+   {
+    "text": "버섯 리조또",
+    "lang": "ko"
+   },
+   {
+    "text": "리조또",
+    "lang": "ko"
+   },
+   {
+    "text": "蘑菇烩饭",
+    "lang": "zh"
+   },
+   {
+    "text": "意式烩饭",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 300
+   },
+   {
+    "name": "Mushrooms",
+    "fdc": 169251,
+    "grams": 300
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 950
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 80
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 40
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 15
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 60
+   },
+   {
+    "name": "White wine",
+    "fdc": 174837,
+    "grams": 100
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 1250,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 310
+   }
+  ]
+ },
+ {
+  "id": "risotto-milanese",
+  "name": "Risotto alla milanese",
+  "cuisine": "italian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "risotto allo zafferano",
+    "lang": "it"
+   },
+   {
+    "text": "saffron risotto",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 320
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 1000
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 60
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 60
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 70
+   },
+   {
+    "name": "White wine",
+    "fdc": 174837,
+    "grams": 80
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 1130,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 280
+   }
+  ]
+ },
+ {
+  "id": "pesto-pasta",
+  "name": "Pasta with pesto",
+  "cuisine": "italian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "pasta al pesto",
+    "lang": "it"
+   },
+   {
+    "text": "trofie al pesto",
+    "lang": "it"
+   },
+   {
+    "text": "linguine al pesto",
+    "lang": "it"
+   },
+   {
+    "text": "pesto pasta",
+    "lang": "en"
+   },
+   {
+    "text": "pasta pesto",
+    "lang": "en"
+   },
+   {
+    "text": "spaghetti with pesto",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pasta, dry",
+    "fdc": 169736,
+    "grams": 360
+   },
+   {
+    "name": "Pesto",
+    "fdc": 2710175,
+    "grams": 150
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 20
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 520,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1000,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "id": "aglio-e-olio",
+  "name": "Spaghetti aglio e olio",
+  "cuisine": "italian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "aglio e olio",
+    "lang": "it"
+   },
+   {
+    "text": "spaghetti aglio olio e peperoncino",
+    "lang": "it"
+   },
+   {
+    "text": "garlic and oil spaghetti",
+    "lang": "en"
+   },
+   {
+    "text": "ペペロンチーノ",
+    "lang": "ja"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pasta, dry",
+    "fdc": 169736,
+    "grams": 360
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 70
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 24
+   },
+   {
+    "name": "Parsley",
+    "fdc": 170416,
+    "grams": 10
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 5
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 500,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 920,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 230
+   }
+  ]
+ },
+ {
+  "id": "caprese-salad",
+  "name": "Caprese salad",
+  "cuisine": "italian",
+  "category": "salad",
+  "state": "raw",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "caprese",
+    "lang": "it"
+   },
+   {
+    "text": "insalata caprese",
+    "lang": "it"
+   },
+   {
+    "text": "tomato mozzarella salad",
+    "lang": "en"
+   },
+   {
+    "text": "tomato and mozzarella salad",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 230
+   },
+   {
+    "name": "Mozzarella",
+    "fdc": 170845,
+    "grams": 150
+   },
+   {
+    "name": "Basil",
+    "fdc": 172232,
+    "grams": 5
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 18
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 1
+   }
+  ],
+  "cookedYieldGrams": 400,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "id": "panna-cotta",
+  "name": "Panna cotta",
+  "cuisine": "italian",
+  "category": "dessert",
+  "state": "cooked",
+  "preparation": "chilled",
+  "aliases": [
+   {
+    "text": "pannacotta",
+    "lang": "it"
+   },
+   {
+    "text": "パンナコッタ",
+    "lang": "ja"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Heavy cream",
+    "fdc": 170859,
+    "grams": 400
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 200
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 70
+   }
+  ],
+  "cookedYieldGrams": 660,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 ramekin",
+    "grams": 110
+   }
+  ]
+ },
+ {
+  "id": "osso-buco",
+  "name": "Osso buco",
+  "cuisine": "italian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "ossobuco",
+    "lang": "it"
+   },
+   {
+    "text": "ossobuco alla milanese",
+    "lang": "it"
+   },
+   {
+    "text": "braised veal shank",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Veal shank, raw, boneless weight",
+    "fdc": 171206,
+    "grams": 900,
+    "proxy": "lean stewing beef"
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 100
+   },
+   {
+    "name": "Celery",
+    "fdc": 169988,
+    "grams": 80
+   },
+   {
+    "name": "White wine",
+    "fdc": 174837,
+    "grams": 150
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 250
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 300
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 25
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 35
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 1150,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 shank portion",
+    "grams": 290
+   }
+  ]
+ },
+ {
+  "id": "kiribath",
+  "name": "Kiribath",
+  "cuisine": "sri-lankan",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "කිරිබත්",
+    "lang": "si"
+   },
+   {
+    "text": "sri lankan milk rice",
+    "lang": "en"
+   },
+   {
+    "text": "coconut milk rice",
+    "lang": "en"
+   },
+   {
+    "text": "கிரிபத்",
+    "lang": "ta"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 400
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 650,
+    "water": true
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 400
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 1150,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 diamond piece",
+    "grams": 95
+   }
+  ]
+ },
+ {
+  "id": "pol-sambol",
+  "name": "Pol sambol",
+  "cuisine": "sri-lankan",
+  "category": "condiment",
+  "state": "raw",
+  "preparation": "ground",
+  "aliases": [
+   {
+    "text": "පොල් සම්බෝල",
+    "lang": "si"
+   },
+   {
+    "text": "coconut sambol",
+    "lang": "en"
+   },
+   {
+    "text": "pol sambola",
+    "lang": "en"
+   },
+   {
+    "text": "தேங்காய் சம்பல்",
+    "lang": "ta"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Fresh grated coconut",
+    "fdc": 170169,
+    "grams": 180
+   },
+   {
+    "name": "Shallots",
+    "fdc": 170499,
+    "grams": 40
+   },
+   {
+    "name": "Chili powder",
+    "fdc": 171319,
+    "grams": 8
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 25
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   },
+   {
+    "name": "Maldive fish flakes",
+    "fdc": 2706366,
+    "grams": 5,
+    "proxy": "dried shrimp"
+   }
+  ],
+  "cookedYieldGrams": 260,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "tablespoon",
+    "label": "1 tablespoon",
+    "grams": 12
+   }
+  ]
+ },
+ {
+  "id": "chicken-kottu",
+  "name": "Chicken kottu roti",
+  "cuisine": "sri-lankan",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "කොත්තු",
+    "lang": "si"
+   },
+   {
+    "text": "කොත්තු රොටි",
+    "lang": "si"
+   },
+   {
+    "text": "kottu",
+    "lang": "en"
+   },
+   {
+    "text": "kottu roti",
+    "lang": "en"
+   },
+   {
+    "text": "chicken kottu",
+    "lang": "en"
+   },
+   {
+    "text": "koththu",
+    "lang": "en"
+   },
+   {
+    "text": "கொத்து ரொட்டி",
+    "lang": "ta"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Godamba roti",
+    "fdc": 2707713,
+    "grams": 480,
+    "proxy": "chapati or roti"
+   },
+   {
+    "name": "Chicken breast, raw",
+    "fdc": 171077,
+    "grams": 350
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 150
+   },
+   {
+    "name": "Cabbage",
+    "fdc": 169975,
+    "grams": 150
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 100
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 35
+   },
+   {
+    "name": "Curry powder",
+    "fdc": 170924,
+    "grams": 10
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 120
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 1400,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 350
+   }
+  ]
+ },
+ {
+  "id": "ambul-thiyal",
+  "name": "Fish ambul thiyal",
+  "cuisine": "sri-lankan",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "ඇඹුල් තියල්",
+    "lang": "si"
+   },
+   {
+    "text": "sour fish curry",
+    "lang": "en"
+   },
+   {
+    "text": "sri lankan sour fish",
+    "lang": "en"
+   },
+   {
+    "text": "ambul thiyal",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tuna, raw",
+    "fdc": 175159,
+    "grams": 600
+   },
+   {
+    "name": "Goraka paste",
+    "fdc": 167763,
+    "grams": 40,
+    "proxy": "tamarind pulp"
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 8
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 120,
+    "water": true
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 10
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 560,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 piece",
+    "grams": 70
+   }
+  ]
+ },
+ {
+  "id": "shorshe-ilish",
+  "name": "Shorshe ilish",
+  "cuisine": "bangladeshi",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "সর্ষে ইলিশ",
+    "lang": "bn"
+   },
+   {
+    "text": "ইলিশ ভাপা",
+    "lang": "bn"
+   },
+   {
+    "text": "mustard hilsa",
+    "lang": "en"
+   },
+   {
+    "text": "hilsa in mustard sauce",
+    "lang": "en"
+   },
+   {
+    "text": "sorshe ilish",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Hilsa, raw",
+    "fdc": 173696,
+    "grams": 600,
+    "proxy": "American shad"
+   },
+   {
+    "name": "Mustard oil",
+    "fdc": 172337,
+    "grams": 35
+   },
+   {
+    "name": "Mustard seed, ground",
+    "fdc": 170929,
+    "grams": 30
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 10
+   },
+   {
+    "name": "Turmeric",
+    "fdc": 172231,
+    "grams": 3
+   },
+   {
+    "name": "Plain yogurt",
+    "fdc": 171284,
+    "grams": 50
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 130,
+    "water": true
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 720,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 piece with sauce",
+    "grams": 120
+   }
+  ]
+ },
+ {
+  "id": "beef-bhuna",
+  "name": "Bangladeshi beef bhuna",
+  "cuisine": "bangladeshi",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "গরুর মাংস ভুনা",
+    "lang": "bn"
+   },
+   {
+    "text": "গরু ভুনা",
+    "lang": "bn"
+   },
+   {
+    "text": "gorur mangsho bhuna",
+    "lang": "en"
+   },
+   {
+    "text": "beef bhuna",
+    "lang": "en"
+   },
+   {
+    "text": "kala bhuna",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Beef chuck, raw",
+    "fdc": 171231,
+    "grams": 1000
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 300
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 70
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 25
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 25
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 6
+   },
+   {
+    "name": "Coriander seed",
+    "fdc": 170922,
+    "grams": 6
+   },
+   {
+    "name": "Chili powder",
+    "fdc": 171319,
+    "grams": 8
+   },
+   {
+    "name": "Turmeric",
+    "fdc": 172231,
+    "grams": 3
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Plain yogurt",
+    "fdc": 171284,
+    "grams": 80
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 200,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1050,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 small bowl",
+    "grams": 175
+   }
+  ]
+ },
+ {
+  "id": "bhuna-khichuri",
+  "name": "Bhuna khichuri",
+  "cuisine": "bangladeshi",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "ভুনা খিচুড়ি",
+    "lang": "bn"
+   },
+   {
+    "text": "bhuna khichdi",
+    "lang": "en"
+   },
+   {
+    "text": "bangladeshi khichuri",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 300
+   },
+   {
+    "name": "Mung beans, dry",
+    "fdc": 174256,
+    "grams": 200
+   },
+   {
+    "name": "Clarified butter",
+    "fdc": 171314,
+    "grams": 30
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 25
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 15
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Turmeric",
+    "fdc": 172231,
+    "grams": 2
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 750,
+    "water": true
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 1360,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 270
+   }
+  ]
+ },
+ {
+  "id": "mapo-tofu",
+  "name": "Mapo tofu",
+  "cuisine": "chinese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "麻婆豆腐",
+    "lang": "zh"
+   },
+   {
+    "text": "mapo doufu",
+    "lang": "zh"
+   },
+   {
+    "text": "マーボー豆腐",
+    "lang": "ja"
+   },
+   {
+    "text": "마파두부",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tofu",
+    "fdc": 172448,
+    "grams": 450
+   },
+   {
+    "name": "Ground pork, raw",
+    "fdc": 167902,
+    "grams": 110
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 25
+   },
+   {
+    "name": "Doubanjiang (chili bean paste)",
+    "fdc": 172442,
+    "grams": 25,
+    "proxy": "miso paste"
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 160
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 12
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 6
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 15
+   },
+   {
+    "name": "Cornstarch",
+    "fdc": 169698,
+    "grams": 8
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 10
+   },
+   {
+    "name": "Cayenne",
+    "fdc": 170932,
+    "grams": 3
+   }
+  ],
+  "cookedYieldGrams": 760,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 190
+   }
+  ]
+ },
+ {
+  "id": "tomato-egg-stir-fry",
+  "name": "Tomato and egg stir-fry",
+  "cuisine": "chinese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "番茄炒蛋",
+    "lang": "zh"
+   },
+   {
+    "text": "西红柿炒鸡蛋",
+    "lang": "zh"
+   },
+   {
+    "text": "番茄炒鸡蛋",
+    "lang": "zh"
+   },
+   {
+    "text": "fanqie chao dan",
+    "lang": "zh"
+   },
+   {
+    "text": "chinese tomato and eggs",
+    "lang": "en"
+   },
+   {
+    "text": "tomato egg stir fry",
+    "lang": "en"
+   },
+   {
+    "text": "stir fried tomato and egg",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 200
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 350
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 25
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 6
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 3
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 520,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 175
+   }
+  ]
+ },
+ {
+  "id": "char-siu",
+  "name": "Char siu pork",
+  "cuisine": "chinese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "roasted",
+  "aliases": [
+   {
+    "text": "叉烧",
+    "lang": "zh"
+   },
+   {
+    "text": "叉燒",
+    "lang": "zh"
+   },
+   {
+    "text": "cha shao",
+    "lang": "zh"
+   },
+   {
+    "text": "char siu",
+    "lang": "en"
+   },
+   {
+    "text": "chinese bbq pork",
+    "lang": "en"
+   },
+   {
+    "text": "chinese barbecued pork",
+    "lang": "en"
+   },
+   {
+    "text": "char siew",
+    "lang": "ms"
+   },
+   {
+    "text": "차슈",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork shoulder blade, raw",
+    "fdc": 167849,
+    "grams": 750
+   },
+   {
+    "name": "Hoisin sauce",
+    "fdc": 172886,
+    "grams": 50
+   },
+   {
+    "name": "Honey",
+    "fdc": 169640,
+    "grams": 45
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 30
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 15
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 560,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "slice",
+    "label": "1 slice",
+    "grams": 20
+   }
+  ]
+ },
+ {
+  "id": "hongshao-rou",
+  "name": "Red-braised pork belly",
+  "cuisine": "chinese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "红烧肉",
+    "lang": "zh"
+   },
+   {
+    "text": "hong shao rou",
+    "lang": "zh"
+   },
+   {
+    "text": "red braised pork",
+    "lang": "en"
+   },
+   {
+    "text": "chinese braised pork belly",
+    "lang": "en"
+   },
+   {
+    "text": "hongshao rou",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork belly, raw",
+    "fdc": 167812,
+    "grams": 450
+   },
+   {
+    "name": "Pork shoulder blade, raw",
+    "fdc": 167849,
+    "grams": 400
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 60
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 40
+   },
+   {
+    "name": "Shaoxing wine",
+    "fdc": 167723,
+    "grams": 80,
+    "proxy": "sake"
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 15
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 20
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 300,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 720,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 120
+   }
+  ],
+  "notes": "Streaky belly is approximated as half belly and half shoulder."
+ },
+ {
+  "id": "oyakodon",
+  "name": "Oyakodon",
+  "cuisine": "japanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "親子丼",
+    "lang": "ja"
+   },
+   {
+    "text": "親子どん",
+    "lang": "ja"
+   },
+   {
+    "text": "chicken and egg rice bowl",
+    "lang": "en"
+   },
+   {
+    "text": "chicken and egg donburi",
+    "lang": "en"
+   },
+   {
+    "text": "오야꼬동",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 180
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 330,
+    "water": true
+   },
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 240
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 200
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 30
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 10
+   },
+   {
+    "name": "Sake",
+    "fdc": 167723,
+    "grams": 30
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 450
+   }
+  ]
+ },
+ {
+  "id": "gyudon",
+  "name": "Gyudon",
+  "cuisine": "japanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "牛丼",
+    "lang": "ja"
+   },
+   {
+    "text": "牛めし",
+    "lang": "ja"
+   },
+   {
+    "text": "japanese beef bowl",
+    "lang": "en"
+   },
+   {
+    "text": "beef donburi",
+    "lang": "en"
+   },
+   {
+    "text": "beef rice bowl",
+    "lang": "en"
+   },
+   {
+    "text": "규동",
+    "lang": "ko"
+   },
+   {
+    "text": "牛丼饭",
+    "lang": "zh"
+   },
+   {
+    "text": "日式牛肉饭",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 190
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 350,
+    "water": true
+   },
+   {
+    "name": "Beef chuck, raw",
+    "fdc": 171231,
+    "grams": 260
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 35
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 12
+   },
+   {
+    "name": "Sake",
+    "fdc": 167723,
+    "grams": 40
+   }
+  ],
+  "cookedYieldGrams": 850,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 425
+   }
+  ]
+ },
+ {
+  "id": "tonkatsu",
+  "name": "Tonkatsu",
+  "cuisine": "japanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "とんかつ",
+    "lang": "ja"
+   },
+   {
+    "text": "トンカツ",
+    "lang": "ja"
+   },
+   {
+    "text": "豚カツ",
+    "lang": "ja"
+   },
+   {
+    "text": "japanese pork cutlet",
+    "lang": "en"
+   },
+   {
+    "text": "breaded pork cutlet",
+    "lang": "en"
+   },
+   {
+    "text": "pork katsu",
+    "lang": "en"
+   },
+   {
+    "text": "돈까스",
+    "lang": "ko"
+   },
+   {
+    "text": "돈가스",
+    "lang": "ko"
+   },
+   {
+    "text": "日式炸猪排",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork loin, raw",
+    "fdc": 167818,
+    "grams": 500
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 40
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 60
+   },
+   {
+    "name": "Dry breadcrumbs",
+    "fdc": 174928,
+    "grams": 70
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 600,
+    "uptake": 0.1
+   }
+  ],
+  "cookedYieldGrams": 660,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 cutlet",
+    "grams": 165
+   }
+  ]
+ },
+ {
+  "id": "chicken-katsu-curry",
+  "name": "Chicken katsu curry with rice",
+  "cuisine": "japanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "カツカレー",
+    "lang": "ja"
+   },
+   {
+    "text": "チキンカツカレー",
+    "lang": "ja"
+   },
+   {
+    "text": "katsu curry",
+    "lang": "en"
+   },
+   {
+    "text": "chicken katsu curry",
+    "lang": "en"
+   },
+   {
+    "text": "japanese katsu curry",
+    "lang": "en"
+   },
+   {
+    "text": "카츠카레",
+    "lang": "ko"
+   },
+   {
+    "text": "돈까스카레",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 320
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 900,
+    "water": true
+   },
+   {
+    "name": "Chicken breast, raw",
+    "fdc": 171077,
+    "grams": 500
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 65
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 60
+   },
+   {
+    "name": "Dry breadcrumbs",
+    "fdc": 174928,
+    "grams": 70
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 600,
+    "uptake": 0.1
+   },
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 200
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 150
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 200
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 35
+   },
+   {
+    "name": "Curry powder",
+    "fdc": 170924,
+    "grams": 14
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 20
+   }
+  ],
+  "cookedYieldGrams": 2150,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 540
+   }
+  ]
+ },
+ {
+  "id": "okonomiyaki",
+  "name": "Okonomiyaki",
+  "cuisine": "japanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "お好み焼き",
+    "lang": "ja"
+   },
+   {
+    "text": "おこのみやき",
+    "lang": "ja"
+   },
+   {
+    "text": "japanese cabbage pancake",
+    "lang": "en"
+   },
+   {
+    "text": "japanese savory pancake",
+    "lang": "en"
+   },
+   {
+    "text": "오코노미야끼",
+    "lang": "ko"
+   },
+   {
+    "text": "大阪烧",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 130
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 110
+   },
+   {
+    "name": "Cabbage",
+    "fdc": 169975,
+    "grams": 280
+   },
+   {
+    "name": "Pork belly, raw",
+    "fdc": 167812,
+    "grams": 80
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 130,
+    "water": true
+   },
+   {
+    "name": "Okonomiyaki sauce",
+    "fdc": 2709733,
+    "grams": 30,
+    "proxy": "ketchup"
+   },
+   {
+    "name": "Mayonnaise",
+    "fdc": 2710204,
+    "grams": 25
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 20
+   }
+  ],
+  "cookedYieldGrams": 740,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 pancake",
+    "grams": 370
+   }
+  ]
+ },
+ {
+  "id": "onigiri",
+  "name": "Salmon onigiri",
+  "cuisine": "japanese",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "おにぎり",
+    "lang": "ja"
+   },
+   {
+    "text": "おむすび",
+    "lang": "ja"
+   },
+   {
+    "text": "鮭おにぎり",
+    "lang": "ja"
+   },
+   {
+    "text": "onigiri",
+    "lang": "en"
+   },
+   {
+    "text": "rice ball",
+    "lang": "en"
+   },
+   {
+    "text": "japanese rice ball",
+    "lang": "en"
+   },
+   {
+    "text": "오니기리",
+    "lang": "ko"
+   },
+   {
+    "text": "주먹밥",
+    "lang": "ko"
+   },
+   {
+    "text": "삼각김밥",
+    "lang": "ko"
+   },
+   {
+    "text": "饭团",
+    "lang": "zh"
+   },
+   {
+    "text": "日式饭团",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 190
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 270,
+    "water": true
+   },
+   {
+    "name": "Salmon, raw",
+    "fdc": 175167,
+    "grams": 70
+   },
+   {
+    "name": "Nori",
+    "fdc": 2709988,
+    "grams": 6,
+    "proxy": "dried seaweed"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 3
+   }
+  ],
+  "cookedYieldGrams": 500,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 rice ball",
+    "grams": 125
+   }
+  ]
+ },
+ {
+  "id": "yakitori",
+  "name": "Chicken yakitori",
+  "cuisine": "japanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "焼き鳥",
+    "lang": "ja"
+   },
+   {
+    "text": "やきとり",
+    "lang": "ja"
+   },
+   {
+    "text": "yakitori",
+    "lang": "en"
+   },
+   {
+    "text": "japanese chicken skewers",
+    "lang": "en"
+   },
+   {
+    "text": "야키토리",
+    "lang": "ko"
+   },
+   {
+    "text": "닭꼬치",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 500
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 80
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 40
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 20
+   },
+   {
+    "name": "Sake",
+    "fdc": 167723,
+    "grams": 40
+   }
+  ],
+  "cookedYieldGrams": 400,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 skewer",
+    "grams": 40
+   }
+  ]
+ },
+ {
+  "id": "sukiyaki",
+  "name": "Sukiyaki",
+  "cuisine": "japanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "すき焼き",
+    "lang": "ja"
+   },
+   {
+    "text": "すきやき",
+    "lang": "ja"
+   },
+   {
+    "text": "japanese beef hot pot",
+    "lang": "en"
+   },
+   {
+    "text": "스키야키",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Beef chuck, raw",
+    "fdc": 171231,
+    "grams": 450
+   },
+   {
+    "name": "Tofu",
+    "fdc": 172448,
+    "grams": 300
+   },
+   {
+    "name": "Napa cabbage",
+    "fdc": 169979,
+    "grams": 350
+   },
+   {
+    "name": "Mushrooms",
+    "fdc": 169251,
+    "grams": 150
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 120
+   },
+   {
+    "name": "Glass noodles, dry",
+    "fdc": 174258,
+    "grams": 60
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 90
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 45
+   },
+   {
+    "name": "Sake",
+    "fdc": 167723,
+    "grams": 100
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 250,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1500,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 375
+   }
+  ]
+ },
+ {
+  "id": "bulgogi",
+  "name": "Beef bulgogi",
+  "cuisine": "korean",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "불고기",
+    "lang": "ko"
+   },
+   {
+    "text": "소불고기",
+    "lang": "ko"
+   },
+   {
+    "text": "bulgogi",
+    "lang": "en"
+   },
+   {
+    "text": "korean bbq beef",
+    "lang": "en"
+   },
+   {
+    "text": "korean barbecue beef",
+    "lang": "en"
+   },
+   {
+    "text": "プルコギ",
+    "lang": "ja"
+   },
+   {
+    "text": "韩式烤牛肉",
+    "lang": "zh"
+   },
+   {
+    "text": "烤肉",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Beef flank, raw",
+    "fdc": 169563,
+    "grams": 600
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 50
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 25
+   },
+   {
+    "name": "Sesame oil",
+    "fdc": 171016,
+    "grams": 14
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 100
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Korean pear",
+    "fdc": 168177,
+    "grams": 60,
+    "proxy": "Asian pear"
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 560,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 140
+   }
+  ]
+ },
+ {
+  "id": "japchae",
+  "name": "Japchae",
+  "cuisine": "korean",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "잡채",
+    "lang": "ko"
+   },
+   {
+    "text": "japchae noodles",
+    "lang": "en"
+   },
+   {
+    "text": "korean glass noodles",
+    "lang": "en"
+   },
+   {
+    "text": "chapchae",
+    "lang": "en"
+   },
+   {
+    "text": "チャプチェ",
+    "lang": "ja"
+   },
+   {
+    "text": "韩式杂菜",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Glass noodles, dry",
+    "fdc": 174258,
+    "grams": 250
+   },
+   {
+    "name": "Beef flank, raw",
+    "fdc": 169563,
+    "grams": 120
+   },
+   {
+    "name": "Spinach",
+    "fdc": 168462,
+    "grams": 120
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 80
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 100
+   },
+   {
+    "name": "Mushrooms",
+    "fdc": 169251,
+    "grams": 80
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 50
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 25
+   },
+   {
+    "name": "Sesame oil",
+    "fdc": 171016,
+    "grams": 25
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 420,
+    "water": true
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 1050,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 180
+   }
+  ]
+ },
+ {
+  "id": "kimchi-jjigae",
+  "name": "Kimchi jjigae",
+  "cuisine": "korean",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "김치찌개",
+    "lang": "ko"
+   },
+   {
+    "text": "kimchi stew",
+    "lang": "en"
+   },
+   {
+    "text": "kimchi soup",
+    "lang": "en"
+   },
+   {
+    "text": "kimchi jigae",
+    "lang": "en"
+   },
+   {
+    "text": "キムチチゲ",
+    "lang": "ja"
+   },
+   {
+    "text": "泡菜汤",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Kimchi",
+    "fdc": 170392,
+    "grams": 400
+   },
+   {
+    "name": "Pork belly, raw",
+    "fdc": 167812,
+    "grams": 150
+   },
+   {
+    "name": "Tofu",
+    "fdc": 172448,
+    "grams": 250
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 750,
+    "water": true
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 80
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 30
+   },
+   {
+    "name": "Chili powder",
+    "fdc": 171319,
+    "grams": 8
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 1400,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 350
+   }
+  ]
+ },
+ {
+  "id": "kimbap",
+  "name": "Kimbap",
+  "cuisine": "korean",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "rolled",
+  "aliases": [
+   {
+    "text": "김밥",
+    "lang": "ko"
+   },
+   {
+    "text": "gimbap",
+    "lang": "en"
+   },
+   {
+    "text": "korean seaweed rice roll",
+    "lang": "en"
+   },
+   {
+    "text": "キンパ",
+    "lang": "ja"
+   },
+   {
+    "text": "キンパプ",
+    "lang": "ja"
+   },
+   {
+    "text": "紫菜包饭",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Short-grain rice, dry",
+    "fdc": 168881,
+    "grams": 220
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 310,
+    "water": true
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 110
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 90
+   },
+   {
+    "name": "Spinach",
+    "fdc": 168462,
+    "grams": 90
+   },
+   {
+    "name": "Ham, sliced",
+    "fdc": 173864,
+    "grams": 80
+   },
+   {
+    "name": "Daikon",
+    "fdc": 168451,
+    "grams": 60
+   },
+   {
+    "name": "Nori",
+    "fdc": 2709988,
+    "grams": 8,
+    "proxy": "dried seaweed"
+   },
+   {
+    "name": "Sesame oil",
+    "fdc": 171016,
+    "grams": 15
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 5
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 870,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 roll",
+    "grams": 290
+   },
+   {
+    "unit": "slice",
+    "label": "1 slice",
+    "grams": 29
+   }
+  ]
+ },
+ {
+  "id": "sundubu-jjigae",
+  "name": "Sundubu jjigae",
+  "cuisine": "korean",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "순두부찌개",
+    "lang": "ko"
+   },
+   {
+    "text": "soft tofu stew",
+    "lang": "en"
+   },
+   {
+    "text": "korean soft tofu stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Soft tofu",
+    "fdc": 172449,
+    "grams": 400
+   },
+   {
+    "name": "Shrimp, raw",
+    "fdc": 175179,
+    "grams": 80
+   },
+   {
+    "name": "Ground pork, raw",
+    "fdc": 167902,
+    "grams": 50
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 100
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 330,
+    "water": true
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 10
+   },
+   {
+    "name": "Chili powder",
+    "fdc": 171319,
+    "grams": 8
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 15
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 12
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 450
+   }
+  ]
+ },
+ {
+  "id": "thai-green-curry",
+  "name": "Thai green curry with chicken",
+  "cuisine": "thai",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "แกงเขียวหวาน",
+    "lang": "th"
+   },
+   {
+    "text": "แกงเขียวหวานไก่",
+    "lang": "th"
+   },
+   {
+    "text": "gaeng keow wan",
+    "lang": "th"
+   },
+   {
+    "text": "gaeng keow wan gai",
+    "lang": "th"
+   },
+   {
+    "text": "green curry",
+    "lang": "en"
+   },
+   {
+    "text": "thai green chicken curry",
+    "lang": "en"
+   },
+   {
+    "text": "green curry chicken",
+    "lang": "en"
+   },
+   {
+    "text": "绿咖喱鸡",
+    "lang": "zh"
+   },
+   {
+    "text": "泰式绿咖喱",
+    "lang": "zh"
+   },
+   {
+    "text": "グリーンカレー",
+    "lang": "ja"
+   },
+   {
+    "text": "그린커리",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 500
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 400
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 150
+   },
+   {
+    "name": "Eggplant",
+    "fdc": 169228,
+    "grams": 200
+   },
+   {
+    "name": "Green curry paste",
+    "fdc": 170497,
+    "grams": 50,
+    "proxy": "raw green chilies"
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 20
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 12,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Basil",
+    "fdc": 172232,
+    "grams": 10
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 1250,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 310
+   }
+  ]
+ },
+ {
+  "id": "massaman-curry",
+  "name": "Massaman curry with beef",
+  "cuisine": "thai",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "แกงมัสมั่น",
+    "lang": "th"
+   },
+   {
+    "text": "gaeng massaman",
+    "lang": "th"
+   },
+   {
+    "text": "massaman curry",
+    "lang": "en"
+   },
+   {
+    "text": "beef massaman",
+    "lang": "en"
+   },
+   {
+    "text": "mussaman curry",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Stewing beef, lean, raw",
+    "fdc": 171206,
+    "grams": 600
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 400
+   },
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 350
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Roasted peanuts",
+    "fdc": 173806,
+    "grams": 60
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 30,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 15
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 25
+   },
+   {
+    "name": "Chili powder",
+    "fdc": 171319,
+    "grams": 10
+   },
+   {
+    "name": "Coriander seed",
+    "fdc": 170922,
+    "grams": 5
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 4
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 200,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1550,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 310
+   }
+  ]
+ },
+ {
+  "id": "tom-yum-goong",
+  "name": "Tom yum goong",
+  "cuisine": "thai",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "ต้มยำกุ้ง",
+    "lang": "th"
+   },
+   {
+    "text": "ต้มยำ",
+    "lang": "th"
+   },
+   {
+    "text": "tom yam kung",
+    "lang": "th"
+   },
+   {
+    "text": "tom yam",
+    "lang": "th"
+   },
+   {
+    "text": "tom yum",
+    "lang": "en"
+   },
+   {
+    "text": "tom yum soup",
+    "lang": "en"
+   },
+   {
+    "text": "tom yum shrimp soup",
+    "lang": "en"
+   },
+   {
+    "text": "hot and sour thai soup",
+    "lang": "en"
+   },
+   {
+    "text": "冬阴功汤",
+    "lang": "zh"
+   },
+   {
+    "text": "冬阴功",
+    "lang": "zh"
+   },
+   {
+    "text": "トムヤムクン",
+    "lang": "ja"
+   },
+   {
+    "text": "똠얌꿍",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Shrimp, raw",
+    "fdc": 175179,
+    "grams": 300
+   },
+   {
+    "name": "Mushrooms",
+    "fdc": 169251,
+    "grams": 200
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 850,
+    "water": true
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 100
+   },
+   {
+    "name": "Lemongrass",
+    "fdc": 168573,
+    "grams": 15
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 40
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 35
+   },
+   {
+    "name": "Chili powder",
+    "fdc": 171319,
+    "grams": 6
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 8
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 1250,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 310
+   }
+  ]
+ },
+ {
+  "id": "tom-kha-gai",
+  "name": "Tom kha gai",
+  "cuisine": "thai",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "ต้มข่าไก่",
+    "lang": "th"
+   },
+   {
+    "text": "tom kha",
+    "lang": "th"
+   },
+   {
+    "text": "thai coconut chicken soup",
+    "lang": "en"
+   },
+   {
+    "text": "coconut chicken soup",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken breast, raw",
+    "fdc": 171077,
+    "grams": 350
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 400
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 400
+   },
+   {
+    "name": "Mushrooms",
+    "fdc": 169251,
+    "grams": 200
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 35
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 30
+   },
+   {
+    "name": "Lemongrass",
+    "fdc": 168573,
+    "grams": 15
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1300,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 325
+   }
+  ]
+ },
+ {
+  "id": "som-tam",
+  "name": "Som tam",
+  "cuisine": "thai",
+  "category": "salad",
+  "state": "raw",
+  "preparation": "pounded",
+  "aliases": [
+   {
+    "text": "ส้มตำ",
+    "lang": "th"
+   },
+   {
+    "text": "ส้มตำไทย",
+    "lang": "th"
+   },
+   {
+    "text": "som tum",
+    "lang": "th"
+   },
+   {
+    "text": "som tam thai",
+    "lang": "th"
+   },
+   {
+    "text": "green papaya salad",
+    "lang": "en"
+   },
+   {
+    "text": "papaya salad",
+    "lang": "en"
+   },
+   {
+    "text": "thai papaya salad",
+    "lang": "en"
+   },
+   {
+    "text": "青木瓜沙拉",
+    "lang": "zh"
+   },
+   {
+    "text": "ソムタム",
+    "lang": "ja"
+   },
+   {
+    "text": "gỏi đu đủ",
+    "lang": "vi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Green papaya",
+    "fdc": 169926,
+    "grams": 280,
+    "proxy": "ripe papaya"
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 60
+   },
+   {
+    "name": "Green beans",
+    "fdc": 169961,
+    "grams": 40
+   },
+   {
+    "name": "Roasted peanuts",
+    "fdc": 173806,
+    "grams": 20
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 18
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 25
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 18,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Dried shrimp",
+    "fdc": 2706366,
+    "grams": 6
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 5
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 420,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 210
+   }
+  ]
+ },
+ {
+  "id": "pad-kra-pao",
+  "name": "Pad kra pao with pork",
+  "cuisine": "thai",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "ผัดกะเพรา",
+    "lang": "th"
+   },
+   {
+    "text": "ผัดกระเพรา",
+    "lang": "th"
+   },
+   {
+    "text": "กะเพราหมูสับ",
+    "lang": "th"
+   },
+   {
+    "text": "pad krapow",
+    "lang": "th"
+   },
+   {
+    "text": "pad gaprao",
+    "lang": "th"
+   },
+   {
+    "text": "pad kra pao",
+    "lang": "th"
+   },
+   {
+    "text": "thai basil pork",
+    "lang": "en"
+   },
+   {
+    "text": "thai basil stir fry",
+    "lang": "en"
+   },
+   {
+    "text": "thai holy basil pork",
+    "lang": "en"
+   },
+   {
+    "text": "ガパオ",
+    "lang": "ja"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Ground pork, raw",
+    "fdc": 167902,
+    "grams": 400
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 15
+   },
+   {
+    "name": "Green beans",
+    "fdc": 169961,
+    "grams": 80
+   },
+   {
+    "name": "Oyster sauce",
+    "fdc": 174529,
+    "grams": 20
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 12
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 10
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 6
+   },
+   {
+    "name": "Basil",
+    "fdc": 172232,
+    "grams": 25
+   }
+  ],
+  "cookedYieldGrams": 480,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving without rice",
+    "grams": 160
+   }
+  ]
+ },
+ {
+  "id": "mango-sticky-rice",
+  "name": "Mango sticky rice",
+  "cuisine": "thai",
+  "category": "dessert",
+  "state": "cooked",
+  "preparation": "steamed",
+  "aliases": [
+   {
+    "text": "ข้าวเหนียวมะม่วง",
+    "lang": "th"
+   },
+   {
+    "text": "khao niao mamuang",
+    "lang": "th"
+   },
+   {
+    "text": "khao niew mamuang",
+    "lang": "th"
+   },
+   {
+    "text": "thai mango sticky rice",
+    "lang": "en"
+   },
+   {
+    "text": "芒果糯米饭",
+    "lang": "zh"
+   },
+   {
+    "text": "망고 찹쌀밥",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Glutinous rice, dry",
+    "fdc": 168883,
+    "grams": 230
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 190,
+    "water": true
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 220
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 60
+   },
+   {
+    "name": "Mango",
+    "fdc": 169910,
+    "grams": 360
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 2
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 980,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 245
+   }
+  ]
+ },
+ {
+  "id": "banh-mi",
+  "name": "Banh mi with pork",
+  "cuisine": "vietnamese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "bánh mì",
+    "lang": "vi"
+   },
+   {
+    "text": "bánh mì thịt",
+    "lang": "vi"
+   },
+   {
+    "text": "bánh mì thịt nướng",
+    "lang": "vi"
+   },
+   {
+    "text": "banh mi",
+    "lang": "vi"
+   },
+   {
+    "text": "vietnamese sandwich",
+    "lang": "en"
+   },
+   {
+    "text": "vietnamese baguette",
+    "lang": "en"
+   },
+   {
+    "text": "banh mi sandwich",
+    "lang": "en"
+   },
+   {
+    "text": "반미",
+    "lang": "ko"
+   },
+   {
+    "text": "バインミー",
+    "lang": "ja"
+   },
+   {
+    "text": "越南法棍",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Baguette",
+    "fdc": 172675,
+    "grams": 200
+   },
+   {
+    "name": "Roast pork, cooked",
+    "fdc": 2705882,
+    "grams": 130
+   },
+   {
+    "name": "Liver pate",
+    "fdc": 2706155,
+    "grams": 25
+   },
+   {
+    "name": "Mayonnaise",
+    "fdc": 2710204,
+    "grams": 22
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 50
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 35
+   },
+   {
+    "name": "Daikon",
+    "fdc": 168451,
+    "grams": 35
+   },
+   {
+    "name": "Cilantro",
+    "fdc": 169997,
+    "grams": 8
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 500,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 sandwich",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "id": "goi-cuon",
+  "name": "Goi cuon (fresh summer rolls)",
+  "cuisine": "vietnamese",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "gỏi cuốn",
+    "lang": "vi"
+   },
+   {
+    "text": "goi cuon",
+    "lang": "vi"
+   },
+   {
+    "text": "summer roll",
+    "lang": "en"
+   },
+   {
+    "text": "summer rolls",
+    "lang": "en"
+   },
+   {
+    "text": "fresh spring roll",
+    "lang": "en"
+   },
+   {
+    "text": "fresh spring rolls",
+    "lang": "en"
+   },
+   {
+    "text": "rice paper rolls",
+    "lang": "en"
+   },
+   {
+    "text": "vietnamese spring rolls",
+    "lang": "en"
+   },
+   {
+    "text": "生春巻き",
+    "lang": "ja"
+   },
+   {
+    "text": "월남쌈",
+    "lang": "ko"
+   },
+   {
+    "text": "越南春卷",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Rice paper, dry",
+    "fdc": 2708166,
+    "grams": 80
+   },
+   {
+    "name": "Shrimp, cooked",
+    "fdc": 175180,
+    "grams": 160
+   },
+   {
+    "name": "Roast pork, cooked",
+    "fdc": 2705882,
+    "grams": 100
+   },
+   {
+    "name": "Rice noodles, dry",
+    "fdc": 169742,
+    "grams": 80
+   },
+   {
+    "name": "Romaine lettuce",
+    "fdc": 169247,
+    "grams": 120
+   },
+   {
+    "name": "Mint",
+    "fdc": 173475,
+    "grams": 15
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 80
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 40
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 170,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 760,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 roll",
+    "grams": 95
+   }
+  ],
+  "notes": "Without dipping sauce."
+ },
+ {
+  "id": "bun-cha",
+  "name": "Bun cha",
+  "cuisine": "vietnamese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "bún chả",
+    "lang": "vi"
+   },
+   {
+    "text": "bún thịt nướng",
+    "lang": "vi"
+   },
+   {
+    "text": "bun thit nuong",
+    "lang": "vi"
+   },
+   {
+    "text": "vietnamese grilled pork with noodles",
+    "lang": "en"
+   },
+   {
+    "text": "grilled pork vermicelli bowl",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Ground pork, raw",
+    "fdc": 167902,
+    "grams": 300
+   },
+   {
+    "name": "Pork shoulder, raw",
+    "fdc": 167843,
+    "grams": 300
+   },
+   {
+    "name": "Rice noodles, dry",
+    "fdc": 169742,
+    "grams": 280
+   },
+   {
+    "name": "Romaine lettuce",
+    "fdc": 169247,
+    "grams": 200
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 120
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 60
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 50
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 40
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 60
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 650,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1900,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 475
+   }
+  ]
+ },
+ {
+  "id": "thit-kho",
+  "name": "Thit kho (caramelised pork and eggs)",
+  "cuisine": "vietnamese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "thịt kho",
+    "lang": "vi"
+   },
+   {
+    "text": "thịt kho tàu",
+    "lang": "vi"
+   },
+   {
+    "text": "thịt kho trứng",
+    "lang": "vi"
+   },
+   {
+    "text": "thit kho tau",
+    "lang": "vi"
+   },
+   {
+    "text": "vietnamese braised pork and eggs",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork shoulder blade, raw",
+    "fdc": 167849,
+    "grams": 400
+   },
+   {
+    "name": "Pork belly, raw",
+    "fdc": 167812,
+    "grams": 200
+   },
+   {
+    "name": "Egg, hard-boiled",
+    "fdc": 173424,
+    "grams": 250
+   },
+   {
+    "name": "Coconut water",
+    "fdc": 170174,
+    "grams": 500
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 40
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 35
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1200,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 240
+   }
+  ]
+ },
+ {
+  "id": "chicken-adobo",
+  "name": "Chicken adobo",
+  "cuisine": "filipino",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "adobo",
+    "lang": "tl"
+   },
+   {
+    "text": "adobong manok",
+    "lang": "tl"
+   },
+   {
+    "text": "adobong baboy",
+    "lang": "tl"
+   },
+   {
+    "text": "filipino adobo",
+    "lang": "en"
+   },
+   {
+    "text": "pork adobo",
+    "lang": "en"
+   },
+   {
+    "text": "filipino chicken adobo",
+    "lang": "en"
+   },
+   {
+    "text": "아도보",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken with skin, raw, boneless weight",
+    "fdc": 171447,
+    "grams": 800
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 80
+   },
+   {
+    "name": "Vinegar",
+    "fdc": 172237,
+    "grams": 100
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 25
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 10
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 8
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 2
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 150,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 820,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 165
+   }
+  ],
+  "notes": "Edible part only, without bones."
+ },
+ {
+  "id": "pork-sinigang",
+  "name": "Pork sinigang",
+  "cuisine": "filipino",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "sinigang",
+    "lang": "tl"
+   },
+   {
+    "text": "sinigang na baboy",
+    "lang": "tl"
+   },
+   {
+    "text": "filipino sour soup",
+    "lang": "en"
+   },
+   {
+    "text": "tamarind pork soup",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork spareribs, raw, boneless weight",
+    "fdc": 167853,
+    "grams": 500
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 1100,
+    "water": true
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 200
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 100
+   },
+   {
+    "name": "Daikon",
+    "fdc": 168451,
+    "grams": 150
+   },
+   {
+    "name": "Water spinach",
+    "fdc": 169301,
+    "grams": 120
+   },
+   {
+    "name": "Green beans",
+    "fdc": 169961,
+    "grams": 100
+   },
+   {
+    "name": "Eggplant",
+    "fdc": 169228,
+    "grams": 120
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 30
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 25
+   }
+  ],
+  "cookedYieldGrams": 1900,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 380
+   }
+  ]
+ },
+ {
+  "id": "kare-kare",
+  "name": "Kare-kare",
+  "cuisine": "filipino",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "kare-kare na baka",
+    "lang": "tl"
+   },
+   {
+    "text": "karekare",
+    "lang": "tl"
+   },
+   {
+    "text": "filipino peanut stew",
+    "lang": "en"
+   },
+   {
+    "text": "oxtail peanut stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Oxtail, raw, boneless weight",
+    "fdc": 170826,
+    "grams": 700,
+    "proxy": "boneless beef short ribs"
+   },
+   {
+    "name": "Peanut butter",
+    "fdc": 172470,
+    "grams": 130
+   },
+   {
+    "name": "Eggplant",
+    "fdc": 169228,
+    "grams": 200
+   },
+   {
+    "name": "Green beans",
+    "fdc": 169961,
+    "grams": 150
+   },
+   {
+    "name": "Bok choy",
+    "fdc": 170390,
+    "grams": 200
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 100
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 20
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 700,
+    "water": true
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 20
+   }
+  ],
+  "cookedYieldGrams": 1900,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 315
+   }
+  ]
+ },
+ {
+  "id": "nasi-lemak",
+  "name": "Nasi lemak",
+  "cuisine": "malaysian",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "nasi lemak ayam",
+    "lang": "ms"
+   },
+   {
+    "text": "nasi lemak biasa",
+    "lang": "ms"
+   },
+   {
+    "text": "malaysian coconut rice meal",
+    "lang": "en"
+   },
+   {
+    "text": "椰浆饭",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 320
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 200
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 350,
+    "water": true
+   },
+   {
+    "name": "Egg, hard-boiled",
+    "fdc": 173424,
+    "grams": 200
+   },
+   {
+    "name": "Roasted peanuts",
+    "fdc": 173806,
+    "grams": 70
+   },
+   {
+    "name": "Dried anchovies",
+    "fdc": 2706366,
+    "grams": 40,
+    "proxy": "dried shrimp"
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 160
+   },
+   {
+    "name": "Sambal",
+    "fdc": 170501,
+    "grams": 160,
+    "proxy": "crushed tomatoes"
+   },
+   {
+    "name": "Shallots",
+    "fdc": 170499,
+    "grams": 60
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 40
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 20,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 1560,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 390
+   }
+  ],
+  "notes": "Coconut rice with egg, peanuts, anchovies, cucumber and sambal, without fried chicken."
+ },
+ {
+  "id": "beef-rendang",
+  "name": "Beef rendang",
+  "cuisine": "indonesian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "rendang",
+    "lang": "id"
+   },
+   {
+    "text": "rendang daging",
+    "lang": "id"
+   },
+   {
+    "text": "rendang sapi",
+    "lang": "id"
+   },
+   {
+    "text": "rendang curry",
+    "lang": "en"
+   },
+   {
+    "text": "仁当牛肉",
+    "lang": "zh"
+   },
+   {
+    "text": "른당",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Beef chuck, raw",
+    "fdc": 171231,
+    "grams": 500
+   },
+   {
+    "name": "Stewing beef, lean, raw",
+    "fdc": 171206,
+    "grams": 500
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 500
+   },
+   {
+    "name": "Desiccated coconut",
+    "fdc": 170170,
+    "grams": 50
+   },
+   {
+    "name": "Shallots",
+    "fdc": 170499,
+    "grams": 150
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 25
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 30
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 40
+   },
+   {
+    "name": "Lemongrass",
+    "fdc": 168573,
+    "grams": 25
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 20
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 15,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Coriander seed",
+    "fdc": 170922,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 1200,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "id": "curry-laksa",
+  "name": "Curry laksa with shrimp",
+  "cuisine": "malaysian",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "laksa",
+    "lang": "ms"
+   },
+   {
+    "text": "laksa lemak",
+    "lang": "ms"
+   },
+   {
+    "text": "kari laksa",
+    "lang": "ms"
+   },
+   {
+    "text": "curry mee",
+    "lang": "ms"
+   },
+   {
+    "text": "laksa soup",
+    "lang": "en"
+   },
+   {
+    "text": "laksa noodle soup",
+    "lang": "en"
+   },
+   {
+    "text": "shrimp laksa",
+    "lang": "en"
+   },
+   {
+    "text": "叻沙",
+    "lang": "zh"
+   },
+   {
+    "text": "咖喱叻沙",
+    "lang": "zh"
+   },
+   {
+    "text": "ラクサ",
+    "lang": "ja"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Rice noodles, dry",
+    "fdc": 169742,
+    "grams": 240
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 400
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 900
+   },
+   {
+    "name": "Shrimp, raw",
+    "fdc": 175179,
+    "grams": 250
+   },
+   {
+    "name": "Fried tofu",
+    "fdc": 172451,
+    "grams": 120
+   },
+   {
+    "name": "Mung bean sprouts",
+    "fdc": 169957,
+    "grams": 150
+   },
+   {
+    "name": "Shallots",
+    "fdc": 170499,
+    "grams": 80
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 30
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 30
+   },
+   {
+    "name": "Curry powder",
+    "fdc": 170924,
+    "grams": 12
+   },
+   {
+    "name": "Lemongrass",
+    "fdc": 168573,
+    "grams": 20
+   },
+   {
+    "name": "Fish sauce",
+    "fdc": 174531,
+    "grams": 20
+   },
+   {
+    "name": "Dried shrimp",
+    "fdc": 2706366,
+    "grams": 15
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 2100,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 525
+   }
+  ]
+ },
+ {
+  "id": "char-kway-teow",
+  "name": "Char kway teow",
+  "cuisine": "malaysian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "char kuey teow",
+    "lang": "ms"
+   },
+   {
+    "text": "char kuey teow udang",
+    "lang": "ms"
+   },
+   {
+    "text": "stir-fried flat rice noodles",
+    "lang": "en"
+   },
+   {
+    "text": "penang fried noodles",
+    "lang": "en"
+   },
+   {
+    "text": "炒粿条",
+    "lang": "zh"
+   },
+   {
+    "text": "炒粿條",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Rice noodles, dry",
+    "fdc": 169742,
+    "grams": 240
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 330,
+    "water": true
+   },
+   {
+    "name": "Shrimp, raw",
+    "fdc": 175179,
+    "grams": 130
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 110
+   },
+   {
+    "name": "Chinese sausage",
+    "fdc": 2706195,
+    "grams": 60,
+    "proxy": "pork salami"
+   },
+   {
+    "name": "Mung bean sprouts",
+    "fdc": 169957,
+    "grams": 150
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 30
+   },
+   {
+    "name": "Lard",
+    "fdc": 171401,
+    "grams": 45
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 30
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 12
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 960,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 320
+   }
+  ]
+ },
+ {
+  "id": "hainanese-chicken-rice",
+  "name": "Hainanese chicken rice",
+  "cuisine": "singaporean",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "poached",
+  "aliases": [
+   {
+    "text": "海南鸡饭",
+    "lang": "zh"
+   },
+   {
+    "text": "hainan ji fan",
+    "lang": "zh"
+   },
+   {
+    "text": "nasi ayam",
+    "lang": "ms"
+   },
+   {
+    "text": "nasi ayam hainan",
+    "lang": "ms"
+   },
+   {
+    "text": "ข้าวมันไก่",
+    "lang": "th"
+   },
+   {
+    "text": "khao man gai",
+    "lang": "th"
+   },
+   {
+    "text": "singapore chicken rice",
+    "lang": "en"
+   },
+   {
+    "text": "hainan chicken rice",
+    "lang": "en"
+   },
+   {
+    "text": "海南鶏飯",
+    "lang": "ja"
+   },
+   {
+    "text": "カオマンガイ",
+    "lang": "ja"
+   },
+   {
+    "text": "하이난 치킨라이스",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 340
+   },
+   {
+    "name": "Chicken with skin, raw, boneless weight",
+    "fdc": 171447,
+    "grams": 650
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 600
+   },
+   {
+    "name": "Chicken fat",
+    "fdc": 173564,
+    "grams": 25
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 20
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 200
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 25
+   },
+   {
+    "name": "Sesame oil",
+    "fdc": 171016,
+    "grams": 8
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 15
+   }
+  ],
+  "cookedYieldGrams": 1700,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 425
+   }
+  ]
+ },
+ {
+  "id": "nasi-goreng",
+  "name": "Nasi goreng",
+  "cuisine": "indonesian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "nasi goreng ayam",
+    "lang": "id"
+   },
+   {
+    "text": "nasi goreng telur",
+    "lang": "id"
+   },
+   {
+    "text": "nasi goreng kampung",
+    "lang": "id"
+   },
+   {
+    "text": "indonesian fried rice",
+    "lang": "en"
+   },
+   {
+    "text": "malaysian fried rice",
+    "lang": "en"
+   },
+   {
+    "text": "印尼炒饭",
+    "lang": "zh"
+   },
+   {
+    "text": "ナシゴレン",
+    "lang": "ja"
+   },
+   {
+    "text": "나시고렝",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 250
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 360,
+    "water": true
+   },
+   {
+    "name": "Chicken breast, raw",
+    "fdc": 171077,
+    "grams": 150
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 150
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 40
+   },
+   {
+    "name": "Shallots",
+    "fdc": 170499,
+    "grams": 60
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 12
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 25
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 15,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 60
+   },
+   {
+    "name": "Dried shrimp",
+    "fdc": 2706366,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 1000,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate with egg",
+    "grams": 335
+   }
+  ]
+ },
+ {
+  "id": "gado-gado",
+  "name": "Gado-gado",
+  "cuisine": "indonesian",
+  "category": "salad",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "gado gado",
+    "lang": "id"
+   },
+   {
+    "text": "gado-gado betawi",
+    "lang": "id"
+   },
+   {
+    "text": "indonesian peanut salad",
+    "lang": "en"
+   },
+   {
+    "text": "indonesian salad with peanut sauce",
+    "lang": "en"
+   },
+   {
+    "text": "加多加多",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 250
+   },
+   {
+    "name": "Cabbage",
+    "fdc": 169975,
+    "grams": 150
+   },
+   {
+    "name": "Green beans",
+    "fdc": 169961,
+    "grams": 150
+   },
+   {
+    "name": "Mung bean sprouts",
+    "fdc": 169957,
+    "grams": 120
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 120
+   },
+   {
+    "name": "Fried tofu",
+    "fdc": 172451,
+    "grams": 120
+   },
+   {
+    "name": "Tempeh",
+    "fdc": 174272,
+    "grams": 80
+   },
+   {
+    "name": "Egg, hard-boiled",
+    "fdc": 173424,
+    "grams": 150
+   },
+   {
+    "name": "Peanut butter",
+    "fdc": 172470,
+    "grams": 110
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 80
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 20,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 20
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 15
+   }
+  ],
+  "cookedYieldGrams": 1300,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 325
+   }
+  ]
+ },
+ {
+  "id": "chicken-satay",
+  "name": "Chicken satay",
+  "cuisine": "indonesian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "sate",
+    "lang": "id"
+   },
+   {
+    "text": "sate ayam",
+    "lang": "id"
+   },
+   {
+    "text": "satay ayam",
+    "lang": "ms"
+   },
+   {
+    "text": "satay",
+    "lang": "ms"
+   },
+   {
+    "text": "ไก่สะเต๊ะ",
+    "lang": "th"
+   },
+   {
+    "text": "สะเต๊ะ",
+    "lang": "th"
+   },
+   {
+    "text": "satay gai",
+    "lang": "th"
+   },
+   {
+    "text": "chicken satay skewers",
+    "lang": "en"
+   },
+   {
+    "text": "satay chicken",
+    "lang": "en"
+   },
+   {
+    "text": "沙爹鸡肉串",
+    "lang": "zh"
+   },
+   {
+    "text": "沙爹",
+    "lang": "zh"
+   },
+   {
+    "text": "サテ",
+    "lang": "ja"
+   },
+   {
+    "text": "사테",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 650
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 20,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 20
+   },
+   {
+    "name": "Turmeric",
+    "fdc": 172231,
+    "grams": 3
+   },
+   {
+    "name": "Coriander seed",
+    "fdc": 170922,
+    "grams": 5
+   },
+   {
+    "name": "Lemongrass",
+    "fdc": 168573,
+    "grams": 10
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 500,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 skewer without sauce",
+    "grams": 25
+   }
+  ],
+  "notes": "Without peanut sauce."
+ },
+ {
+  "id": "moussaka",
+  "name": "Moussaka",
+  "cuisine": "greek",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "μουσακάς",
+    "lang": "el"
+   },
+   {
+    "text": "mousakas",
+    "lang": "el"
+   },
+   {
+    "text": "greek moussaka",
+    "lang": "en"
+   },
+   {
+    "text": "mousaka",
+    "lang": "en"
+   },
+   {
+    "text": "مسقعة",
+    "lang": "ar"
+   },
+   {
+    "text": "musakka",
+    "lang": "tr"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Eggplant",
+    "fdc": 169228,
+    "grams": 1000
+   },
+   {
+    "name": "Ground lamb, raw",
+    "fdc": 174370,
+    "grams": 500
+   },
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 400
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 400
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 60
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 50
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 50
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 500
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 100
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 60
+   },
+   {
+    "name": "Red wine",
+    "fdc": 173190,
+    "grams": 80
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 2
+   }
+  ],
+  "cookedYieldGrams": 2150,
+  "servings": 8,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 piece",
+    "grams": 270
+   }
+  ]
+ },
+ {
+  "id": "chicken-souvlaki",
+  "name": "Chicken souvlaki",
+  "cuisine": "greek",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "σουβλάκι κοτόπουλο",
+    "lang": "el"
+   },
+   {
+    "text": "σουβλάκι",
+    "lang": "el"
+   },
+   {
+    "text": "souvlaki",
+    "lang": "el"
+   },
+   {
+    "text": "souvlaki skewer",
+    "lang": "en"
+   },
+   {
+    "text": "greek chicken skewers",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken breast, raw",
+    "fdc": 171077,
+    "grams": 650
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 25
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 25
+   },
+   {
+    "name": "Oregano",
+    "fdc": 171328,
+    "grams": 3
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 520,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 skewer",
+    "grams": 85
+   }
+  ]
+ },
+ {
+  "id": "horiatiki",
+  "name": "Greek salad",
+  "cuisine": "greek",
+  "category": "salad",
+  "state": "raw",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "χωριάτικη",
+    "lang": "el"
+   },
+   {
+    "text": "χωριάτικη σαλάτα",
+    "lang": "el"
+   },
+   {
+    "text": "horiatiki",
+    "lang": "el"
+   },
+   {
+    "text": "ελληνική σαλάτα",
+    "lang": "el"
+   },
+   {
+    "text": "horiatiki salad",
+    "lang": "en"
+   },
+   {
+    "text": "greek village salad",
+    "lang": "en"
+   },
+   {
+    "text": "greek salad with feta",
+    "lang": "en"
+   },
+   {
+    "text": "ensalada griega",
+    "lang": "es"
+   },
+   {
+    "text": "salade grecque",
+    "lang": "fr"
+   },
+   {
+    "text": "griechischer Salat",
+    "lang": "de"
+   },
+   {
+    "text": "Bauernsalat",
+    "lang": "de"
+   },
+   {
+    "text": "グリークサラダ",
+    "lang": "ja"
+   },
+   {
+    "text": "그릭샐러드",
+    "lang": "ko"
+   },
+   {
+    "text": "希腊沙拉",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 280
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 180
+   },
+   {
+    "name": "Green bell pepper",
+    "fdc": 170427,
+    "grams": 50
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 40
+   },
+   {
+    "name": "Black olives",
+    "fdc": 169094,
+    "grams": 45
+   },
+   {
+    "name": "Feta",
+    "fdc": 173420,
+    "grams": 110
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 30
+   },
+   {
+    "name": "Vinegar",
+    "fdc": 172237,
+    "grams": 8
+   },
+   {
+    "name": "Oregano",
+    "fdc": 171328,
+    "grams": 1
+   }
+  ],
+  "cookedYieldGrams": 720,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 240
+   }
+  ],
+  "notes": "With olive oil dressing."
+ },
+ {
+  "id": "fattoush",
+  "name": "Fattoush",
+  "cuisine": "lebanese",
+  "category": "salad",
+  "state": "raw",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "فتوش",
+    "lang": "ar"
+   },
+   {
+    "text": "fattouche",
+    "lang": "en"
+   },
+   {
+    "text": "fattoush salad",
+    "lang": "en"
+   },
+   {
+    "text": "lebanese bread salad",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Romaine lettuce",
+    "fdc": 169247,
+    "grams": 200
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 180
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 150
+   },
+   {
+    "name": "Pita bread",
+    "fdc": 172816,
+    "grams": 60
+   },
+   {
+    "name": "Radish",
+    "fdc": 169276,
+    "grams": 40
+   },
+   {
+    "name": "Parsley",
+    "fdc": 170416,
+    "grams": 20
+   },
+   {
+    "name": "Mint",
+    "fdc": 173475,
+    "grams": 10
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 45
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 30
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 20
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 700,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 175
+   }
+  ]
+ },
+ {
+  "id": "chicken-shawarma",
+  "name": "Chicken shawarma",
+  "cuisine": "lebanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "roasted",
+  "aliases": [
+   {
+    "text": "شاورما دجاج",
+    "lang": "ar"
+   },
+   {
+    "text": "شاورما الدجاج",
+    "lang": "ar"
+   },
+   {
+    "text": "shawarma djaj",
+    "lang": "ar"
+   },
+   {
+    "text": "shawarma",
+    "lang": "en"
+   },
+   {
+    "text": "chicken shawarma meat",
+    "lang": "en"
+   },
+   {
+    "text": "shawarma plate meat",
+    "lang": "en"
+   },
+   {
+    "text": "tavuk şavurma",
+    "lang": "tr"
+   },
+   {
+    "text": "沙威玛",
+    "lang": "zh"
+   },
+   {
+    "text": "シャワルマ",
+    "lang": "ja"
+   },
+   {
+    "text": "샤와르마",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 800
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 30
+   },
+   {
+    "name": "Plain yogurt",
+    "fdc": 171284,
+    "grams": 60
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 25
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 12
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 4
+   },
+   {
+    "name": "Paprika",
+    "fdc": 171329,
+    "grams": 4
+   },
+   {
+    "name": "Turmeric",
+    "fdc": 172231,
+    "grams": 2
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   }
+  ],
+  "cookedYieldGrams": 600,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving of meat",
+    "grams": 120
+   }
+  ],
+  "notes": "Meat only, without bread or sauce."
+ },
+ {
+  "id": "chicken-shawarma-wrap",
+  "name": "Chicken shawarma wrap",
+  "cuisine": "lebanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "ساندويتش شاورما دجاج",
+    "lang": "ar"
+   },
+   {
+    "text": "شاورما دجاج صاج",
+    "lang": "ar"
+   },
+   {
+    "text": "shawarma wrap",
+    "lang": "en"
+   },
+   {
+    "text": "chicken shawarma sandwich",
+    "lang": "en"
+   },
+   {
+    "text": "shawarma roll",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pita bread",
+    "fdc": 172816,
+    "grams": 160
+   },
+   {
+    "name": "Chicken leg meat, cooked",
+    "fdc": 2705983,
+    "grams": 220
+   },
+   {
+    "name": "Garlic sauce",
+    "fdc": 2710169,
+    "grams": 40
+   },
+   {
+    "name": "Pickles",
+    "fdc": 2710078,
+    "grams": 50
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 60
+   },
+   {
+    "name": "Romaine lettuce",
+    "fdc": 169247,
+    "grams": 30
+   }
+  ],
+  "cookedYieldGrams": 560,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 wrap",
+    "grams": 280
+   }
+  ]
+ },
+ {
+  "id": "mujaddara",
+  "name": "Mujaddara",
+  "cuisine": "lebanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "مجدرة",
+    "lang": "ar"
+   },
+   {
+    "text": "mujadara",
+    "lang": "ar"
+   },
+   {
+    "text": "mjadra",
+    "lang": "ar"
+   },
+   {
+    "text": "mudardara",
+    "lang": "ar"
+   },
+   {
+    "text": "lentils and rice with caramelised onions",
+    "lang": "en"
+   },
+   {
+    "text": "lebanese lentils and rice",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Brown lentils, dry",
+    "fdc": 172420,
+    "grams": 200
+   },
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 180
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 400
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 70
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 950,
+    "water": true
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1250,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 195
+   }
+  ]
+ },
+ {
+  "id": "kafta",
+  "name": "Beef and lamb kofta kebab",
+  "cuisine": "lebanese",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "كفتة",
+    "lang": "ar"
+   },
+   {
+    "text": "كفتة مشوية",
+    "lang": "ar"
+   },
+   {
+    "text": "kafta",
+    "lang": "ar"
+   },
+   {
+    "text": "kefta",
+    "lang": "ar"
+   },
+   {
+    "text": "kofta mashwi",
+    "lang": "ar"
+   },
+   {
+    "text": "köfte",
+    "lang": "tr"
+   },
+   {
+    "text": "adana kebap",
+    "lang": "tr"
+   },
+   {
+    "text": "ızgara köfte",
+    "lang": "tr"
+   },
+   {
+    "text": "adana kebabı",
+    "lang": "tr"
+   },
+   {
+    "text": "kafta kebab",
+    "lang": "en"
+   },
+   {
+    "text": "kofta kebab",
+    "lang": "en"
+   },
+   {
+    "text": "grilled kofta",
+    "lang": "en"
+   },
+   {
+    "text": "adana kebab",
+    "lang": "en"
+   },
+   {
+    "text": "turkish meatballs",
+    "lang": "en"
+   },
+   {
+    "text": "μπιφτέκι",
+    "lang": "el"
+   },
+   {
+    "text": "μπιφτέκια",
+    "lang": "el"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Ground beef 10% fat, raw",
+    "fdc": 174030,
+    "grams": 400
+   },
+   {
+    "name": "Ground lamb, raw",
+    "fdc": 174370,
+    "grams": 200
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 100
+   },
+   {
+    "name": "Parsley",
+    "fdc": 170416,
+    "grams": 30
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Allspice",
+    "fdc": 171315,
+    "grams": 2
+   }
+  ],
+  "cookedYieldGrams": 520,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 skewer",
+    "grams": 85
+   }
+  ]
+ },
+ {
+  "id": "manakish-zaatar",
+  "name": "Manakish with za'atar",
+  "cuisine": "lebanese",
+  "category": "bread",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "مناقيش",
+    "lang": "ar"
+   },
+   {
+    "text": "مناقيش زعتر",
+    "lang": "ar"
+   },
+   {
+    "text": "منقوشة زعتر",
+    "lang": "ar"
+   },
+   {
+    "text": "manakeesh",
+    "lang": "ar"
+   },
+   {
+    "text": "manaeesh",
+    "lang": "ar"
+   },
+   {
+    "text": "man'oushe",
+    "lang": "ar"
+   },
+   {
+    "text": "zaatar flatbread",
+    "lang": "en"
+   },
+   {
+    "text": "zaatar bread",
+    "lang": "en"
+   },
+   {
+    "text": "za'atar manakish",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 360
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 210,
+    "water": true
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 70
+   },
+   {
+    "name": "Dry yeast",
+    "fdc": 175043,
+    "grams": 4
+   },
+   {
+    "name": "Thyme",
+    "fdc": 170938,
+    "grams": 20
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 25
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 6
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 620,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 flatbread",
+    "grams": 155
+   }
+  ]
+ },
+ {
+  "id": "menemen",
+  "name": "Menemen",
+  "cuisine": "turkish",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "scrambled",
+  "aliases": [
+   {
+    "text": "peynirsiz menemen",
+    "lang": "tr"
+   },
+   {
+    "text": "menemen sade",
+    "lang": "tr"
+   },
+   {
+    "text": "turkish scrambled eggs with tomato",
+    "lang": "en"
+   },
+   {
+    "text": "turkish eggs with tomato and pepper",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 220
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 300
+   },
+   {
+    "name": "Green bell pepper",
+    "fdc": 170427,
+    "grams": 120
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 22
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 3
+   }
+  ],
+  "cookedYieldGrams": 520,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 260
+   }
+  ]
+ },
+ {
+  "id": "shakshuka",
+  "name": "Shakshuka",
+  "cuisine": "middle-eastern",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "شكشوكة",
+    "lang": "ar"
+   },
+   {
+    "text": "shakshouka",
+    "lang": "ar"
+   },
+   {
+    "text": "chakchouka",
+    "lang": "ar"
+   },
+   {
+    "text": "שקשוקה",
+    "lang": "he"
+   },
+   {
+    "text": "eggs in tomato sauce",
+    "lang": "en"
+   },
+   {
+    "text": "eggs poached in tomato sauce",
+    "lang": "en"
+   },
+   {
+    "text": "シャクシュカ",
+    "lang": "ja"
+   },
+   {
+    "text": "에그인헬",
+    "lang": "ko"
+   },
+   {
+    "text": "샥슈카",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 300
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 450
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 150
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 30
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Paprika",
+    "fdc": 171329,
+    "grams": 3
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 860,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "2 eggs with sauce",
+    "grams": 285
+   }
+  ]
+ },
+ {
+  "id": "lahmacun",
+  "name": "Lahmacun",
+  "cuisine": "turkish",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "lahmacun acılı",
+    "lang": "tr"
+   },
+   {
+    "text": "لحم بعجين",
+    "lang": "ar"
+   },
+   {
+    "text": "lahm bi ajeen",
+    "lang": "ar"
+   },
+   {
+    "text": "turkish pizza",
+    "lang": "en"
+   },
+   {
+    "text": "turkish flatbread with minced meat",
+    "lang": "en"
+   },
+   {
+    "text": "λαχματζούν",
+    "lang": "el"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 360
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 220,
+    "water": true
+   },
+   {
+    "name": "Ground lamb, raw",
+    "fdc": 174370,
+    "grams": 220
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 120
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 80
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 60
+   },
+   {
+    "name": "Tomato paste",
+    "fdc": 170459,
+    "grams": 25
+   },
+   {
+    "name": "Parsley",
+    "fdc": 170416,
+    "grams": 20
+   },
+   {
+    "name": "Dry yeast",
+    "fdc": 175043,
+    "grams": 4
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 10
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 flatbread",
+    "grams": 225
+   }
+  ]
+ },
+ {
+  "id": "imam-bayildi",
+  "name": "Imam bayildi",
+  "cuisine": "turkish",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "imambayıldı",
+    "lang": "tr"
+   },
+   {
+    "text": "imam bayıldı",
+    "lang": "tr"
+   },
+   {
+    "text": "ιμάμ",
+    "lang": "el"
+   },
+   {
+    "text": "ιμάμ μπαϊλντί",
+    "lang": "el"
+   },
+   {
+    "text": "turkish stuffed eggplant in olive oil",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Eggplant",
+    "fdc": 169228,
+    "grams": 900
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 200
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 250
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 80
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Parsley",
+    "fdc": 170416,
+    "grams": 10
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 5
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 1000,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 stuffed eggplant",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "id": "chicken-tagine",
+  "name": "Chicken tagine with apricots",
+  "cuisine": "moroccan",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "طاجين دجاج",
+    "lang": "ar"
+   },
+   {
+    "text": "طاجين",
+    "lang": "ar"
+   },
+   {
+    "text": "tajine",
+    "lang": "ar"
+   },
+   {
+    "text": "tagine",
+    "lang": "ar"
+   },
+   {
+    "text": "tajine de poulet",
+    "lang": "fr"
+   },
+   {
+    "text": "tajine poulet",
+    "lang": "fr"
+   },
+   {
+    "text": "moroccan chicken tagine",
+    "lang": "en"
+   },
+   {
+    "text": "moroccan tagine",
+    "lang": "en"
+   },
+   {
+    "text": "moroccan chicken stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 700
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 250
+   },
+   {
+    "name": "Dried apricots",
+    "fdc": 173941,
+    "grams": 120
+   },
+   {
+    "name": "Chickpeas, canned, drained",
+    "fdc": 173800,
+    "grams": 200
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 35
+   },
+   {
+    "name": "Almonds",
+    "fdc": 170567,
+    "grams": 30
+   },
+   {
+    "name": "Honey",
+    "fdc": 169640,
+    "grams": 15
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 300
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 3
+   },
+   {
+    "name": "Cumin",
+    "fdc": 170923,
+    "grams": 4
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 10
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1350,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 270
+   }
+  ]
+ },
+ {
+  "id": "harira",
+  "name": "Harira",
+  "cuisine": "moroccan",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "حريرة",
+    "lang": "ar"
+   },
+   {
+    "text": "soupe harira",
+    "lang": "fr"
+   },
+   {
+    "text": "moroccan lentil and chickpea soup",
+    "lang": "en"
+   },
+   {
+    "text": "harira soup",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Lamb cubes, lean, raw",
+    "fdc": 172508,
+    "grams": 250
+   },
+   {
+    "name": "Brown lentils, dry",
+    "fdc": 172420,
+    "grams": 100
+   },
+   {
+    "name": "Chickpeas, canned, drained",
+    "fdc": 173800,
+    "grams": 200
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 500
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Celery",
+    "fdc": 169988,
+    "grams": 80
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 20
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 30
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 1200,
+    "water": true
+   },
+   {
+    "name": "Cilantro",
+    "fdc": 169997,
+    "grams": 20
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 2
+   }
+  ],
+  "cookedYieldGrams": 2100,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 350
+   }
+  ]
+ },
+ {
+  "id": "jollof-rice",
+  "name": "Jollof rice",
+  "cuisine": "west-african",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "jollof",
+    "lang": "en"
+   },
+   {
+    "text": "nigerian jollof rice",
+    "lang": "en"
+   },
+   {
+    "text": "ghanaian jollof",
+    "lang": "en"
+   },
+   {
+    "text": "party jollof",
+    "lang": "en"
+   },
+   {
+    "text": "benachin",
+    "lang": "en"
+   },
+   {
+    "text": "riz au gras",
+    "lang": "fr"
+   },
+   {
+    "text": "riz jollof",
+    "lang": "fr"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 420
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 450
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 180
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 200
+   },
+   {
+    "name": "Tomato paste",
+    "fdc": 170459,
+    "grams": 70
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 85
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 650
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 10
+   },
+   {
+    "name": "Curry powder",
+    "fdc": 170924,
+    "grams": 3
+   },
+   {
+    "name": "Thyme",
+    "fdc": 170938,
+    "grams": 2
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 1600,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "id": "waakye",
+  "name": "Waakye",
+  "cuisine": "ghanaian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "ghanaian rice and beans",
+    "lang": "en"
+   },
+   {
+    "text": "waakye rice",
+    "lang": "en"
+   },
+   {
+    "text": "waache",
+    "lang": "en"
+   },
+   {
+    "text": "shinkafa da wake",
+    "lang": "ha"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 280
+   },
+   {
+    "name": "Black-eyed peas, dry",
+    "fdc": 173758,
+    "grams": 150
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 950,
+    "water": true
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1150,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 190
+   }
+  ],
+  "notes": "Rice and beans only, without stew or other sides."
+ },
+ {
+  "id": "doro-wat",
+  "name": "Doro wat",
+  "cuisine": "ethiopian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "ዶሮ ወጥ",
+    "lang": "am"
+   },
+   {
+    "text": "ዶሮ ወጥ በእንቁላል",
+    "lang": "am"
+   },
+   {
+    "text": "doro wot",
+    "lang": "en"
+   },
+   {
+    "text": "doro wett",
+    "lang": "en"
+   },
+   {
+    "text": "ethiopian chicken stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 600
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 700
+   },
+   {
+    "name": "Clarified butter",
+    "fdc": 171314,
+    "grams": 80
+   },
+   {
+    "name": "Berbere",
+    "fdc": 171319,
+    "grams": 35,
+    "proxy": "chili powder"
+   },
+   {
+    "name": "Egg, hard-boiled",
+    "fdc": 173424,
+    "grams": 200
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 20
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 15
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 200,
+    "water": true
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 15
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 1250,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 ladle with egg",
+    "grams": 210
+   }
+  ]
+ },
+ {
+  "id": "misir-wat",
+  "name": "Misir wat",
+  "cuisine": "ethiopian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "ምስር ወጥ",
+    "lang": "am"
+   },
+   {
+    "text": "misir wot",
+    "lang": "en"
+   },
+   {
+    "text": "ethiopian red lentil stew",
+    "lang": "en"
+   },
+   {
+    "text": "mesir wat",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Red lentils, dry",
+    "fdc": 174284,
+    "grams": 250
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 250
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 55
+   },
+   {
+    "name": "Berbere",
+    "fdc": 171319,
+    "grams": 20,
+    "proxy": "chili powder"
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 10
+   },
+   {
+    "name": "Tomato paste",
+    "fdc": 170459,
+    "grams": 25
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 800,
+    "water": true
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1050,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 120
+   }
+  ]
+ },
+ {
+  "id": "egusi-soup",
+  "name": "Egusi soup",
+  "cuisine": "nigerian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "egusi",
+    "lang": "en"
+   },
+   {
+    "text": "egusi stew",
+    "lang": "en"
+   },
+   {
+    "text": "melon seed soup",
+    "lang": "en"
+   },
+   {
+    "text": "nigerian egusi soup",
+    "lang": "en"
+   },
+   {
+    "text": "ọbẹ̀ ẹ̀gúsí",
+    "lang": "yo"
+   },
+   {
+    "text": "obe egusi",
+    "lang": "yo"
+   },
+   {
+    "text": "ofe egusi",
+    "lang": "ig"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Egusi (melon) seeds, ground",
+    "fdc": 169407,
+    "grams": 200,
+    "proxy": "dried watermelon seed kernels"
+   },
+   {
+    "name": "Red palm oil",
+    "fdc": 171015,
+    "grams": 70
+   },
+   {
+    "name": "Stewing beef, lean, raw",
+    "fdc": 171206,
+    "grams": 400
+   },
+   {
+    "name": "Spinach",
+    "fdc": 168462,
+    "grams": 350
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 150
+   },
+   {
+    "name": "Dried shrimp",
+    "fdc": 2706366,
+    "grams": 20
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 10
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 600
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1500,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "id": "ugali",
+  "name": "Ugali",
+  "cuisine": "east-african",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "ugali wa sembe",
+    "lang": "sw"
+   },
+   {
+    "text": "ugali wa mahindi",
+    "lang": "sw"
+   },
+   {
+    "text": "nshima",
+    "lang": "en"
+   },
+   {
+    "text": "sadza",
+    "lang": "en"
+   },
+   {
+    "text": "pap",
+    "lang": "en"
+   },
+   {
+    "text": "posho",
+    "lang": "en"
+   },
+   {
+    "text": "maize meal porridge",
+    "lang": "en"
+   },
+   {
+    "text": "mealie pap",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White cornmeal, dry",
+    "fdc": 169750,
+    "grams": 280
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 750,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 225
+   }
+  ]
+ },
+ {
+  "id": "bobotie",
+  "name": "Bobotie",
+  "cuisine": "south-african",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "south african meatloaf with egg custard",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Ground beef 10% fat, raw",
+    "fdc": 174030,
+    "grams": 700
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 200
+   },
+   {
+    "name": "White bread",
+    "fdc": 2707598,
+    "grams": 60
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 300
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 150
+   },
+   {
+    "name": "Raisins",
+    "fdc": 168165,
+    "grams": 50
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 20
+   },
+   {
+    "name": "Curry powder",
+    "fdc": 170924,
+    "grams": 12
+   },
+   {
+    "name": "Chutney",
+    "fdc": 2709309,
+    "grams": 50
+   },
+   {
+    "name": "Turmeric",
+    "fdc": 172231,
+    "grams": 2
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1250,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "slice",
+    "label": "1 slice",
+    "grams": 210
+   }
+  ]
+ },
+ {
+  "id": "groundnut-stew",
+  "name": "West African peanut stew with chicken",
+  "cuisine": "west-african",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "groundnut stew",
+    "lang": "en"
+   },
+   {
+    "text": "maafe",
+    "lang": "en"
+   },
+   {
+    "text": "mafe",
+    "lang": "en"
+   },
+   {
+    "text": "peanut stew",
+    "lang": "en"
+   },
+   {
+    "text": "african peanut stew",
+    "lang": "en"
+   },
+   {
+    "text": "groundnut soup",
+    "lang": "en"
+   },
+   {
+    "text": "maafé",
+    "lang": "wo"
+   },
+   {
+    "text": "mafé",
+    "lang": "wo"
+   },
+   {
+    "text": "mafé de poulet",
+    "lang": "fr"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 600
+   },
+   {
+    "name": "Peanut butter",
+    "fdc": 172470,
+    "grams": 160
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 400
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 180
+   },
+   {
+    "name": "Sweet potato, raw",
+    "fdc": 168482,
+    "grams": 300
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 20
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 15
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 12
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 8
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 400
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1650,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 275
+   }
+  ]
+ },
+ {
+  "id": "jerk-chicken",
+  "name": "Jerk chicken",
+  "cuisine": "jamaican",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "grilled",
+  "aliases": [
+   {
+    "text": "jamaican jerk chicken",
+    "lang": "en"
+   },
+   {
+    "text": "jerk chicken thighs",
+    "lang": "en"
+   },
+   {
+    "text": "pollo jerk",
+    "lang": "es"
+   },
+   {
+    "text": "牙买加烤鸡",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh with skin, raw",
+    "fdc": 172385,
+    "grams": 450
+   },
+   {
+    "name": "Chicken thigh, skinless, raw",
+    "fdc": 173627,
+    "grams": 400
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 10
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 25
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 25
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 40
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 12
+   },
+   {
+    "name": "Palm sugar",
+    "fdc": 168833,
+    "grams": 15,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Allspice",
+    "fdc": 171315,
+    "grams": 5
+   },
+   {
+    "name": "Thyme",
+    "fdc": 170938,
+    "grams": 3
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 640,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 piece without bone",
+    "grams": 130
+   }
+  ],
+  "notes": "Edible part only. About half of the pieces are counted with skin."
+ },
+ {
+  "id": "rice-and-peas",
+  "name": "Rice and peas",
+  "cuisine": "jamaican",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "jamaican rice and peas",
+    "lang": "en"
+   },
+   {
+    "text": "caribbean rice and peas",
+    "lang": "en"
+   },
+   {
+    "text": "coconut rice and beans",
+    "lang": "en"
+   },
+   {
+    "text": "caribbean rice and beans",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 350
+   },
+   {
+    "name": "Kidney beans, dry",
+    "fdc": 175193,
+    "grams": 130
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 300
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 800,
+    "water": true
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 30
+   },
+   {
+    "name": "Thyme",
+    "fdc": 170938,
+    "grams": 2
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 9
+   }
+  ],
+  "cookedYieldGrams": 1300,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 190
+   }
+  ]
+ },
+ {
+  "id": "ackee-and-saltfish",
+  "name": "Ackee and saltfish",
+  "cuisine": "jamaican",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "sauteed",
+  "aliases": [
+   {
+    "text": "ackee and salt fish",
+    "lang": "en"
+   },
+   {
+    "text": "ackee saltfish",
+    "lang": "en"
+   },
+   {
+    "text": "ackee & saltfish",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Ackee, canned, drained",
+    "fdc": 171705,
+    "grams": 400,
+    "proxy": "avocado"
+   },
+   {
+    "name": "Salted cod, soaked and cooked",
+    "fdc": 171956,
+    "grams": 250,
+    "proxy": "cooked Atlantic cod"
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 100
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 80
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 80
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 25
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 20
+   },
+   {
+    "name": "Thyme",
+    "fdc": 170938,
+    "grams": 1
+   }
+  ],
+  "cookedYieldGrams": 760,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 190
+   }
+  ]
+ },
+ {
+  "id": "fish-and-chips",
+  "name": "Fish and chips",
+  "cuisine": "british",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "fish & chips",
+    "lang": "en"
+   },
+   {
+    "text": "fish n chips",
+    "lang": "en"
+   },
+   {
+    "text": "battered fish and chips",
+    "lang": "en"
+   },
+   {
+    "text": "fish supper",
+    "lang": "en"
+   },
+   {
+    "text": "pescado con papas fritas",
+    "lang": "es"
+   },
+   {
+    "text": "フィッシュアンドチップス",
+    "lang": "ja"
+   },
+   {
+    "text": "피쉬앤칩스",
+    "lang": "ko"
+   },
+   {
+    "text": "炸鱼薯条",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Cod, raw",
+    "fdc": 171955,
+    "grams": 360
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 80
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 110,
+    "water": true
+   },
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 550
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 1500,
+    "uptake": 0.05
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 800,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 400
+   }
+  ]
+ },
+ {
+  "id": "yorkshire-pudding",
+  "name": "Yorkshire pudding",
+  "cuisine": "british",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "yorkshire puddings",
+    "lang": "en"
+   },
+   {
+    "text": "yorkies",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 140
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 150
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 200
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 40,
+    "uptake": 0.8
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 2
+   }
+  ],
+  "cookedYieldGrams": 360,
+  "servings": 8,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 pudding",
+    "grams": 45
+   }
+  ]
+ },
+ {
+  "id": "bangers-and-mash",
+  "name": "Bangers and mash with gravy",
+  "cuisine": "british",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "boiled and fried",
+  "aliases": [
+   {
+    "text": "bangers and mash",
+    "lang": "en"
+   },
+   {
+    "text": "sausage and mash",
+    "lang": "en"
+   },
+   {
+    "text": "sausages and mash",
+    "lang": "en"
+   },
+   {
+    "text": "sausage and mashed potatoes",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork sausages, cooked",
+    "fdc": 2706191,
+    "grams": 220
+   },
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 480
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 60
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 25
+   },
+   {
+    "name": "Gravy",
+    "fdc": 2707149,
+    "grams": 140
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 40
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 450
+   }
+  ]
+ },
+ {
+  "id": "full-english-breakfast",
+  "name": "Full English breakfast",
+  "cuisine": "british",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "fried",
+  "aliases": [
+   {
+    "text": "english breakfast",
+    "lang": "en"
+   },
+   {
+    "text": "fry-up",
+    "lang": "en"
+   },
+   {
+    "text": "full english",
+    "lang": "en"
+   },
+   {
+    "text": "full breakfast",
+    "lang": "en"
+   },
+   {
+    "text": "cooked breakfast",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork sausages, cooked",
+    "fdc": 2706191,
+    "grams": 90
+   },
+   {
+    "name": "Bacon, cooked",
+    "fdc": 2705889,
+    "grams": 35
+   },
+   {
+    "name": "Fried egg",
+    "fdc": 2707155,
+    "grams": 100
+   },
+   {
+    "name": "Baked beans",
+    "fdc": 2707390,
+    "grams": 130
+   },
+   {
+    "name": "White bread",
+    "fdc": 2707598,
+    "grams": 60
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 80
+   },
+   {
+    "name": "Mushrooms",
+    "fdc": 169251,
+    "grams": 60
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 3
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 520,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 520
+   }
+  ]
+ },
+ {
+  "id": "beans-on-toast",
+  "name": "Beans on toast",
+  "cuisine": "british",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "toasted",
+  "aliases": [
+   {
+    "text": "baked beans on toast",
+    "lang": "en"
+   },
+   {
+    "text": "beans and toast",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Baked beans",
+    "fdc": 2707390,
+    "grams": 210
+   },
+   {
+    "name": "White bread",
+    "fdc": 2707598,
+    "grams": 80
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 12
+   }
+  ],
+  "cookedYieldGrams": 300,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "2 slices with beans",
+    "grams": 300
+   }
+  ]
+ },
+ {
+  "id": "avocado-toast",
+  "name": "Avocado toast",
+  "cuisine": "american",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "toasted",
+  "aliases": [
+   {
+    "text": "avo toast",
+    "lang": "en"
+   },
+   {
+    "text": "smashed avocado on toast",
+    "lang": "en"
+   },
+   {
+    "text": "avocado on toast",
+    "lang": "en"
+   },
+   {
+    "text": "tostada de aguacate",
+    "lang": "es"
+   },
+   {
+    "text": "toast à l'avocat",
+    "lang": "fr"
+   },
+   {
+    "text": "tartine avocat",
+    "lang": "fr"
+   },
+   {
+    "text": "アボカドトースト",
+    "lang": "ja"
+   },
+   {
+    "text": "아보카도 토스트",
+    "lang": "ko"
+   },
+   {
+    "text": "牛油果吐司",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Whole wheat bread",
+    "fdc": 2707709,
+    "grams": 55
+   },
+   {
+    "name": "Avocado",
+    "fdc": 171705,
+    "grams": 90
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 4
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 4
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 1
+   }
+  ],
+  "cookedYieldGrams": 150,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "slice",
+    "label": "1 slice",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "id": "coq-au-vin",
+  "name": "Coq au vin",
+  "cuisine": "french",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "poulet au vin rouge",
+    "lang": "fr"
+   },
+   {
+    "text": "chicken in red wine",
+    "lang": "en"
+   },
+   {
+    "text": "chicken braised in red wine",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken thigh with skin, raw",
+    "fdc": 172385,
+    "grams": 800
+   },
+   {
+    "name": "Red wine",
+    "fdc": 173190,
+    "grams": 500
+   },
+   {
+    "name": "Bacon, raw",
+    "fdc": 168277,
+    "grams": 90
+   },
+   {
+    "name": "Mushrooms",
+    "fdc": 169251,
+    "grams": 250
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 200
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 120
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 25
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 20
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 200
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 1500,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 300
+   }
+  ]
+ },
+ {
+  "id": "salade-nicoise",
+  "name": "Salade niçoise",
+  "cuisine": "french",
+  "category": "salad",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "salade niçoise au thon",
+    "lang": "fr"
+   },
+   {
+    "text": "nicoise salad",
+    "lang": "en"
+   },
+   {
+    "text": "salad nicoise",
+    "lang": "en"
+   },
+   {
+    "text": "tuna nicoise salad",
+    "lang": "en"
+   },
+   {
+    "text": "ニース風サラダ",
+    "lang": "ja"
+   },
+   {
+    "text": "ensalada nizarda",
+    "lang": "es"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tuna canned in oil, drained",
+    "fdc": 173708,
+    "grams": 160
+   },
+   {
+    "name": "Egg, hard-boiled",
+    "fdc": 173424,
+    "grams": 150
+   },
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 220
+   },
+   {
+    "name": "Green beans",
+    "fdc": 169961,
+    "grams": 130
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 150
+   },
+   {
+    "name": "Romaine lettuce",
+    "fdc": 169247,
+    "grams": 80
+   },
+   {
+    "name": "Black olives",
+    "fdc": 169094,
+    "grams": 40
+   },
+   {
+    "name": "Anchovies in oil, drained",
+    "fdc": 174183,
+    "grams": 15
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 35
+   },
+   {
+    "name": "Vinegar",
+    "fdc": 172237,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 980,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 325
+   }
+  ]
+ },
+ {
+  "id": "croque-monsieur",
+  "name": "Croque monsieur",
+  "cuisine": "french",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "croque-monsieur",
+    "lang": "fr"
+   },
+   {
+    "text": "croque",
+    "lang": "fr"
+   },
+   {
+    "text": "french ham and cheese sandwich",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White bread",
+    "fdc": 2707598,
+    "grams": 140
+   },
+   {
+    "name": "Ham, sliced",
+    "fdc": 173864,
+    "grams": 90
+   },
+   {
+    "name": "Gruyere",
+    "fdc": 171242,
+    "grams": 90
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 16
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 8
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 100
+   }
+  ],
+  "cookedYieldGrams": 420,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 sandwich",
+    "grams": 210
+   }
+  ]
+ },
+ {
+  "id": "cassoulet",
+  "name": "Cassoulet",
+  "cuisine": "french",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "cassoulet toulousain",
+    "lang": "fr"
+   },
+   {
+    "text": "french white bean and meat stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White beans, dry",
+    "fdc": 175202,
+    "grams": 400
+   },
+   {
+    "name": "Duck with skin, raw, boneless weight",
+    "fdc": 172408,
+    "grams": 250
+   },
+   {
+    "name": "Pork sausage, raw",
+    "fdc": 171631,
+    "grams": 300
+   },
+   {
+    "name": "Pork belly, raw",
+    "fdc": 167812,
+    "grams": 100
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 100
+   },
+   {
+    "name": "Crushed tomatoes",
+    "fdc": 170501,
+    "grams": 150
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 1000
+   },
+   {
+    "name": "Dry breadcrumbs",
+    "fdc": 174928,
+    "grams": 40
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 2000,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 335
+   }
+  ]
+ },
+ {
+  "id": "tortilla-espanola",
+  "name": "Spanish omelette",
+  "cuisine": "spanish",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "fried",
+  "aliases": [
+   {
+    "text": "tortilla española",
+    "lang": "es"
+   },
+   {
+    "text": "tortilla de patatas",
+    "lang": "es"
+   },
+   {
+    "text": "tortilla de papas",
+    "lang": "es"
+   },
+   {
+    "text": "tortilla de patata",
+    "lang": "es"
+   },
+   {
+    "text": "spanish tortilla",
+    "lang": "en"
+   },
+   {
+    "text": "spanish potato omelette",
+    "lang": "en"
+   },
+   {
+    "text": "spanish omelet",
+    "lang": "en"
+   },
+   {
+    "text": "potato omelette",
+    "lang": "en"
+   },
+   {
+    "text": "omelette espagnole",
+    "lang": "fr"
+   },
+   {
+    "text": "スパニッシュオムレツ",
+    "lang": "ja"
+   },
+   {
+    "text": "스페인식 오믈렛",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Potato",
+    "fdc": 170026,
+    "grams": 500
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 300
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 250,
+    "uptake": 0.22
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 800,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "slice",
+    "label": "1 wedge",
+    "grams": 160
+   }
+  ]
+ },
+ {
+  "id": "gambas-al-ajillo",
+  "name": "Gambas al ajillo",
+  "cuisine": "spanish",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "sauteed",
+  "aliases": [
+   {
+    "text": "camarones al ajillo",
+    "lang": "es"
+   },
+   {
+    "text": "camarones al mojo de ajo",
+    "lang": "es"
+   },
+   {
+    "text": "spanish garlic shrimp",
+    "lang": "en"
+   },
+   {
+    "text": "garlic prawns",
+    "lang": "en"
+   },
+   {
+    "text": "海老のアヒージョ",
+    "lang": "ja"
+   },
+   {
+    "text": "アヒージョ",
+    "lang": "ja"
+   },
+   {
+    "text": "감바스",
+    "lang": "ko"
+   },
+   {
+    "text": "감바스 알 아히요",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Shrimp, raw",
+    "fdc": 175179,
+    "grams": 420
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 60
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 25
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 3
+   },
+   {
+    "name": "Parsley",
+    "fdc": 170416,
+    "grams": 6
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 3
+   }
+  ],
+  "cookedYieldGrams": 400,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving with oil",
+    "grams": 135
+   }
+  ]
+ },
+ {
+  "id": "schnitzel",
+  "name": "Pork schnitzel",
+  "cuisine": "german",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "fried",
+  "aliases": [
+   {
+    "text": "Schnitzel",
+    "lang": "de"
+   },
+   {
+    "text": "Schweineschnitzel",
+    "lang": "de"
+   },
+   {
+    "text": "Schnitzel Wiener Art",
+    "lang": "de"
+   },
+   {
+    "text": "Wiener Schnitzel",
+    "lang": "de"
+   },
+   {
+    "text": "paniertes Schnitzel",
+    "lang": "de"
+   },
+   {
+    "text": "breaded pork schnitzel",
+    "lang": "en"
+   },
+   {
+    "text": "german schnitzel",
+    "lang": "en"
+   },
+   {
+    "text": "milanesa",
+    "lang": "es"
+   },
+   {
+    "text": "milanesa de cerdo",
+    "lang": "es"
+   },
+   {
+    "text": "milanesa de res",
+    "lang": "es"
+   },
+   {
+    "text": "cotoletta alla milanese",
+    "lang": "it"
+   },
+   {
+    "text": "cotoletta",
+    "lang": "it"
+   },
+   {
+    "text": "シュニッツェル",
+    "lang": "ja"
+   },
+   {
+    "text": "슈니첼",
+    "lang": "ko"
+   },
+   {
+    "text": "kotlet schabowy",
+    "lang": "pl"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Pork loin, raw",
+    "fdc": 167818,
+    "grams": 500
+   },
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 40
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 70
+   },
+   {
+    "name": "Dry breadcrumbs",
+    "fdc": 174928,
+    "grams": 80
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 350,
+    "uptake": 0.14
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 660,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 cutlet",
+    "grams": 165
+   }
+  ]
+ },
+ {
+  "id": "spaetzle",
+  "name": "Spaetzle",
+  "cuisine": "german",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "Spätzle",
+    "lang": "de"
+   },
+   {
+    "text": "Eierspätzle",
+    "lang": "de"
+   },
+   {
+    "text": "german egg noodles",
+    "lang": "en"
+   },
+   {
+    "text": "spätzle with butter",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Wheat flour",
+    "fdc": 168894,
+    "grams": 300
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 200
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 270,
+    "water": true
+   },
+   {
+    "name": "Butter",
+    "fdc": 173410,
+    "grams": 25
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 780,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "id": "currywurst",
+  "name": "Currywurst",
+  "cuisine": "german",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "fried",
+  "aliases": [
+   {
+    "text": "Currywurst mit Soße",
+    "lang": "de"
+   },
+   {
+    "text": "german curry sausage",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Bratwurst, cooked",
+    "fdc": 171620,
+    "grams": 280
+   },
+   {
+    "name": "Ketchup",
+    "fdc": 2709733,
+    "grams": 130
+   },
+   {
+    "name": "Curry powder",
+    "fdc": 170924,
+    "grams": 4
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 420,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 sausage with sauce",
+    "grams": 210
+   }
+  ]
+ },
+ {
+  "id": "goulash",
+  "name": "Hungarian goulash",
+  "cuisine": "hungarian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "braised",
+  "aliases": [
+   {
+    "text": "gulyás",
+    "lang": "hu"
+   },
+   {
+    "text": "gulyásleves",
+    "lang": "hu"
+   },
+   {
+    "text": "marhapörkölt",
+    "lang": "hu"
+   },
+   {
+    "text": "Gulasch",
+    "lang": "de"
+   },
+   {
+    "text": "Rindergulasch",
+    "lang": "de"
+   },
+   {
+    "text": "goulash",
+    "lang": "en"
+   },
+   {
+    "text": "beef goulash",
+    "lang": "en"
+   },
+   {
+    "text": "beef paprikash",
+    "lang": "en"
+   },
+   {
+    "text": "gulasch ungherese",
+    "lang": "it"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Stewing beef, lean, raw",
+    "fdc": 171206,
+    "grams": 800
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 450
+   },
+   {
+    "name": "Lard",
+    "fdc": 171401,
+    "grams": 45
+   },
+   {
+    "name": "Paprika",
+    "fdc": 171329,
+    "grams": 25
+   },
+   {
+    "name": "Tomato paste",
+    "fdc": 170459,
+    "grams": 30
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 150
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 450,
+    "water": true
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 9
+   }
+  ],
+  "cookedYieldGrams": 1500,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "id": "feijoada",
+  "name": "Feijoada",
+  "cuisine": "brazilian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "feijoada completa",
+    "lang": "pt"
+   },
+   {
+    "text": "feijoada brasileira",
+    "lang": "pt"
+   },
+   {
+    "text": "brazilian black bean stew",
+    "lang": "en"
+   },
+   {
+    "text": "black bean and pork stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Black beans, dry",
+    "fdc": 173734,
+    "grams": 450
+   },
+   {
+    "name": "Pork spareribs, raw, boneless weight",
+    "fdc": 167853,
+    "grams": 300
+   },
+   {
+    "name": "Smoked sausage",
+    "fdc": 172954,
+    "grams": 250
+   },
+   {
+    "name": "Bacon, raw",
+    "fdc": 168277,
+    "grams": 120
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 180
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 20
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 15
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 1500,
+    "water": true
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 2100,
+  "servings": 7,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 300
+   }
+  ]
+ },
+ {
+  "id": "moqueca",
+  "name": "Moqueca",
+  "cuisine": "brazilian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "moqueca de peixe",
+    "lang": "pt"
+   },
+   {
+    "text": "moqueca baiana",
+    "lang": "pt"
+   },
+   {
+    "text": "moqueca de camarão",
+    "lang": "pt"
+   },
+   {
+    "text": "brazilian fish stew",
+    "lang": "en"
+   },
+   {
+    "text": "brazilian coconut fish stew",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Snapper, raw",
+    "fdc": 173698,
+    "grams": 650
+   },
+   {
+    "name": "Coconut milk, canned",
+    "fdc": 170173,
+    "grams": 300
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 250
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 150
+   },
+   {
+    "name": "Red palm oil",
+    "fdc": 171015,
+    "grams": 25
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 25
+   },
+   {
+    "name": "Cilantro",
+    "fdc": 169997,
+    "grams": 15
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1300,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 260
+   }
+  ]
+ },
+ {
+  "id": "pao-de-queijo",
+  "name": "Pao de queijo",
+  "cuisine": "brazilian",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "baked",
+  "aliases": [
+   {
+    "text": "pão de queijo",
+    "lang": "pt"
+   },
+   {
+    "text": "pães de queijo",
+    "lang": "pt"
+   },
+   {
+    "text": "brazilian cheese bread",
+    "lang": "en"
+   },
+   {
+    "text": "brazilian cheese balls",
+    "lang": "en"
+   },
+   {
+    "text": "pan de yuca",
+    "lang": "es"
+   },
+   {
+    "text": "pandebono",
+    "lang": "es"
+   },
+   {
+    "text": "chipa",
+    "lang": "es"
+   },
+   {
+    "text": "ポンデケージョ",
+    "lang": "ja"
+   },
+   {
+    "text": "팡 지 케이주",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tapioca starch",
+    "fdc": 169717,
+    "grams": 300,
+    "proxy": "dry pearl tapioca"
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 150
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 60
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 100
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 100
+   },
+   {
+    "name": "Mozzarella",
+    "fdc": 170845,
+    "grams": 80
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 680,
+  "servings": 10,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 ball",
+    "grams": 25
+   }
+  ]
+ },
+ {
+  "id": "lomo-saltado",
+  "name": "Lomo saltado with fries and rice",
+  "cuisine": "peruvian",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "lomo saltado",
+    "lang": "es"
+   },
+   {
+    "text": "peruvian beef stir fry",
+    "lang": "en"
+   },
+   {
+    "text": "peruvian stir-fried beef",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Beef flank, raw",
+    "fdc": 169563,
+    "grams": 550
+   },
+   {
+    "name": "French fries, cooked",
+    "fdc": 2709456,
+    "grams": 350
+   },
+   {
+    "name": "White rice, dry",
+    "fdc": 168877,
+    "grams": 230
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 360,
+    "water": true
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 250
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 250
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 35
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 40
+   },
+   {
+    "name": "Vinegar",
+    "fdc": 172237,
+    "grams": 20
+   },
+   {
+    "name": "Cilantro",
+    "fdc": 169997,
+    "grams": 10
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 1650,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 410
+   }
+  ]
+ },
+ {
+  "id": "chimichurri",
+  "name": "Chimichurri",
+  "cuisine": "argentinian",
+  "category": "condiment",
+  "state": "raw",
+  "preparation": "mixed",
+  "aliases": [
+   {
+    "text": "salsa chimichurri",
+    "lang": "es"
+   },
+   {
+    "text": "chimichurri argentino",
+    "lang": "es"
+   },
+   {
+    "text": "chimichurri sauce",
+    "lang": "en"
+   },
+   {
+    "text": "チミチュリ",
+    "lang": "ja"
+   },
+   {
+    "text": "치미추리",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parsley",
+    "fdc": 170416,
+    "grams": 60
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 120
+   },
+   {
+    "name": "Vinegar",
+    "fdc": 172237,
+    "grams": 45
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Oregano",
+    "fdc": 171328,
+    "grams": 4
+   },
+   {
+    "name": "Red chili, fresh",
+    "fdc": 170106,
+    "grams": 5
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   }
+  ],
+  "cookedYieldGrams": 250,
+  "servings": 10,
+  "portions": [
+   {
+    "unit": "tablespoon",
+    "label": "1 tablespoon",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "id": "aji-de-gallina",
+  "name": "Aji de gallina",
+  "cuisine": "peruvian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "ají de gallina",
+    "lang": "es"
+   },
+   {
+    "text": "peruvian creamy chicken",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken breast, raw",
+    "fdc": 171077,
+    "grams": 500
+   },
+   {
+    "name": "White bread",
+    "fdc": 2707598,
+    "grams": 100
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 350
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Vegetable oil",
+    "fdc": 172370,
+    "grams": 40
+   },
+   {
+    "name": "Walnuts",
+    "fdc": 170187,
+    "grams": 40
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 40
+   },
+   {
+    "name": "Aji amarillo paste",
+    "fdc": 169383,
+    "grams": 60,
+    "proxy": "yellow bell pepper"
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Chicken stock",
+    "fdc": 174536,
+    "grams": 200
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 1200,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 240
+   }
+  ]
+ },
+ {
+  "id": "caesar-salad",
+  "name": "Caesar salad",
+  "cuisine": "american",
+  "category": "salad",
+  "state": "raw",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "caesar salad with dressing",
+    "lang": "en"
+   },
+   {
+    "text": "classic caesar salad",
+    "lang": "en"
+   },
+   {
+    "text": "ensalada césar",
+    "lang": "es"
+   },
+   {
+    "text": "salade césar",
+    "lang": "fr"
+   },
+   {
+    "text": "insalata caesar",
+    "lang": "it"
+   },
+   {
+    "text": "Caesar-Salat",
+    "lang": "de"
+   },
+   {
+    "text": "シーザーサラダ",
+    "lang": "ja"
+   },
+   {
+    "text": "시저샐러드",
+    "lang": "ko"
+   },
+   {
+    "text": "凯撒沙拉",
+    "lang": "zh"
+   },
+   {
+    "text": "سلطة سيزر",
+    "lang": "ar"
+   },
+   {
+    "text": "sezar salata",
+    "lang": "tr"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Romaine lettuce",
+    "fdc": 169247,
+    "grams": 200
+   },
+   {
+    "name": "Caesar dressing",
+    "fdc": 2710199,
+    "grams": 55
+   },
+   {
+    "name": "Croutons",
+    "fdc": 172751,
+    "grams": 25
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 20
+   }
+  ],
+  "cookedYieldGrams": 300,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "id": "chicken-caesar-salad",
+  "name": "Chicken Caesar salad",
+  "cuisine": "american",
+  "category": "salad",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "caesar salad with chicken",
+    "lang": "en"
+   },
+   {
+    "text": "grilled chicken caesar salad",
+    "lang": "en"
+   },
+   {
+    "text": "ensalada césar con pollo",
+    "lang": "es"
+   },
+   {
+    "text": "salade césar au poulet",
+    "lang": "fr"
+   },
+   {
+    "text": "치킨 시저샐러드",
+    "lang": "ko"
+   },
+   {
+    "text": "鸡肉凯撒沙拉",
+    "lang": "zh"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Romaine lettuce",
+    "fdc": 169247,
+    "grams": 210
+   },
+   {
+    "name": "Grilled chicken breast",
+    "fdc": 2705968,
+    "grams": 220
+   },
+   {
+    "name": "Caesar dressing",
+    "fdc": 2710199,
+    "grams": 60
+   },
+   {
+    "name": "Croutons",
+    "fdc": 172751,
+    "grams": 28
+   },
+   {
+    "name": "Parmesan",
+    "fdc": 170848,
+    "grams": 22
+   }
+  ],
+  "cookedYieldGrams": 540,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 270
+   }
+  ]
+ },
+ {
+  "id": "quinoa-bowl",
+  "name": "Quinoa black bean bowl",
+  "cuisine": "fusion",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "quinoa bowl",
+    "lang": "en"
+   },
+   {
+    "text": "vegan burrito bowl",
+    "lang": "en"
+   },
+   {
+    "text": "quinoa salad bowl",
+    "lang": "en"
+   },
+   {
+    "text": "vegan quinoa bowl",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Quinoa, cooked",
+    "fdc": 168917,
+    "grams": 300
+   },
+   {
+    "name": "Black beans, canned, drained",
+    "fdc": 2644285,
+    "grams": 170
+   },
+   {
+    "name": "Sweet corn, cooked",
+    "fdc": 169999,
+    "grams": 100
+   },
+   {
+    "name": "Avocado",
+    "fdc": 171705,
+    "grams": 100
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 90
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 12
+   },
+   {
+    "name": "Lime juice",
+    "fdc": 168156,
+    "grams": 20
+   },
+   {
+    "name": "Cilantro",
+    "fdc": 169997,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 800,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 400
+   }
+  ]
+ },
+ {
+  "id": "buddha-bowl",
+  "name": "Chickpea buddha bowl",
+  "cuisine": "fusion",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "buddha bowl",
+    "lang": "en"
+   },
+   {
+    "text": "vegan bowl",
+    "lang": "en"
+   },
+   {
+    "text": "vegan buddha bowl",
+    "lang": "en"
+   },
+   {
+    "text": "nourish bowl",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Brown rice, cooked",
+    "fdc": 169704,
+    "grams": 280
+   },
+   {
+    "name": "Chickpeas, canned, drained",
+    "fdc": 173800,
+    "grams": 160
+   },
+   {
+    "name": "Sweet potato, baked",
+    "fdc": 2709699,
+    "grams": 180
+   },
+   {
+    "name": "Kale",
+    "fdc": 168421,
+    "grams": 80
+   },
+   {
+    "name": "Avocado",
+    "fdc": 171705,
+    "grams": 80
+   },
+   {
+    "name": "Red cabbage",
+    "fdc": 169977,
+    "grams": 60
+   },
+   {
+    "name": "Tahini",
+    "fdc": 170189,
+    "grams": 35
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 20
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 8
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 450
+   }
+  ]
+ },
+ {
+  "id": "tofu-rice-bowl",
+  "name": "Tofu rice bowl",
+  "cuisine": "fusion",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "tofu bowl",
+    "lang": "en"
+   },
+   {
+    "text": "teriyaki tofu bowl",
+    "lang": "en"
+   },
+   {
+    "text": "tofu and rice",
+    "lang": "en"
+   },
+   {
+    "text": "tofu with rice and vegetables",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Brown rice, cooked",
+    "fdc": 169704,
+    "grams": 300
+   },
+   {
+    "name": "Fried tofu",
+    "fdc": 172451,
+    "grams": 160
+   },
+   {
+    "name": "Broccoli",
+    "fdc": 170379,
+    "grams": 160
+   },
+   {
+    "name": "Edamame, cooked",
+    "fdc": 168411,
+    "grams": 80
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 70
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 25
+   },
+   {
+    "name": "Sesame oil",
+    "fdc": 171016,
+    "grams": 8
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 8
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 4
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 820,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 410
+   }
+  ]
+ },
+ {
+  "id": "chicken-rice-broccoli",
+  "name": "Chicken, rice and broccoli",
+  "cuisine": "fitness",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "chicken rice and broccoli",
+    "lang": "en"
+   },
+   {
+    "text": "chicken and rice bowl",
+    "lang": "en"
+   },
+   {
+    "text": "grilled chicken with rice and broccoli",
+    "lang": "en"
+   },
+   {
+    "text": "meal prep chicken and rice",
+    "lang": "en"
+   },
+   {
+    "text": "chicken breast with rice and broccoli",
+    "lang": "en"
+   },
+   {
+    "text": "high protein chicken bowl",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Grilled chicken breast",
+    "fdc": 2705968,
+    "grams": 160
+   },
+   {
+    "name": "White rice, cooked",
+    "fdc": 168878,
+    "grams": 180
+   },
+   {
+    "name": "Broccoli, cooked",
+    "fdc": 169967,
+    "grams": 105
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 5
+   }
+  ],
+  "cookedYieldGrams": 450,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 450
+   }
+  ]
+ },
+ {
+  "id": "salmon-poke-bowl",
+  "name": "Salmon poke bowl",
+  "cuisine": "hawaiian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "poke bowl",
+    "lang": "en"
+   },
+   {
+    "text": "poke",
+    "lang": "en"
+   },
+   {
+    "text": "poké bowl",
+    "lang": "en"
+   },
+   {
+    "text": "tuna poke bowl",
+    "lang": "en"
+   },
+   {
+    "text": "salmon poke",
+    "lang": "en"
+   },
+   {
+    "text": "ポケ丼",
+    "lang": "ja"
+   },
+   {
+    "text": "ポキ丼",
+    "lang": "ja"
+   },
+   {
+    "text": "포케",
+    "lang": "ko"
+   },
+   {
+    "text": "연어포케",
+    "lang": "ko"
+   },
+   {
+    "text": "포케볼",
+    "lang": "ko"
+   },
+   {
+    "text": "波奇饭",
+    "lang": "zh"
+   },
+   {
+    "text": "三文鱼波奇饭",
+    "lang": "zh"
+   },
+   {
+    "text": "bol poke",
+    "lang": "es"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, cooked",
+    "fdc": 168878,
+    "grams": 360
+   },
+   {
+    "name": "Salmon, raw",
+    "fdc": 175167,
+    "grams": 200
+   },
+   {
+    "name": "Edamame, cooked",
+    "fdc": 168411,
+    "grams": 70
+   },
+   {
+    "name": "Cucumber",
+    "fdc": 168409,
+    "grams": 90
+   },
+   {
+    "name": "Avocado",
+    "fdc": 171705,
+    "grams": 80
+   },
+   {
+    "name": "Soy sauce",
+    "fdc": 174277,
+    "grams": 30
+   },
+   {
+    "name": "Sesame oil",
+    "fdc": 171016,
+    "grams": 8
+   },
+   {
+    "name": "Scallions",
+    "fdc": 170005,
+    "grams": 10
+   },
+   {
+    "name": "Nori",
+    "fdc": 2709988,
+    "grams": 2,
+    "proxy": "dried seaweed"
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 850,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 425
+   }
+  ]
+ },
+ {
+  "id": "overnight-oats",
+  "name": "Overnight oats with Greek yogurt and berries",
+  "cuisine": "fitness",
+  "category": "breakfast",
+  "state": "raw",
+  "preparation": "soaked",
+  "aliases": [
+   {
+    "text": "overnight oats",
+    "lang": "en"
+   },
+   {
+    "text": "protein overnight oats",
+    "lang": "en"
+   },
+   {
+    "text": "oats soaked in milk",
+    "lang": "en"
+   },
+   {
+    "text": "Overnight Oats mit Joghurt",
+    "lang": "de"
+   },
+   {
+    "text": "오버나이트 오트밀",
+    "lang": "ko"
+   },
+   {
+    "text": "오나오",
+    "lang": "ko"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Rolled oats, dry",
+    "fdc": 169705,
+    "grams": 50
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 160
+   },
+   {
+    "name": "Nonfat Greek yogurt",
+    "fdc": 2705424,
+    "grams": 100
+   },
+   {
+    "name": "Blueberries",
+    "fdc": 171711,
+    "grams": 65
+   },
+   {
+    "name": "Chia seeds",
+    "fdc": 170554,
+    "grams": 10
+   },
+   {
+    "name": "Honey",
+    "fdc": 169640,
+    "grams": 15
+   }
+  ],
+  "cookedYieldGrams": 400,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 jar",
+    "grams": 400
+   }
+  ]
+ },
+ {
+  "id": "whey-shake-milk",
+  "name": "Whey protein shake with milk",
+  "cuisine": "fitness",
+  "category": "beverage",
+  "state": "raw",
+  "preparation": "blended",
+  "aliases": [
+   {
+    "text": "protein shake with milk",
+    "lang": "en"
+   },
+   {
+    "text": "homemade protein shake",
+    "lang": "en"
+   },
+   {
+    "text": "whey shake with milk",
+    "lang": "en"
+   },
+   {
+    "text": "whey protein shake",
+    "lang": "en"
+   },
+   {
+    "text": "whey shake",
+    "lang": "en"
+   },
+   {
+    "text": "vanilla protein shake",
+    "lang": "en"
+   },
+   {
+    "text": "chocolate protein shake",
+    "lang": "en"
+   },
+   {
+    "text": "batido de proteínas",
+    "lang": "es"
+   },
+   {
+    "text": "batido de proteína",
+    "lang": "es"
+   },
+   {
+    "text": "shake protéiné",
+    "lang": "fr"
+   },
+   {
+    "text": "shaker de protéines",
+    "lang": "fr"
+   },
+   {
+    "text": "Proteinshake",
+    "lang": "de"
+   },
+   {
+    "text": "Eiweißshake",
+    "lang": "de"
+   },
+   {
+    "text": "frullato proteico",
+    "lang": "it"
+   },
+   {
+    "text": "shake de proteína",
+    "lang": "pt"
+   },
+   {
+    "text": "batido proteico",
+    "lang": "pt"
+   },
+   {
+    "text": "プロテインシェイク",
+    "lang": "ja"
+   },
+   {
+    "text": "プロテイン",
+    "lang": "ja"
+   },
+   {
+    "text": "단백질 쉐이크",
+    "lang": "ko"
+   },
+   {
+    "text": "프로틴 쉐이크",
+    "lang": "ko"
+   },
+   {
+    "text": "蛋白奶昔",
+    "lang": "zh"
+   },
+   {
+    "text": "مخفوق البروتين",
+    "lang": "ar"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Whey protein powder",
+    "fdc": 173180,
+    "grams": 30
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 300
+   }
+  ],
+  "cookedYieldGrams": 330,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 shake",
+    "grams": 330
+   }
+  ]
+ },
+ {
+  "id": "whey-shake-water",
+  "name": "Whey protein shake with water",
+  "cuisine": "fitness",
+  "category": "beverage",
+  "state": "raw",
+  "preparation": "blended",
+  "aliases": [
+   {
+    "text": "protein shake with water",
+    "lang": "en"
+   },
+   {
+    "text": "whey with water",
+    "lang": "en"
+   },
+   {
+    "text": "protein powder with water",
+    "lang": "en"
+   },
+   {
+    "text": "whey protein with water",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Whey protein powder",
+    "fdc": 173180,
+    "grams": 30
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 250,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 280,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 shake",
+    "grams": 280
+   }
+  ]
+ },
+ {
+  "id": "banana-protein-smoothie",
+  "name": "Banana peanut butter protein smoothie",
+  "cuisine": "fitness",
+  "category": "beverage",
+  "state": "raw",
+  "preparation": "blended",
+  "aliases": [
+   {
+    "text": "protein smoothie",
+    "lang": "en"
+   },
+   {
+    "text": "banana protein shake",
+    "lang": "en"
+   },
+   {
+    "text": "peanut butter banana smoothie",
+    "lang": "en"
+   },
+   {
+    "text": "banana protein smoothie",
+    "lang": "en"
+   },
+   {
+    "text": "peanut butter protein shake",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 250
+   },
+   {
+    "name": "Banana",
+    "fdc": 173944,
+    "grams": 120
+   },
+   {
+    "name": "Whey protein powder",
+    "fdc": 173180,
+    "grams": 30
+   },
+   {
+    "name": "Peanut butter",
+    "fdc": 172470,
+    "grams": 20
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 30,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 450,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 glass",
+    "grams": 450
+   }
+  ]
+ },
+ {
+  "id": "egg-avocado-bowl",
+  "name": "High-protein egg and cottage cheese bowl",
+  "cuisine": "fitness",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "assembled",
+  "aliases": [
+   {
+    "text": "egg and cottage cheese bowl",
+    "lang": "en"
+   },
+   {
+    "text": "cottage cheese egg bowl",
+    "lang": "en"
+   },
+   {
+    "text": "high protein breakfast bowl",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Egg, hard-boiled",
+    "fdc": 173424,
+    "grams": 120
+   },
+   {
+    "name": "Low-fat cottage cheese",
+    "fdc": 2705756,
+    "grams": 150
+   },
+   {
+    "name": "Avocado",
+    "fdc": 171705,
+    "grams": 50
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 30
+   }
+  ],
+  "cookedYieldGrams": 350,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "bowl",
+    "label": "1 bowl",
+    "grams": 350
+   }
+  ]
+ },
+ {
+  "id": "tofu-scramble",
+  "name": "Tofu scramble",
+  "cuisine": "vegan",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "sauteed",
+  "aliases": [
+   {
+    "text": "scrambled tofu",
+    "lang": "en"
+   },
+   {
+    "text": "vegan scramble",
+    "lang": "en"
+   },
+   {
+    "text": "vegan scrambled eggs",
+    "lang": "en"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tofu",
+    "fdc": 172448,
+    "grams": 350
+   },
+   {
+    "name": "Spinach",
+    "fdc": 168462,
+    "grams": 60
+   },
+   {
+    "name": "Red bell pepper",
+    "fdc": 170108,
+    "grams": 60
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 50
+   },
+   {
+    "name": "Olive oil",
+    "fdc": 171413,
+    "grams": 15
+   },
+   {
+    "name": "Turmeric",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 3
+   }
+  ],
+  "cookedYieldGrams": 420,
+  "servings": 2,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 210
+   }
+  ]
+ }
+]
