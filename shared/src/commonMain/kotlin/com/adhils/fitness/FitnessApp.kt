@@ -11,6 +11,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.adhils.fitness.core.*
 
@@ -19,6 +21,7 @@ fun FitnessApp(vm: FitnessViewModel = remember { FitnessViewModel() }, initialRo
     val store by vm.store.collectAsState()
     val ready by vm.ready.collectAsState()
     val error by vm.error.collectAsState()
+    val loadProblem by vm.loadProblem.collectAsState()
     val record = store.selected
 
     FitnessTheme(record.state.profile.theme) {
@@ -28,6 +31,8 @@ fun FitnessApp(vm: FitnessViewModel = remember { FitnessViewModel() }, initialRo
                     CircularProgressIndicator()
                 }
             }
+        } else if (loadProblem != null) {
+            RecoveryScreen(loadProblem!!, vm)
         } else {
             key(record.id) {
                 AppContent(vm, store, record.state, initialRoute)
@@ -52,15 +57,41 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
     var leave by remember { mutableStateOf(false) }
     var discard by remember { mutableStateOf(false) }
     val pageScroll = remember(route, if (route == "active") state.active?.currentExercise else null) { ScrollState(0) }
-    val roots = listOf("today", "progress", "workouts", "coach", "settings")
-    val labels = listOf("Workout", "Body", "Log", "AI Coach", "Gym")
-    val icons = listOf(Icons.Default.FitnessCenter, Icons.Default.Accessibility, Icons.Default.History, Icons.Default.Videocam, Icons.Default.Settings)
+    val roots = listOf("today", "workout", "nutrition", "rest", "devices")
+    val labels = listOf("Today", "Workout", "Nutrition", "Rest", "Devices")
+    val icons = listOf(Icons.Default.Home, Icons.Default.FitnessCenter, Icons.Default.Restaurant, Icons.Default.Bedtime, Icons.Default.Watch)
+    val tools = mapOf("workouts" to "Exercises & history", "progress" to "Body & recovery", "coach" to "Coach", "settings" to "Settings")
+    val snack = remember { SnackbarHostState() }
+    val removed by vm.removedFood.collectAsState()
+    val glass by vm.glassAdded.collectAsState()
+    val notice by vm.notice.collectAsState()
+    var lastGlass by remember { mutableStateOf(vm.glassAdded.value) }
+    LaunchedEffect(removed) {
+        val r = removed ?: return@LaunchedEffect
+        val result = snack.showSnackbar("Removed ${r.entry.name.ifBlank { "food photo" }}", "Put back", duration = SnackbarDuration.Long)
+        if (result == SnackbarResult.ActionPerformed) vm.putBackFood() else if (vm.removedFood.value == r) vm.forgetRemoved()
+    }
+    LaunchedEffect(glass) {
+        val g = glass ?: return@LaunchedEffect
+        if (g == lastGlass) return@LaunchedEffect
+        lastGlass = g
+        // Never cut short a "Put back" offer: dismissing it would delete the photo.
+        if (vm.removedFood.value == null) snack.currentSnackbarData?.dismiss()
+        val total = vm.store.value.selected.state.diary.waterOn(calendarDay().epochDay).sumOf { it.ml }
+        if (snack.showSnackbar("Added ${g.ml} mL · ${grouped(total)} mL today", "Undo", duration = SnackbarDuration.Short) == SnackbarResult.ActionPerformed) vm.undoGlass(g)
+    }
+    LaunchedEffect(notice) { notice?.let { snack.showSnackbar(it); vm.notice.value = null } }
 
     fun navigateTo(dest: String) {
         if (route != dest) {
             navStack.add(route)
             route = dest
         }
+    }
+
+    /** Tabs replace each other; anything else opens on top and can be closed with Back. */
+    fun navigateRoot(dest: String) {
+        if (dest in roots) { navStack.clear(); route = dest } else navigateTo(dest)
     }
 
     fun back() {
@@ -79,7 +110,8 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
         navigateTo("howto:$id")
     }
 
-    PlatformBackHandler(route !in roots && route != "welcome") {
+    // Back goes to Today first, and leaves the app only from there.
+    PlatformBackHandler(route != "today" && route != "welcome") {
         back()
     }
 
@@ -137,9 +169,12 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
         return
     }
 
-    BoxWithConstraints {
+    // One clock for every tab, so the day changes at midnight even if the app stays open.
+    var today by remember { mutableStateOf(calendarDay()) }
+    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(10_000); calendarDay().let { if (it.epochDay != today.epochDay) today = it } } }
+    CompositionLocalProvider(LocalToday provides today) { BoxWithConstraints {
         val tablet = maxWidth >= 600.dp
-        Scaffold(bottomBar = {
+        Scaffold(snackbarHost = { SnackbarHost(snack) }, bottomBar = {
             if (!tablet && route in roots) NavigationBar {
                 roots.forEachIndexed { i, name ->
                     NavigationBarItem(
@@ -149,7 +184,11 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
                             route = name
                         },
                         icon = { Icon(icons[i], labels[i]) },
-                        label = { Text(labels[i], maxLines = 1) }
+                        label = {
+                            // Five labels can't all double in size, so these stop growing before they get cut off.
+                            val density = androidx.compose.ui.platform.LocalDensity.current
+                            CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, minOf(density.fontScale, 1.1f))) { Text(labels[i], maxLines = 1) }
+                        }
                     )
                 }
             }
@@ -173,30 +212,28 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Column(Modifier.widthIn(max = 700.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                        tools[route]?.let { ScreenHeader(it, ::back) }
                         if (route in roots) ScreenHeader("ADhils Fitness", action = {
-                            FilledTonalButton(onClick = { profiles = true }, modifier = Modifier.heightIn(min = 48.dp)) {
-                                Text(state.profile.name.ifBlank { "Athlete" }.take(18) + " ▾")
+                            IconButton(onClick = { navigateTo("settings") }, modifier = Modifier.size(48.dp)) { Icon(Icons.Default.Settings, "Settings") }
+                            FilledTonalButton(onClick = { profiles = true }, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Profile: ${state.profile.name.ifBlank { "Athlete" }}. Switch profile" }) {
+                                Text(state.profile.name.ifBlank { "Athlete" }.take(12) + " ▾", maxLines = 1)
                             }
                         })
                         when {
                             route == "profile" -> ProfileScreen(state.profile, onSave = { vm.saveProfile(it); back() }, onBack = if (state.profile.onboardingComplete) ({ back() }) else ({ route = "welcome" }))
-                            route == "today" -> TodayScreen(
-                                state,
-                                vm,
-                                { navigateTo("checkin") },
-                                { navigateTo("active") },
-                                ::showExercise,
-                                { navigateTo("workouts") },
-                                onCameraExercise = { exId ->
-                                    navigateTo("camera:$exId")
-                                }
-                            )
+                            route == "today" -> TodayDashboard(state, vm, ::navigateRoot)
+                            route == "nutrition" -> NutritionScreen(state, vm)
+                            route == "rest" -> RestScreen(state, vm, ::navigateRoot)
+                            route == "devices" -> DevicesScreen(state, vm)
+                            route == "workout" -> WorkoutHub(state, vm, ::navigateRoot) {
+                                WorkoutBuilder(state, vm, { navigateTo("checkin") }, { navigateTo("active") }, ::showExercise, { navigateTo("workouts") }, onCameraExercise = { navigateTo("camera:$it") })
+                            }
                             route == "checkin" -> CheckInScreen(state.profile, { vm.start(it); navigateTo("active") }, { back() }) { check ->
                                 val targetNote = if (check.targetMuscles.isNotEmpty()) " Target muscles: ${check.targetMuscles.joinToString(", ")}."
                                 else if (check.focus.startsWith("Fresh") || check.focus.startsWith("Auto")) " Freshest recovered muscles: ${Recovery.freshestMuscles(state, 4).joinToString(", ")}."
                                 else ""
                                 val prompt = "I am feeling ${check.feeling} today (energy ${check.energy}/5, soreness ${check.soreness}/2). My focus today is ${check.focus} and I have ${check.minutes} minutes.$targetNote Please propose today's workout exercise list using the available catalog exercises (with replacePlan: true)."
-                                vm.ask(prompt, false)
+                                vm.ask(prompt, false, planRequested = true)
                                 navigateTo("coach")
                             }
                             route == "workouts" -> LibraryScreen(
@@ -209,10 +246,7 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
                                 }
                             )
                             route == "active" -> {
-                                val s = state.active ?: run {
-                                    vm.start(CheckIn(minutes = state.profile.minutes))
-                                    state.active
-                                }
+                                val s = state.active
                                 if (s != null) {
                                     WorkoutScreen(
                                         state = state,
@@ -223,8 +257,6 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
                                         onCamera = { navigateTo("camera") },
                                         onFinish = {
                                             vm.finish()
-                                            val estCalories = (s.results.size * 28).coerceIn(80, 800)
-                                            PlatformHealth.syncWorkout(s.id, estCalories)
                                             navigateTo("summary:${s.id}")
                                         }
                                     )
@@ -263,8 +295,8 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
                 }
             }
         }
-    }
-    if (profiles) ProfilePicker(store, onSelect = { vm.selectProfile(it); profiles = false }, onAdd = { vm.addProfile(it); profiles = false }, onDismiss = { profiles = false })
+    } }
+    if (profiles) ProfilePicker(store, onSelect = { vm.selectProfile(it); profiles = false }, onAdd = { vm.addProfile(it); profiles = false }, onRemove = { vm.removeProfile(it); profiles = false }, onDismiss = { profiles = false })
     if (leave) AlertDialog(
         onDismissRequest = { leave = false },
         title = { Text("Leave this workout?") },

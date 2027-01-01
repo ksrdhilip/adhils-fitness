@@ -20,6 +20,17 @@ import kotlinx.serialization.Serializable
         val record = ProfileRecord(state = AppState(profile = Profile(name = name.trim())))
         return copy(selectedId = record.id, profiles = profiles + record)
     }
+    /** Removes one profile and everything in it. At least one profile always remains. */
+    fun remove(id: String): ProfileStore {
+        require(profiles.size > 1) { "This is the only profile. Clear its data instead." }
+        val left = profiles.filterNot { it.id == id }
+        return copy(profiles = left, selectedId = if (selectedId == id) left.first().id else selectedId)
+    }
+    /** Upgrades older values in memory. The stored file changes only when the user next saves something. */
+    fun migrated(): ProfileStore = copy(profiles = profiles.map { record ->
+        val profile = record.state.profile
+        record.copy(state = record.state.copy(profile = profile.copy(equipment = Equipment.normalize(profile.equipment))))
+    })
     fun validated(): ProfileStore {
         require(version == 1 && profiles.size in 1..20)
         require(profiles.map { it.id }.distinct().size == profiles.size)

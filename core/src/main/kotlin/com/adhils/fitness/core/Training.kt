@@ -16,9 +16,17 @@ object Training {
         val rounded = (inUserUnit / step).roundToInt() * step
         return toKg(rounded.coerceAtLeast(0.0), profile.unit)
     }
+    /** The weight the user chose, until they next log that exercise in a normal session. */
+    fun activeTarget(id: String, state: AppState): LoadTarget? = state.coach.targets[id]?.takeIf { target ->
+        state.sessions.none { s -> !s.reduced && (s.finishedAt ?: 0) > target.setAt && s.results.any { it.exerciseId == id && !it.warmup } }
+    }
     fun nextLoad(id: String, state: AppState): Progression {
-        val recent = state.sessions.filter { it.finishedAt != null }
-            .sortedByDescending { it.finishedAt }.mapNotNull { s ->
+        activeTarget(id, state)?.let { return Progression(it.weightKg, "You chose this weight for your next session.") }
+        val finished = state.sessions.filter { it.finishedAt != null }.sortedByDescending { it.finishedAt }
+        // Reduced sessions (light days, the gentle gym plan) must not drag normal loads down.
+        val normal = finished.filterNot { it.reduced }
+        val recent = (if (normal.any { s -> s.results.any { it.exerciseId == id && !it.warmup } }) normal else finished)
+            .mapNotNull { s ->
                 val plan = s.plan.find { it.exerciseId == id } ?: return@mapNotNull null
                 val sets = s.results.filter { it.exerciseId == id && !it.warmup }
                 if (sets.isEmpty()) null else plan to sets
@@ -35,6 +43,14 @@ object Training {
             return Progression((weight - increment).coerceAtLeast(0.0), "Two completed sessions missed the lower target. Consider a small reduction.")
         return Progression(weight, "Keep the current weight and build toward the upper rep target.")
     }
+    /** Takes turns between movement patterns, so one pattern can't fill a workout while others are available. */
+    private fun varied(options: List<Exercise>, desired: Int): List<Exercise> {
+        val byPattern = options.distinctBy { it.id }.groupBy { it.pattern }.values.map { it.toMutableList() }
+        val picked = mutableListOf<Exercise>()
+        while (picked.size < desired && byPattern.any { it.isNotEmpty() })
+            byPattern.forEach { if (it.isNotEmpty() && picked.size < desired) picked += it.removeAt(0) }
+        return picked
+    }
     private fun decimalStr(v: Double) = formatDecimal(v)
     fun generate(state: AppState, check: CheckIn): Session {
         require(check.energy in 1..5 && check.soreness in 0..2 && check.minutes in 10..120)
@@ -43,7 +59,7 @@ object Training {
         val variant = completed % 4
         val desired = when { check.minutes < 25 -> 3; check.minutes < 35 -> 4; check.minutes < 50 -> 5; else -> 6 }
         val compatible = Catalog.exercises.filter {
-            it.id !in p.excluded && (it.equipment == "Bodyweight" || it.equipment in p.equipment) &&
+            it.id !in BeginnerGym.specialIds && PlanPolicy.allows(it, p) &&
                 it.pattern !in setOf("Warm-up", "Mobility")
         }
         val focusKey = check.focus.substringBefore(" (").trim()
@@ -56,10 +72,13 @@ object Training {
                     val rotatedRemaining = if (remaining.isNotEmpty()) remaining.drop((variant * 2) % remaining.size) + remaining.take((variant * 2) % remaining.size) else emptyList()
                     rotated + rotatedRemaining
                 } else rotated
-                filled.distinctBy { it.id }.take(desired)
+                varied(filled, desired)
             }
             focusKey in setOf("Fresh Muscle Groups", "Fresh Muscles", "Freshest Muscles", "Auto", "Auto-Balanced") -> {
-                val fresh = Recovery.freshestMuscles(state, 4).toSet()
+                // On a tie (such as a new profile) every equally recovered muscle counts, not just the first four listed.
+                val levels = Recovery.calculate(state).sortedByDescending { it.recoveryPercent }
+                val cutoff = minOf(levels.first().recoveryPercent - 10, levels[3].recoveryPercent)
+                val fresh = levels.filter { it.recoveryPercent >= cutoff }.map { it.muscle }.toSet()
                 val matching = compatible.filter { ex -> Recovery.extractMuscles(ex).firstOrNull() in fresh }
                 val rotated = if (matching.isNotEmpty()) matching.drop((variant * 2) % matching.size) + matching.take((variant * 2) % matching.size) else compatible
                 val filled = if (rotated.size < desired) {
@@ -67,7 +86,7 @@ object Training {
                     val rotatedRemaining = if (remaining.isNotEmpty()) remaining.drop((variant * 2) % remaining.size) + remaining.take((variant * 2) % remaining.size) else emptyList()
                     rotated + rotatedRemaining
                 } else rotated
-                filled.distinctBy { it.id }.take(desired)
+                varied(filled, desired)
             }
             focusKey == "Full Body" || focusKey.isEmpty() -> {
                 val ids = when (variant) {
@@ -78,7 +97,7 @@ object Training {
                 }
                 val mapped = ids.mapNotNull { id ->
                     val e = Catalog.get(id)
-                    if (e.id !in p.excluded && (e.equipment == "Bodyweight" || e.equipment in p.equipment)) e
+                    if (PlanPolicy.allows(e, p)) e
                     else compatible.firstOrNull { it.pattern == e.pattern }
                 }.distinctBy { it.id }
                 val filled = if (mapped.size < desired) mapped + compatible.filter { it.id !in mapped.map { r -> r.id } } else mapped
@@ -88,7 +107,7 @@ object Training {
                 val pool = when {
                     focusKey in setOf("Core", "Mobility", "Core & Mobility") -> {
                         Catalog.exercises.filter {
-                            it.id !in p.excluded && (it.equipment == "Bodyweight" || it.equipment in p.equipment) &&
+                            it.id !in BeginnerGym.specialIds && PlanPolicy.allows(it, p) &&
                                 (it.pattern in setOf("Core", "Mobility", "Carry") || "Core" in Recovery.extractMuscles(it)) &&
                                 it.id !in setOf("march", "cat-cow")
                         }
@@ -119,7 +138,7 @@ object Training {
                     val rotatedRemaining = if (remaining.isNotEmpty()) remaining.drop((variant * 2) % remaining.size) + remaining.take((variant * 2) % remaining.size) else emptyList()
                     rotated + rotatedRemaining
                 } else rotated
-                filled.distinctBy { it.id }.take(desired)
+                varied(filled, desired)
             }
         }
         require(chosen.isNotEmpty()) { "No compatible exercises. Update equipment or restrictions." }
@@ -142,7 +161,7 @@ object Training {
                 weightKg = if (easy) roundToStep(rawWeight, p) else rawWeight, seconds = 45, restSeconds = 45, supersetGroup = group)
         }
         return Session(title = "$baseTitle${if (easy) " · Light" else if (energized) " · Strong" else ""}",
-            plan = warmup + mainPlan + coolDown)
+            plan = warmup + mainPlan + coolDown, light = easy)
     }
     fun saveSet(session: Session, result: SetResult): Session {
         require(session.finishedAt == null) { "Workout already finished" }
@@ -150,7 +169,11 @@ object Training {
         require(validSet(result) && result.setIndex < plan.sets)
         require(if (Catalog.get(result.exerciseId).timed) result.seconds > 0 else result.reps > 0)
         val existing = session.results.find { it.exerciseId == result.exerciseId && it.setIndex == result.setIndex }
-        val value = result.copy(id = existing?.id ?: result.id)
+        // Correcting a logged set keeps its identity and time, and does not restart rest or move the workout on.
+        if (existing != null) return session.copy(results = session.results.map {
+            if (it.id == existing.id) result.copy(id = existing.id, savedAt = existing.savedAt) else it
+        }, revision = session.revision + 1)
+        val value = result
         val updatedResults = session.results.filterNot {
             it.exerciseId == result.exerciseId && it.setIndex == result.setIndex
         } + value
@@ -161,7 +184,7 @@ object Training {
         if (plan.supersetGroup != null) {
             val partners = session.plan.mapIndexedNotNull { idx, p -> if (p.supersetGroup == plan.supersetGroup) idx to p else null }
             val nextPartner = partners.firstOrNull { (idx, p) ->
-                idx != session.currentExercise && updatedResults.none { it.exerciseId == p.exerciseId && it.setIndex == result.setIndex }
+                idx != thisIndex && result.setIndex < p.sets && updatedResults.none { it.exerciseId == p.exerciseId && it.setIndex == result.setIndex }
             }
             if (nextPartner != null) {
                 nextIndex = nextPartner.first
@@ -206,6 +229,7 @@ object Training {
     fun addExercise(session: Session, newId: String, state: AppState): Session {
         require(session.finishedAt == null && session.plan.size < 30)
         require(Catalog.byId.containsKey(newId) && newId !in session.plan.map { it.exerciseId }) { "Exercise is already in this workout" }
+        require(newId !in state.profile.excluded) { "You excluded this exercise in your profile." }
         val e = Catalog.get(newId)
         val added = PlannedExercise(newId, sets = if (e.timed) 2 else 3, weightKg = nextLoad(newId, state).weightKg, seconds = 45, restSeconds = 45)
         return session.copy(plan = session.plan + added, revision = session.revision + 1)

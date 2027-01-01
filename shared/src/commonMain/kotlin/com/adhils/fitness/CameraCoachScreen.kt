@@ -88,21 +88,20 @@ fun CameraCoachScreen(
 
     var activeTipIndex by remember { mutableIntStateOf(0) }
 
-    val poseEngine = remember(exercise.effectiveCamera) {
-        PoseEngine(exercise.effectiveCamera, movementCues = true)
-    }
+    val tracker = remember(exercise.id, state.profile.experimentalCues) { PoseTracker(exercise, state.profile.experimentalCues) }
+    val clock = remember { PoseTracker.monotonic() }
     var liveEngineObs by remember { mutableStateOf(PoseObservation()) }
 
     // Pause pose engine when state changes to PAUSED
     LaunchedEffect(coachState) {
         if (coachState == CameraCoachState.PAUSED) {
-            liveEngineObs = poseEngine.pause()
+            liveEngineObs = tracker.pause()
         }
     }
 
     // High-performance pose callback
-    val onPoseDetectedCallback = remember {
-        { joints: List<Joint> ->
+    val onPoseDetectedCallback = remember(tracker) {
+        { joints: List<Joint>, aspectRatio: Float ->
             // Store joints for draw phase only when native hardware overlay is not available (Android)
             if (!isNativeCameraOverlaySupported) {
                 detectedJointsState.value = joints
@@ -116,7 +115,7 @@ fun CameraCoachScreen(
 
             val exerciseNeedsFeet = exercise.effectiveCamera in setOf("squat", "rdl")
             val hasFull = if (exerciseNeedsFeet) {
-                hasUpper && (joints[25].visibility > 0.30f || joints[26].visibility > 0.30f)
+                hasUpper && joints.size > 26 && (joints[25].visibility > 0.30f || joints[26].visibility > 0.30f)
             } else {
                 hasUpper
             }
@@ -137,10 +136,11 @@ fun CameraCoachScreen(
             }
 
             // Real-time rep and form tracking via PoseEngine
-            val nowMs = kotlin.time.TimeSource.Monotonic.markNow().elapsedNow().inWholeMilliseconds
+            val nowMs = clock()
             var obs: PoseObservation? = null
-            if (coachState == CameraCoachState.TRACKING && joints.size == 33) {
-                val updatedObs = poseEngine.update(PoseFrame(timeMs = nowMs, joints = joints, aspectRatio = 9f / 16f))
+            // Empty frames go to the engine too, so leaving the view stops the count.
+            if (coachState == CameraCoachState.TRACKING && exercise.autoCounted) {
+                val updatedObs = tracker.frame(joints, aspectRatio)
                 obs = updatedObs
 
                 if (!exercise.timed && updatedObs.reps > reps) {
@@ -184,9 +184,8 @@ fun CameraCoachScreen(
             while (coachState == CameraCoachState.TRACKING) {
                 delay(1000)
                 elapsedInTracking += 1
-                if (exercise.timed && !liveEngineObs.tracking) {
-                    holdSeconds += 1
-                }
+                // Hold time only comes from frames with a tracked body. If frames stop arriving, tracking has stopped.
+                if (exercise.autoCounted) liveEngineObs = tracker.check()
                 // Rotate helpful coaching cue every 6 seconds
                 if (elapsedInTracking % 6 == 0 && formTips.isNotEmpty()) {
                     activeTipIndex = (activeTipIndex + 1) % formTips.size
@@ -297,7 +296,8 @@ fun CameraCoachScreen(
                                     }
                                     CameraCoachState.COUNTDOWN -> "GET READY (${countdownRemaining}s)"
                                     CameraCoachState.TRACKING -> {
-                                        if (liveEngineObs.tracking) "TRACKING · ${liveEngineObs.phase.uppercase()}"
+                                        if (!exercise.autoCounted) "MANUAL COUNT"
+                                        else if (liveEngineObs.tracking) "TRACKING · ${liveEngineObs.phase.uppercase()}"
                                         else when {
                                             liveEngineObs.status.contains("shoulders", ignoreCase = true) -> "FIT FULL BODY IN VIEW"
                                             liveEngineObs.status.contains("Move back", ignoreCase = true) -> "STEP BACK"
@@ -342,10 +342,10 @@ fun CameraCoachScreen(
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold
                             )
-                            if (coachState == CameraCoachState.TRACKING && liveEngineObs.formScore < 100) {
+                            if (state.profile.experimentalCues && coachState == CameraCoachState.TRACKING && liveEngineObs.formScore < 100) {
                                 Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text = "Form ${liveEngineObs.formScore}%",
+                                    text = "Form estimate ${liveEngineObs.formScore}%",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = if (liveEngineObs.formScore >= 80) Mint else Color(0xFFFFCC00),
                                     fontWeight = FontWeight.Bold
@@ -466,7 +466,8 @@ fun CameraCoachScreen(
                 }
                 CameraCoachState.COUNTDOWN -> "In position · Starting in $countdownRemaining..."
                 CameraCoachState.TRACKING -> {
-                    liveEngineObs.cue ?: liveEngineObs.nextRepFeedback ?: formTips.getOrNull(activeTipIndex) ?: "Maintain steady breathing & form."
+                    if (!exercise.autoCounted) "Automatic counting isn't available for this exercise. Use + to count your reps."
+                    else (if (state.profile.experimentalCues) liveEngineObs.cue ?: liveEngineObs.nextRepFeedback else null) ?: formTips.getOrNull(activeTipIndex) ?: "Maintain steady breathing & form."
                 }
                 CameraCoachState.PAUSED -> "Workout paused. Tap Resume to continue or Log Set to finish."
             }

@@ -1,0 +1,7 @@
+Use case: identity-preserve.
+Asset type: two side-view exercise demonstration keyframes for the ADhils Fitness app.
+Edit/reference Image 1 is the start of a standing dumbbell shoulder press, Image 2 is the top position.
+Create one landscape image with exactly two equal-width panels and a clean hard vertical split. In both panels show the same adult man from the references with matching face, hair, mustache, black athletic T-shirt, black shorts and black shoes in the same dark gym setting. Camera must be true 90-degree left side profile, full body visible head to shoes, same fixed camera and framing in both panels.
+Left panel: standing tall, two separate dumbbells at shoulder height, elbows bent, start of shoulder press.
+Right panel: two separate dumbbells directly above shoulders, arms straight but not hyperextended, feet and body unchanged.
+Keep realistic anatomy and five fingers on each hand. No text, logos, duplicated limbs, extra equipment, blended poses, or other people.

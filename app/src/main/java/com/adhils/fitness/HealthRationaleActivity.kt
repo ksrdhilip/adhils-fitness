@@ -61,19 +61,19 @@ fun HealthRationaleScreen(onClose: () -> Unit) {
             RationaleCard(
                 icon = Icons.Default.Watch,
                 title = "Galaxy Watch & Wearable Vitals",
-                description = "Reads live and resting heart rate, active calorie burning, and daily steps to accurately measure exertion and recovery during strength workouts."
+                description = "You choose each reading separately: steps, active calories, latest and resting heart rate, and sleep. The app shows them with the app and device they came from."
             )
 
             RationaleCard(
                 icon = Icons.Default.Favorite,
-                title = "Body Stats & Personalization",
-                description = "Pulls your latest height, weight, and body composition from Samsung Health to automatically calibrate exercise loads, target volume, and 1RM progressions."
+                title = "Read only",
+                description = "The app never writes to Health Connect. Readings never change your workouts. If you choose, the coach on this phone can use sleep and steps to make suggestions."
             )
 
             RationaleCard(
                 icon = Icons.Default.Lock,
                 title = "Private & Local to Your Device",
-                description = "Your health metrics stay on your phone and watch. Completed workouts are exported back to Samsung Health so your daily log stays unified."
+                description = "Readings stay in your profile on this phone. They aren't synced, sent to the AI coach or used for advertising. Turn a reading off or delete imported readings at any time in the app."
             )
 
             Spacer(Modifier.weight(1f))

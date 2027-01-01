@@ -1,0 +1,83 @@
+"""Exercise requirements, mirroring Catalog.kt and Equipment.kt. A test fails if they drift apart."""
+
+EXERCISES = {
+    "goblet-squat": {"pattern": "Squat", "needs": {"Dumbbells"}, "timed": False},
+    "bodyweight-squat": {"pattern": "Squat", "needs": set(), "timed": False},
+    "reverse-lunge": {"pattern": "Squat", "needs": set(), "timed": False},
+    "dumbbell-split-squat": {"pattern": "Squat", "needs": {"Dumbbells"}, "timed": False},
+    "bulgarian-split-squat": {"pattern": "Squat", "needs": {"Bench"}, "timed": False},
+    "sumo-squat": {"pattern": "Squat", "needs": {"Dumbbells"}, "timed": False},
+    "step-up": {"pattern": "Squat", "needs": {"Bench"}, "timed": False},
+    "band-squat": {"pattern": "Squat", "needs": {"Bands"}, "timed": False},
+    "wall-sit": {"pattern": "Squat", "needs": set(), "timed": True},
+    "rdl": {"pattern": "Hinge", "needs": {"Dumbbells"}, "timed": False},
+    "bridge": {"pattern": "Hinge", "needs": set(), "timed": False},
+    "single-leg-rdl": {"pattern": "Hinge", "needs": {"Dumbbells"}, "timed": False},
+    "hip-thrust": {"pattern": "Hinge", "needs": {"Bench"}, "timed": False},
+    "single-leg-bridge": {"pattern": "Hinge", "needs": set(), "timed": False},
+    "dumbbell-swing": {"pattern": "Hinge", "needs": {"Dumbbells"}, "timed": False},
+    "band-rdl": {"pattern": "Hinge", "needs": {"Bands"}, "timed": False},
+    "good-morning": {"pattern": "Hinge", "needs": set(), "timed": False},
+    "press": {"pattern": "Push", "needs": {"Dumbbells"}, "timed": False},
+    "pushup": {"pattern": "Push", "needs": set(), "timed": False},
+    "floor-press": {"pattern": "Push", "needs": {"Dumbbells"}, "timed": False},
+    "wall-pushup": {"pattern": "Push", "needs": set(), "timed": False},
+    "bench-press": {"pattern": "Push", "needs": {"Dumbbells", "Bench"}, "timed": False},
+    "incline-press": {"pattern": "Push", "needs": {"Dumbbells", "Bench"}, "timed": False},
+    "incline-pushup": {"pattern": "Push", "needs": {"Bench"}, "timed": False},
+    "knee-pushup": {"pattern": "Push", "needs": set(), "timed": False},
+    "pike-pushup": {"pattern": "Push", "needs": set(), "timed": False},
+    "arnold-press": {"pattern": "Push", "needs": {"Dumbbells"}, "timed": False},
+    "band-press": {"pattern": "Push", "needs": {"Bands"}, "timed": False},
+    "band-chest-press": {"pattern": "Push", "needs": {"Bands"}, "timed": False},
+    "row": {"pattern": "Pull", "needs": {"Dumbbells"}, "timed": False},
+    "curl": {"pattern": "Pull", "needs": {"Dumbbells"}, "timed": False},
+    "band-row": {"pattern": "Pull", "needs": {"Bands"}, "timed": False},
+    "band-pull-apart": {"pattern": "Pull", "needs": {"Bands"}, "timed": False},
+    "bent-over-row": {"pattern": "Pull", "needs": {"Dumbbells"}, "timed": False},
+    "chest-supported-row": {"pattern": "Pull", "needs": {"Dumbbells", "Bench"}, "timed": False},
+    "hammer-curl": {"pattern": "Pull", "needs": {"Dumbbells"}, "timed": False},
+    "incline-curl": {"pattern": "Pull", "needs": {"Dumbbells", "Bench"}, "timed": False},
+    "reverse-fly": {"pattern": "Pull", "needs": {"Dumbbells"}, "timed": False},
+    "band-face-pull": {"pattern": "Pull", "needs": {"Bands"}, "timed": False},
+    "band-curl": {"pattern": "Pull", "needs": {"Bands"}, "timed": False},
+    "superman-pull": {"pattern": "Pull", "needs": set(), "timed": False},
+    "plank": {"pattern": "Core", "needs": set(), "timed": True},
+    "bird-dog": {"pattern": "Core", "needs": set(), "timed": False},
+    "dead-bug": {"pattern": "Core", "needs": set(), "timed": False},
+    "side-plank": {"pattern": "Core", "needs": set(), "timed": True},
+    "hollow-hold": {"pattern": "Core", "needs": set(), "timed": True},
+    "mountain-climber": {"pattern": "Core", "needs": set(), "timed": True},
+    "russian-twist": {"pattern": "Core", "needs": set(), "timed": False},
+    "suitcase-hold": {"pattern": "Core", "needs": {"Dumbbells"}, "timed": True},
+    "pallof-press": {"pattern": "Core", "needs": {"Bands"}, "timed": False},
+    "calf-raise": {"pattern": "Accessory", "needs": set(), "timed": True},
+    "lateral-raise": {"pattern": "Accessory", "needs": {"Dumbbells"}, "timed": False},
+    "weighted-calf-raise": {"pattern": "Accessory", "needs": {"Dumbbells"}, "timed": True},
+    "front-raise": {"pattern": "Accessory", "needs": {"Dumbbells"}, "timed": False},
+    "tricep-extension": {"pattern": "Accessory", "needs": {"Dumbbells"}, "timed": False},
+    "tricep-kickback": {"pattern": "Accessory", "needs": {"Dumbbells"}, "timed": False},
+    "bench-dip": {"pattern": "Accessory", "needs": {"Bench"}, "timed": False},
+    "shrug": {"pattern": "Accessory", "needs": {"Dumbbells"}, "timed": False},
+    "band-pushdown": {"pattern": "Accessory", "needs": {"Bands"}, "timed": False},
+    "band-lateral-raise": {"pattern": "Accessory", "needs": {"Bands"}, "timed": False},
+    "march": {"pattern": "Warm-up", "needs": set(), "timed": True},
+    "arm-circles": {"pattern": "Warm-up", "needs": set(), "timed": True},
+    "hip-openers": {"pattern": "Warm-up", "needs": set(), "timed": True},
+    "inchworm": {"pattern": "Warm-up", "needs": set(), "timed": True},
+    "cat-cow": {"pattern": "Mobility", "needs": set(), "timed": True},
+    "thoracic-rotation": {"pattern": "Mobility", "needs": set(), "timed": True},
+    "worlds-greatest-stretch": {"pattern": "Mobility", "needs": set(), "timed": True},
+    "childs-pose": {"pattern": "Mobility", "needs": set(), "timed": True},
+}
+
+_ALIASES = {"resistance bands": "Bands", "flat / incline bench": "Bench"}
+
+
+def owned(equipment) -> set:
+    return {_ALIASES.get(str(e).strip().lower(), str(e).strip()) for e in (equipment or [])}
+
+
+def allowed(exercise_id: str, equipment: set, excluded: set) -> bool:
+    item = EXERCISES.get(exercise_id)
+    return item is not None and exercise_id not in excluded and item["needs"] <= equipment

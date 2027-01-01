@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,24 +38,22 @@ val Dark = Color(0xFF000000)
 val Panel = Color(0xFF1C1C1E)
 val ElevatedCell = Color(0xFF2C2C2E)
 
-private val DarkColors = darkColorScheme(
-    primary = BrandRed, onPrimary = Color.White,
-    background = Dark, surface = Dark,
-    surfaceContainer = Panel, surfaceVariant = ElevatedCell,
-    onSurface = Color(0xFFFFFFFF), onSurfaceVariant = Color(0xFF98989F),
-    outline = Color(0xFF3A3A3C),
-    secondary = Mint, onSecondary = Dark,
-    secondaryContainer = Color(0xFF1E3A2B), onSecondaryContainer = Mint,
-    primaryContainer = Color(0xFF3B1520), onPrimaryContainer = Color(0xFFFFB3C1)
-)
-
+// The reviewed palette: ink on soft grey, indigo for actions, lime as an accent on indigo.
 private val LightColors = lightColorScheme(
-    primary = Color(0xFFE01E45), onPrimary = Color.White,
-    background = Color(0xFFF2F2F7), surface = Color(0xFFFFFFFF),
-    surfaceContainer = Color(0xFFFFFFFF), surfaceVariant = Color(0xFFE5E5EA),
-    onSurface = Color(0xFF1C1C1E), onSurfaceVariant = Color(0xFF636366),
-    outline = Color(0xFFC7C7CC),
-    secondaryContainer = Color(0xFFD1F2D9), onSecondaryContainer = Color(0xFF115E27)
+    primary = Color(0xFF3946C9), onPrimary = Color.White, primaryContainer = Color(0xFFEBEDFF), onPrimaryContainer = Color(0xFF2B36A6),
+    secondary = Color(0xFF17684A), onSecondary = Color.White, secondaryContainer = Color(0xFFEBEDFF), onSecondaryContainer = Color(0xFF2B36A6),
+    background = Color(0xFFF5F6F8), onBackground = Color(0xFF181C30), surface = Color(0xFFF5F6F8), onSurface = Color(0xFF181C30),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White, surfaceContainer = Color.White, surfaceContainerHigh = Color.White, surfaceContainerHighest = Color(0xFFEEF0F6),
+    surfaceVariant = Color(0xFFEEF0F6), onSurfaceVariant = Color(0xFF565D73), outline = Color(0xFF7D849A), outlineVariant = Color(0xFFDDE1EA),
+    error = Color(0xFFA42F26), onError = Color.White
+)
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFFB9C0FF), onPrimary = Color(0xFF161D5C), primaryContainer = Color(0xFF2D3570), onPrimaryContainer = Color(0xFFDDE1FF),
+    secondary = Color(0xFF7FE0B0), onSecondary = Color(0xFF06291B), secondaryContainer = Color(0xFF2D3570), onSecondaryContainer = Color(0xFFDDE1FF),
+    background = Color(0xFF10131F), onBackground = Color(0xFFF3F4FB), surface = Color(0xFF10131F), onSurface = Color(0xFFF3F4FB),
+    surfaceContainerLowest = Color(0xFF10131F), surfaceContainerLow = Color(0xFF181C2B), surfaceContainer = Color(0xFF1B2033), surfaceContainerHigh = Color(0xFF232941), surfaceContainerHighest = Color(0xFF2B3250),
+    surfaceVariant = Color(0xFF283049), onSurfaceVariant = Color(0xFFB9BFD4), outline = Color(0xFF8A92AE), outlineVariant = Color(0xFF353C57),
+    error = Color(0xFFFFB4A8), onError = Color(0xFF5B1109)
 )
 
 @Composable
@@ -64,8 +64,8 @@ fun FitnessTheme(theme: String, content: @Composable () -> Unit) {
 
 @Composable
 fun PanelCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surfaceContainer, border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
 }
 
@@ -82,7 +82,7 @@ fun PrimaryButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
 @Composable
 fun SectionTitle(title: String, subtitle: String? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         if (subtitle != null) Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
     }
 }

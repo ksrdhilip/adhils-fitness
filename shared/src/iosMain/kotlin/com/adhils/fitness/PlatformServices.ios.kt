@@ -1,6 +1,12 @@
 package com.adhils.fitness
 
 import androidx.compose.runtime.Composable
+import com.adhils.fitness.core.HealthLog
+import com.adhils.fitness.core.HealthMetric
+import com.adhils.fitness.core.HealthReading
+import com.adhils.fitness.core.SleepStages
+import com.adhils.fitness.core.SnapshotStorage
+import com.adhils.fitness.core.StoredSnapshot
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -26,9 +32,17 @@ import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
 import platform.UIKit.UIColor
 import platform.UIKit.UIView
+import platform.UIKit.UIImage
+import platform.UIKit.UIImagePickerController
+import platform.UIKit.UIImagePickerControllerDelegateProtocol
+import platform.UIKit.UINavigationControllerDelegateProtocol
+import platform.UIKit.UIImagePickerControllerOriginalImage
+import platform.UIKit.UIImagePickerControllerSourceType
+import platform.UIKit.UIImageJPEGRepresentation
 import platform.UserNotifications.*
 import platform.AVFoundation.*
 import platform.Vision.*
+import platform.HealthKit.*
 import platform.CoreMedia.*
 import platform.CoreVideo.*
 import platform.WebKit.*
@@ -45,6 +59,7 @@ import androidx.compose.ui.interop.UIKitView
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.async
 import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.*
@@ -65,32 +80,157 @@ actual object PlatformSound {
     }
 }
 
-actual object PlatformStorage {
-    private fun getFilePath(): String {
-        val urls = NSFileManager.defaultManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask)
-        val docUrl = urls.firstOrNull() as? NSURL
-        val docPath = docUrl?.path ?: ""
-        return "$docPath/adhils-fitness-snapshot.json"
+@OptIn(ExperimentalForeignApi::class)
+private fun excludeFromBackup(path: String) {
+    try {
+        NSURL.fileURLWithPath(path).setResourceValue(true, forKey = NSURLIsExcludedFromBackupKey, error = null)
+    } catch (_: Throwable) {}
+}
+
+private fun documentsPath(): String? =
+    (NSFileManager.defaultManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask).firstOrNull() as? NSURL)?.path
+
+/**
+ * The app's container can move when it is updated, so a saved absolute path may be stale.
+ * Check-in photos are always looked up by file name in the current container.
+ */
+private fun checkinPhotoPath(stored: String): String? {
+    val name = stored.substringAfterLast('/')
+    if (!stored.contains("/checkin_photos/") || !Regex("^[a-fA-F0-9-]+\\.jpg$").matches(name)) return null
+    return documentsPath()?.let { "$it/checkin_photos/$name" }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private fun NSData.toBytes(): ByteArray {
+    val bytes = ByteArray(length.toInt())
+    if (bytes.isNotEmpty()) bytes.usePinned { memcpy(it.addressOf(0), this.bytes, length) }
+    return bytes
+}
+@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
+private fun ByteArray.toNSData(): NSData =
+    if (isEmpty()) NSData() else usePinned { NSData.create(bytes = it.addressOf(0), length = size.toULong()) }
+
+@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
+actual object PlatformStorage : SnapshotStorage, PhotoFiles {
+    private const val NAME = "adhils-fitness-snapshot.json"
+    private fun path(name: String) = (documentsPath() ?: error("App storage is unavailable")) + "/" + name
+
+    private fun read(name: String): StoredSnapshot = try {
+        val target = path(name)
+        if (!NSFileManager.defaultManager.fileExistsAtPath(target)) StoredSnapshot.Missing
+        else NSData.create(contentsOfFile = target)?.let { StoredSnapshot.Text(it.toBytes().decodeToString(throwOnInvalidSequence = true)) }
+            ?: StoredSnapshot.Unreadable("the file could not be opened; the phone may be locked")
+    } catch (e: Throwable) {
+        StoredSnapshot.Unreadable(e.message ?: "unknown error")
+    }
+    private fun write(name: String, data: NSData) {
+        val target = path(name)
+        check(data.writeToFile(target, NSDataWritingFileProtectionComplete or NSDataWritingAtomic, null)) {
+            "Your changes could not be saved to this phone."
+        }
+        excludeFromBackup(target)
+    }
+    private fun copy(from: String, to: String) {
+        if (!NSFileManager.defaultManager.fileExistsAtPath(path(from))) return
+        write(to, NSData.create(contentsOfFile = path(from)) ?: error("The saved data could not be copied."))
     }
 
-    @OptIn(ExperimentalForeignApi::class)
-    actual fun loadSnapshot(): String? {
-        val path = getFilePath()
-        return try {
-            NSString.stringWithContentsOfFile(path, NSUTF8StringEncoding, null)
-        } catch (_: Throwable) {
-            null
+    actual override fun load(): StoredSnapshot = read(NAME)
+    actual override fun loadBackup(): StoredSnapshot = read("$NAME.last-good")
+    actual override fun save(json: String) = write(NAME, json.encodeToByteArray().toNSData())
+    actual override fun keepAsBackup() = copy(NAME, "$NAME.last-good")
+    actual override fun setAsideDamaged() = copy(NAME, "$NAME.damaged-${(NSDate().timeIntervalSince1970 * 1000).toLong()}")
+
+    actual override fun readPhoto(path: String): ByteArray? {
+        val data = checkinPhotoPath(path)?.let { NSData.create(contentsOfFile = it) } ?: return null
+        return if (data.length in 1uL..10_000_000uL) data.toBytes() else null
+    }
+    actual override fun deletePhoto(path: String): Boolean {
+        val target = checkinPhotoPath(path) ?: return false
+        val files = NSFileManager.defaultManager
+        return !files.fileExistsAtPath(target) || files.removeItemAtPath(target, null)
+    }
+    override fun removeUnreferenced(keep: Set<String>) {
+        val home = (NSFileManager.defaultManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask).firstOrNull() as? NSURL)?.path ?: return
+        val files = NSFileManager.defaultManager
+        // A set-aside damaged file may still refer to photos, so nothing is tidied while one exists.
+        if ((files.contentsOfDirectoryAtPath(home, null) ?: return).any { ".damaged-" in it.toString() }) return
+        val names = keep.map { it.substringAfterLast('/') }.toSet()
+        files.contentsOfDirectoryAtPath("$home/checkin_photos", null).orEmpty().map { it.toString() }.filter { it !in names }.forEach { name ->
+            val path = "$home/checkin_photos/$name"
+            val changed = files.attributesOfItemAtPath(path, null)?.get(NSFileModificationDate) as? NSDate ?: return@forEach
+            if (changed.timeIntervalSinceNow < -86_400.0) files.removeItemAtPath(path, null)
         }
     }
+}
 
-    @OptIn(ExperimentalForeignApi::class)
-    actual fun saveSnapshot(json: String) {
-        val path = getFilePath()
-        try {
-            val nsStr = NSString.create(string = json)
-            nsStr.writeToFile(path, true, NSUTF8StringEncoding, null)
-        } catch (_: Throwable) {}
+actual object PlatformVideoAsset {
+    actual fun hasBundledVideo(fileName: String): Boolean {
+        val path = NSBundle.mainBundle.pathForResource(fileName.removeSuffix(".mp4"), "mp4", "videos")
+            ?: NSBundle.mainBundle.resourcePath?.let { "$it/videos/$fileName" }
+        return path != null && NSFileManager.defaultManager.fileExistsAtPath(path)
     }
+}
+
+/** Redraws upright at no more than 2048 pixels, so files stay small and quick to show. */
+@OptIn(ExperimentalForeignApi::class)
+private fun sensibleSize(image: UIImage): UIImage {
+    val (w, h) = image.size.useContents { (width * image.scale) to (height * image.scale) }
+    val scale = minOf(1.0, 2048.0 / maxOf(w, h, 1.0))
+    platform.UIKit.UIGraphicsBeginImageContextWithOptions(platform.CoreGraphics.CGSizeMake(w * scale, h * scale), true, 1.0)
+    image.drawInRect(CGRectMake(0.0, 0.0, w * scale, h * scale))
+    val result = platform.UIKit.UIGraphicsGetImageFromCurrentImageContext()
+    platform.UIKit.UIGraphicsEndImageContext()
+    return result ?: image
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private class CheckinPhotoDelegate(private val callback: (String?) -> Unit) : platform.darwin.NSObject(),
+    UIImagePickerControllerDelegateProtocol, UINavigationControllerDelegateProtocol {
+    override fun imagePickerController(picker: UIImagePickerController, didFinishPickingMediaWithInfo: Map<Any?, *>) {
+        val image = didFinishPickingMediaWithInfo[UIImagePickerControllerOriginalImage] as? UIImage
+        val data = image?.let { UIImageJPEGRepresentation(sensibleSize(it), 0.9) }
+        val documents = (NSFileManager.defaultManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask).firstOrNull() as? NSURL)?.path
+        val folder = documents?.let { "$it/checkin_photos" }
+        if (folder != null) {
+            NSFileManager.defaultManager.createDirectoryAtPath(folder, true, null, null)
+            excludeFromBackup(folder)
+        }
+        val path = folder?.let { "$it/${NSUUID().UUIDString}.jpg" }
+        val saved = if (data != null && path != null) {
+            val ok = data.writeToFile(path, NSDataWritingFileProtectionComplete or NSDataWritingAtomic, null)
+            if (ok) excludeFromBackup(path)
+            ok
+        } else false
+        picker.dismissViewControllerAnimated(true, null)
+        callback(if (saved) path else null)
+        PlatformPhotoPicker.releaseDelegate()
+    }
+    override fun imagePickerControllerDidCancel(picker: UIImagePickerController) {
+        picker.dismissViewControllerAnimated(true, null)
+        callback(null)
+        PlatformPhotoPicker.releaseDelegate()
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+actual object PlatformPhotoPicker {
+    private var activeDelegate: CheckinPhotoDelegate? = null
+    fun releaseDelegate() { activeDelegate = null }
+    private fun show(camera: Boolean, onResult: (String?) -> Unit) {
+        val source = if (camera) UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypeCamera else UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypePhotoLibrary
+        if (!UIImagePickerController.isSourceTypeAvailable(source)) { onResult(null); return }
+        val presenter = UIApplication.sharedApplication.keyWindow?.rootViewController
+        if (presenter == null) { onResult(null); return }
+        val picker = UIImagePickerController()
+        val delegate = CheckinPhotoDelegate(onResult)
+        activeDelegate = delegate
+        picker.sourceType = source
+        picker.delegate = delegate
+        presenter.presentViewController(picker, true, null)
+    }
+    actual fun pickPhoto(onResult: (String?) -> Unit) = show(false, onResult)
+    actual fun takePhoto(onResult: (String?) -> Unit) = show(true, onResult)
 }
 
 @Composable
@@ -98,27 +238,91 @@ actual fun PlatformBackHandler(enabled: Boolean, onBack: () -> Unit) {
     // On iOS navigation is controlled through UI screen buttons and swipe gestures
 }
 
-actual object PlatformHealth {
-    actual val platformName: String = "Apple Health"
-    actual val wearableName: String = "Apple Watch"
-    actual val defaultWearableModel: String = "Apple Watch Series 9"
+/** Apple Health, including what an Apple Watch or Garmin Connect has written there. Read-only. */
+actual object PlatformHealth : HealthSource {
+    private val store = HKHealthStore()
+    actual override val storeName: String = "Apple Health"
 
-    actual fun requestAuthorization(onResult: (Boolean) -> Unit) {
-        dispatch_async(dispatch_get_main_queue()) {
-            HealthWearableManager.connectedDevice.value = ConnectedWearable(
-                name = "Apple Watch",
-                model = "Apple Watch Series 9",
-                liveHeartRateBpm = 138,
-                caloriesBurnedToday = 420,
-                stepsToday = 8450,
-                batteryPct = 92
-            )
-            onResult(true)
+    private fun quantity(metric: HealthMetric): HKQuantityType? = when (metric) {
+        HealthMetric.STEPS -> HKQuantityTypeIdentifierStepCount
+        HealthMetric.ACTIVE_CALORIES -> HKQuantityTypeIdentifierActiveEnergyBurned
+        HealthMetric.HEART_RATE -> HKQuantityTypeIdentifierHeartRate
+        HealthMetric.RESTING_HEART_RATE -> HKQuantityTypeIdentifierRestingHeartRate
+        HealthMetric.SLEEP -> null
+    }?.let { HKObjectType.quantityTypeForIdentifier(it) }
+    private val sleepType get() = HKObjectType.categoryTypeForIdentifier(HKCategoryTypeIdentifierSleepAnalysis)
+    private val perMinute get() = HKUnit.countUnit().unitDividedByUnit(HKUnit.minuteUnit())
+
+    actual override fun request(metrics: Set<HealthMetric>, onResult: (Boolean) -> Unit) {
+        val types = metrics.mapNotNull { if (it == HealthMetric.SLEEP) sleepType else quantity(it) }.toSet()
+        if (!HKHealthStore.isHealthDataAvailable() || types.size != metrics.size) { onResult(false); return }
+        // "success" only means the sheet was handled. Apple doesn't tell apps whether reading was refused.
+        store.requestAuthorizationToShareTypes(null, types) { success, _ ->
+            dispatch_async(dispatch_get_main_queue()) { onResult(success) }
         }
     }
 
-    actual fun syncWorkout(sessionId: String, calories: Int) {
-        // Native iOS Apple Health workout session hook
+    private fun date(ms: Long) = NSDate.dateWithTimeIntervalSince1970(ms / 1000.0)
+    private fun millis(d: NSDate) = (d.timeIntervalSince1970 * 1000).toLong()
+
+    /** Statistics queries merge overlapping sources such as a phone and a watch. */
+    private suspend fun total(metric: HealthMetric, unit: HKUnit, day: Long, from: Long, now: Long): HealthReading? =
+        kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+            val type = quantity(metric)
+            if (type == null) { cont.resume(null, null); return@suspendCancellableCoroutine }
+            val predicate = HKQuery.predicateForSamplesWithStartDate(date(from), date(now), HKQueryOptionStrictStartDate)
+            val query = HKStatisticsQuery(type, predicate, HKStatisticsOptionCumulativeSum or HKStatisticsOptionSeparateBySource) { _, stats, error ->
+                val value = if (error == null) stats?.sumQuantity()?.doubleValueForUnit(unit) else null
+                val sources = stats?.sources?.mapNotNull { (it as? HKSource)?.name }?.distinct()?.sorted()?.joinToString(", ")?.ifEmpty { null }
+                cont.resume(value?.let { HealthReading(metric, day, it, from, now, sources) }, null)
+            }
+            cont.invokeOnCancellation { store.stopQuery(query) }
+            store.executeQuery(query)
+        }
+
+    private suspend fun samples(type: HKSampleType?, from: Long, now: Long, limit: ULong): List<HKSample> =
+        kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+            if (type == null) { cont.resume(emptyList(), null); return@suspendCancellableCoroutine }
+            val query = HKSampleQuery(type, HKQuery.predicateForSamplesWithStartDate(date(from), date(now), HKQueryOptionNone), limit,
+                listOf(NSSortDescriptor(key = "endDate", ascending = false))) { _, found, error ->
+                cont.resume(if (error == null) found.orEmpty().filterIsInstance<HKSample>() else emptyList(), null)
+            }
+            cont.invokeOnCancellation { store.stopQuery(query) }
+            store.executeQuery(query)
+        }
+    private fun byHand(s: HKSample): Boolean? = (s.metadata?.get(HKMetadataKeyWasUserEntered) as? NSNumber)?.boolValue
+
+    private suspend fun latest(metric: HealthMetric, day: Long, from: Long, now: Long): HealthReading? =
+        (samples(quantity(metric), from, now, 1uL).firstOrNull() as? HKQuantitySample)?.let { s ->
+            HealthReading(metric, day, s.quantity.doubleValueForUnit(perMinute), millis(s.startDate), millis(s.endDate),
+                s.sourceRevision.source.name, s.device?.name, byHand(s))
+        }
+
+    /** Uses one source, because adding a watch and a phone app together would count the same night twice. */
+    private suspend fun sleep(day: Long, dayStart: Long, now: Long): HealthReading? {
+        val night = samples(sleepType, dayStart - 6 * 3_600_000L, now, 0uL).filterIsInstance<HKCategorySample>()
+        fun minutes(of: List<HKCategorySample>, vararg values: Long) =
+            HealthLog.unionMinutes(of.filter { it.value in values }.map { millis(it.startDate) to millis(it.endDate) })
+        // 0 in bed, 1 asleep (unspecified), 2 awake, 3 core, 4 deep, 5 REM. Time in bed is not sleep.
+        val best = night.groupBy { it.sourceRevision.source.bundleIdentifier }.values
+            .filter { group -> group.any { it.value in longArrayOf(1, 3, 4, 5) } }
+            .maxByOrNull { group -> (if (group.any { it.value in longArrayOf(3, 4, 5) }) 10_000 else 0) + (minutes(group, 1, 3, 4, 5) ?: 0) } ?: return null
+        val asleep = best.filter { it.value in longArrayOf(1, 3, 4, 5) }
+        return HealthReading(HealthMetric.SLEEP, day, minutes(best, 1, 3, 4, 5)?.toDouble(), asleep.minOf { millis(it.startDate) }, asleep.maxOf { millis(it.endDate) },
+            best.first().sourceRevision.source.name, best.firstNotNullOfOrNull { it.device?.name }, best.firstNotNullOfOrNull { byHand(it) },
+            SleepStages(minutes(best, 2), minutes(best, 3), minutes(best, 4), minutes(best, 5), minutes(best, 1)))
+    }
+
+    actual override suspend fun read(metrics: Set<HealthMetric>, epochDay: Long, dayStart: Long, now: Long): List<HealthReading> {
+        if (!HKHealthStore.isHealthDataAvailable()) return emptyList()
+        return metrics.mapNotNull {
+            when (it) {
+                HealthMetric.STEPS -> total(it, HKUnit.countUnit(), epochDay, dayStart, now)
+                HealthMetric.ACTIVE_CALORIES -> total(it, HKUnit.kilocalorieUnit(), epochDay, dayStart, now)
+                HealthMetric.HEART_RATE, HealthMetric.RESTING_HEART_RATE -> latest(it, epochDay, dayStart, now)
+                HealthMetric.SLEEP -> sleep(epochDay, dayStart, now)
+            }
+        }
     }
 }
 
@@ -146,31 +350,63 @@ actual object PlatformNotification {
         }
     }
 
-    actual fun scheduleReminder(hour: Int, minute: Int, daysOfWeek: Set<Int>) {
-        val center = UNUserNotificationCenter.currentNotificationCenter()
-        center.removePendingNotificationRequestsWithIdentifiers(listOf("adhils_workout_reminder"))
+    private val reminderIds = listOf("adhils_workout_reminder") + (1..7).map { "adhils_workout_reminder_$it" }
 
+    actual fun cancelReminder() {
+        UNUserNotificationCenter.currentNotificationCenter().removePendingNotificationRequestsWithIdentifiers(reminderIds)
+    }
+
+    actual fun setFoodReminders(meals: Set<Int>, water: Set<Int>) {
+        val center = UNUserNotificationCenter.currentNotificationCenter()
+        center.removePendingNotificationRequestsWithIdentifiers((0 until 6).map { "adhils_meal_$it" } + (0 until 12).map { "adhils_water_$it" })
+        fun add(id: String, title: String, body: String, minute: Int) {
+            val content = UNMutableNotificationContent().apply { setTitle(title); setBody(body); setSound(UNNotificationSound.defaultSound()) }
+            val time = NSDateComponents().apply { setHour((minute / 60).toLong()); setMinute((minute % 60).toLong()) }
+            center.addNotificationRequest(UNNotificationRequest.requestWithIdentifier(id, content, UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(time, repeats = true)), null)
+        }
+        meals.sorted().take(6).forEachIndexed { i, m -> add("adhils_meal_$i", "Meal reminder", "Log your meal while you remember it.", m) }
+        water.sorted().take(12).forEachIndexed { i, m -> add("adhils_water_$i", "Water reminder", "Log a glass if you've had one.", m) }
+    }
+
+    actual fun setWindDown(minuteOfDay: Int?) {
+        val center = UNUserNotificationCenter.currentNotificationCenter()
+        center.removePendingNotificationRequestsWithIdentifiers(listOf("adhils_wind_down"))
+        if (minuteOfDay == null) return
         val content = UNMutableNotificationContent().apply {
-            setTitle("TODAY'S WORKOUT IS READY 🏋️")
-            setBody("Your personalized strength session is prepared. Tap to open ADhils Fitness.")
+            setTitle("Time to wind down")
+            setBody("Your evening reminder from ADhils Fitness.")
             setSound(UNNotificationSound.defaultSound())
         }
+        val time = NSDateComponents().apply { setHour((minuteOfDay / 60).toLong()); setMinute((minuteOfDay % 60).toLong()) }
+        center.addNotificationRequest(UNNotificationRequest.requestWithIdentifier("adhils_wind_down", content,
+            UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(time, repeats = true)), null)
+    }
 
-        val dateComponents = NSDateComponents().apply {
-            setHour(hour.toLong())
-            setMinute(minute.toLong())
+    actual fun scheduleReminder(hour: Int, minute: Int, daysOfWeek: Set<Int>) {
+        cancelReminder()
+        val center = UNUserNotificationCenter.currentNotificationCenter()
+        daysOfWeek.filter { it in 1..7 }.forEach { day ->
+            val content = UNMutableNotificationContent().apply {
+                setTitle("Your suggestion for today is ready")
+                setBody("Open ADhils Fitness to review today's workout or rest day.")
+                setSound(UNNotificationSound.defaultSound())
+            }
+            val dateComponents = NSDateComponents().apply {
+                // Apple counts from Sunday = 1.
+                setWeekday((day % 7 + 1).toLong())
+                setHour(hour.toLong())
+                setMinute(minute.toLong())
+            }
+            val trigger = UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(dateComponents, repeats = true)
+            center.addNotificationRequest(UNNotificationRequest.requestWithIdentifier("adhils_workout_reminder_$day", content, trigger), null)
         }
-
-        val trigger = UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(dateComponents, repeats = true)
-        val request = UNNotificationRequest.requestWithIdentifier("adhils_workout_reminder", content, trigger)
-        center.addNotificationRequest(request, null)
     }
 
     actual fun sendTestNotification(title: String, message: String) {
         val center = UNUserNotificationCenter.currentNotificationCenter()
         val content = UNMutableNotificationContent().apply {
-            setTitle(title.ifEmpty { "TODAY'S WORKOUT IS READY 🏋️" })
-            setBody(message.ifEmpty { "Push Day: Barbell Bench Press, Shoulder Press & more." })
+            setTitle(title.ifEmpty { "Your suggestion for today is ready" })
+            setBody(message.ifEmpty { "Open ADhils Fitness to review today's workout or rest day." })
             setSound(UNNotificationSound.defaultSound())
         }
 
@@ -192,41 +428,90 @@ actual object PlatformNotification {
 }
 
 actual object PlatformImageLoader {
+    private val SAFE_CACHE_KEY = Regex("^[a-zA-Z0-9_-]{1,80}$")
+    private const val MAX_DOWNLOAD_BYTES: ULong = 10_000_000uL
+
+    private fun safeCacheName(raw: String): String? {
+        val cleaned = raw.removeSuffix(".jpg").removeSuffix(".gif").removePrefix("physiques/").removePrefix("videos/thumbs/")
+        return cleaned.takeIf { SAFE_CACHE_KEY.matches(it) }
+    }
+
+    @OptIn(ExperimentalForeignApi::class)
+    private fun canonicalizePath(path: String): String? =
+        NSURL.fileURLWithPath(path).URLByStandardizingPath?.URLByResolvingSymlinksInPath?.path
+
+    @OptIn(ExperimentalForeignApi::class)
+    private fun isAllowedLocalFile(fileManager: NSFileManager, candidatePath: String): Boolean {
+        val canonical = canonicalizePath(candidatePath) ?: return false
+        val docs = (fileManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask).firstOrNull() as? NSURL)?.path?.let(::canonicalizePath)
+        val caches = (fileManager.URLsForDirectory(NSCachesDirectory, NSUserDomainMask).firstOrNull() as? NSURL)?.path?.let(::canonicalizePath)
+        return (docs != null && canonical.startsWith("$docs/")) || (caches != null && canonical.startsWith("$caches/"))
+    }
+
     @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
     actual suspend fun loadExerciseImage(exerciseId: String, url: String): androidx.compose.ui.graphics.ImageBitmap? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
         val fileManager = NSFileManager.defaultManager
-        val exIdClean = exerciseId.substringBefore("_")
-        val frameIdx = if (exerciseId.contains("_")) exerciseId.substringAfterLast("_") else "0"
 
-        // 1. Check main bundle for pre-rendered real human thumbnail
-        val bundleThumb = NSBundle.mainBundle.resourcePath?.let { "$it/videos/thumbs/${exIdClean}_$frameIdx.jpg" }
-            ?: NSBundle.mainBundle.resourcePath?.let { "$it/videos/thumbs/$exerciseId.jpg" }
-            ?: NSBundle.mainBundle.pathForResource("${exIdClean}_$frameIdx", "jpg", "videos/thumbs")
-        val bundleData = bundleThumb?.let { path ->
-            if (fileManager.fileExistsAtPath(path)) NSData.create(contentsOfFile = path) else null
-        }
-        if (bundleData != null && bundleData.length > 0u) {
-            val bytes = ByteArray(bundleData.length.toInt())
-            bytes.usePinned { pinned ->
-                memcpy(pinned.addressOf(0), bundleData.bytes, bundleData.length)
-            }
-            try {
-                return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
-            } catch (_: Throwable) {}
-        }
-
-        // 2. Check simulator workspace path
-        val workspaceThumb = "/Users/dhiliprajendran/Workspace/adhils-fitness/videos/thumbs/${exIdClean}_$frameIdx.jpg"
-        if (fileManager.fileExistsAtPath(workspaceThumb)) {
-            val data = NSData.create(contentsOfFile = workspaceThumb)
-            if (data != null && data.length > 0u) {
-                val bytes = ByteArray(data.length.toInt())
-                bytes.usePinned { pinned ->
-                    memcpy(pinned.addressOf(0), data.bytes, data.length)
+        // 0. Check direct local file path (e.g. checkin photo or local storage) restricted to app container
+        if (exerciseId.startsWith("/") || exerciseId.startsWith("file://")) {
+            val cleanPath = exerciseId.removePrefix("file://").let { checkinPhotoPath(it) ?: it }
+            val canonical = canonicalizePath(cleanPath)
+            if (canonical != null && isAllowedLocalFile(fileManager, canonical) && fileManager.fileExistsAtPath(canonical)) {
+                val data = NSData.create(contentsOfFile = canonical)
+                if (data != null && data.length in 1uL..MAX_DOWNLOAD_BYTES) {
+                    val bytes = ByteArray(data.length.toInt())
+                    bytes.usePinned { pinned ->
+                        memcpy(pinned.addressOf(0), data.bytes, data.length)
+                    }
+                    try {
+                        return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
+                    } catch (_: Throwable) {}
                 }
-                try {
-                    return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
-                } catch (_: Throwable) {}
+            }
+            return@withContext null
+        }
+
+        val cleanId = safeCacheName(exerciseId) ?: return@withContext null
+        val exIdClean = cleanId.substringBefore("_")
+        val frameIdx = if (cleanId.contains("_")) cleanId.substringAfterLast("_") else "0"
+
+        val bundleCandidates = listOfNotNull(
+            // Inside videos/thumbs/physiques (bundled within videos resource)
+            NSBundle.mainBundle.resourcePath?.let { "$it/videos/thumbs/physiques/$cleanId.jpg" },
+            NSBundle.mainBundle.bundlePath.let { "$it/videos/thumbs/physiques/$cleanId.jpg" },
+            NSBundle.mainBundle.pathForResource(cleanId, "jpg", "videos/thumbs/physiques"),
+            // Inside videos/physiques
+            NSBundle.mainBundle.resourcePath?.let { "$it/videos/physiques/$cleanId.jpg" },
+            NSBundle.mainBundle.bundlePath.let { "$it/videos/physiques/$cleanId.jpg" },
+            NSBundle.mainBundle.pathForResource(cleanId, "jpg", "videos/physiques"),
+            // Inside physiques
+            NSBundle.mainBundle.resourcePath?.let { "$it/physiques/$cleanId.jpg" },
+            NSBundle.mainBundle.bundlePath.let { "$it/physiques/$cleanId.jpg" },
+            NSBundle.mainBundle.pathForResource(cleanId, "jpg", "physiques"),
+            // Inside videos/thumbs
+            NSBundle.mainBundle.resourcePath?.let { "$it/videos/thumbs/$cleanId.jpg" },
+            NSBundle.mainBundle.bundlePath.let { "$it/videos/thumbs/$cleanId.jpg" },
+            NSBundle.mainBundle.resourcePath?.let { "$it/videos/thumbs/${exIdClean}_$frameIdx.jpg" },
+            NSBundle.mainBundle.bundlePath.let { "$it/videos/thumbs/${exIdClean}_$frameIdx.jpg" },
+            NSBundle.mainBundle.pathForResource(cleanId, "jpg", "videos/thumbs"),
+            NSBundle.mainBundle.pathForResource("${exIdClean}_$frameIdx", "jpg", "videos/thumbs"),
+            // Root bundle
+            NSBundle.mainBundle.pathForResource(cleanId, "jpg"),
+            NSBundle.mainBundle.resourcePath?.let { "$it/$cleanId.jpg" },
+            NSBundle.mainBundle.bundlePath.let { "$it/$cleanId.jpg" }
+        )
+        for (bundlePath in bundleCandidates) {
+            if (fileManager.fileExistsAtPath(bundlePath)) {
+                val bundleData = NSData.create(contentsOfFile = bundlePath)
+                if (bundleData != null && bundleData.length in 1uL..MAX_DOWNLOAD_BYTES) {
+                    val bytes = ByteArray(bundleData.length.toInt())
+                    bytes.usePinned { pinned ->
+                        memcpy(pinned.addressOf(0), bundleData.bytes, bundleData.length)
+                    }
+                    try {
+                        return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
+                    } catch (_: Throwable) {}
+                }
             }
         }
 
@@ -235,12 +520,12 @@ actual object PlatformImageLoader {
         if (cacheDir != null && cacheDir.path != null) {
             fileManager.createDirectoryAtPath(cacheDir.path!!, true, null, null)
         }
-        val fileUrl = cacheDir?.URLByAppendingPathComponent("$exerciseId.jpg")
+        val fileUrl = cacheDir?.URLByAppendingPathComponent("$cleanId.jpg")
 
         // Try reading cached file
         if (fileUrl != null && fileManager.fileExistsAtPath(fileUrl.path ?: "")) {
             val data = NSData.create(contentsOfURL = fileUrl)
-            if (data != null && data.length > 0u) {
+            if (data != null && data.length in 1uL..MAX_DOWNLOAD_BYTES) {
                 val bytes = ByteArray(data.length.toInt())
                 bytes.usePinned { pinned ->
                     memcpy(pinned.addressOf(0), data.bytes, data.length)
@@ -251,31 +536,41 @@ actual object PlatformImageLoader {
             }
         }
 
-        // Fetch over network
-        try {
-            val nsUrl = NSURL.URLWithString(url) ?: return@withContext null
-            val data = NSData.create(contentsOfURL = nsUrl) ?: return@withContext null
-            if (fileUrl != null) {
-                data.writeToURL(fileUrl, true)
-            }
-            val bytes = ByteArray(data.length.toInt())
-            bytes.usePinned { pinned ->
-                memcpy(pinned.addressOf(0), data.bytes, data.length)
-            }
-            return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
-        } catch (_: Throwable) {}
+        // Fetch over network if valid HTTPS URL
+        val targetUrl = if (url.isNotBlank() && url.startsWith("https://")) {
+            url
+        } else if (cleanId.startsWith("physique_")) {
+            "https://raw.githubusercontent.com/ksrdhilip/adhils-fitness/main/videos/thumbs/physiques/$cleanId.jpg"
+        } else ""
+        if (targetUrl.isNotBlank()) {
+            try {
+                val nsUrl = NSURL.URLWithString(targetUrl) ?: return@withContext null
+                if (nsUrl.scheme != "https") return@withContext null
+                val data = NSData.create(contentsOfURL = nsUrl) ?: return@withContext null
+                if (data.length !in 1uL..MAX_DOWNLOAD_BYTES) return@withContext null
+                if (fileUrl != null) {
+                    data.writeToURL(fileUrl, true)
+                }
+                val bytes = ByteArray(data.length.toInt())
+                bytes.usePinned { pinned ->
+                    memcpy(pinned.addressOf(0), data.bytes, data.length)
+                }
+                return@withContext Image.makeFromEncoded(bytes).toComposeImageBitmap()
+            } catch (_: Throwable) {}
+        }
         null
     }
 
     @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
     actual suspend fun loadExerciseAnimation(exerciseId: String, url: String): List<ExerciseAnimationFrame>? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+        val cleanId = safeCacheName(exerciseId) ?: return@withContext null
         val fileManager = NSFileManager.defaultManager
         val urls = fileManager.URLsForDirectory(NSCachesDirectory, NSUserDomainMask)
         val cacheDir = (urls.firstOrNull() as? NSURL)?.URLByAppendingPathComponent("exercise_gifs")
         if (cacheDir != null && cacheDir.path != null) {
             fileManager.createDirectoryAtPath(cacheDir.path!!, true, null, null)
         }
-        val fileUrl = cacheDir?.URLByAppendingPathComponent("$exerciseId.gif")
+        val fileUrl = cacheDir?.URLByAppendingPathComponent("$cleanId.gif")
 
         var data: NSData? = null
         if (fileUrl != null && fileManager.fileExistsAtPath(fileUrl.path ?: "")) {
@@ -284,16 +579,18 @@ actual object PlatformImageLoader {
         if (data == null || data.length == 0uL) {
             try {
                 val nsUrl = NSURL.URLWithString(url) ?: return@withContext null
+                if (nsUrl.scheme != "https") return@withContext null
                 val fetched = NSData.create(contentsOfURL = nsUrl) ?: return@withContext null
+                if (fetched.length !in 1uL..MAX_DOWNLOAD_BYTES) return@withContext null
                 if (fileUrl != null) {
                     fetched.writeToURL(fileUrl, true)
                 }
                 data = fetched
-            } catch (t: Throwable) {
-                println("[ANIM] fetch error: ${t.message}")
+            } catch (_: Throwable) {
                 return@withContext null
             }
         }
+        if (data.length !in 1uL..MAX_DOWNLOAD_BYTES) return@withContext null
         val cfData: platform.CoreFoundation.CFDataRef = platform.Foundation.CFBridgingRetain(data)!!.reinterpret()
         val source = CGImageSourceCreateWithData(cfData, null)
         platform.CoreFoundation.CFRelease(cfData)
@@ -307,7 +604,7 @@ actual object PlatformImageLoader {
 
         val result = mutableListOf<ExerciseAnimationFrame>()
         try {
-            for (i in 0 until count) {
+            for (i in 0 until count.coerceAtMost(60)) {
                 val cgImage = CGImageSourceCreateImageAtIndex(source, i.toULong(), null) ?: continue
                 val uiImage = platform.UIKit.UIImage.imageWithCGImage(cgImage)
                 val pngData = platform.UIKit.UIImageJPEGRepresentation(uiImage, 0.85)
@@ -453,7 +750,7 @@ private const val TRACKING_ENABLED = true
 
 @OptIn(ExperimentalForeignApi::class)
 private class IOSCameraManager(
-    val onPoseDetected: (List<com.adhils.fitness.core.Joint>) -> Unit
+    val onPoseDetected: (List<com.adhils.fitness.core.Joint>, Float) -> Unit
 ) : platform.darwin.NSObject(), AVCaptureVideoDataOutputSampleBufferDelegateProtocol {
 
     val previewView = IOSCameraPreviewView()
@@ -619,6 +916,9 @@ private class IOSCameraManager(
                 if (isFront) 5u else 6u
             }
 
+            // Portrait analysis swaps the sides of a landscape sensor buffer.
+            val uprightRatio = (minOf(bufW, bufH) / maxOf(bufW, bufH)).toFloat()
+
             val success = sequenceHandler.performRequests(
                 requests = listOf(bodyPoseRequest),
                 onCVPixelBuffer = pixelBuffer,
@@ -628,7 +928,7 @@ private class IOSCameraManager(
             if (!success) {
                 dispatch_async(dispatch_get_main_queue()) {
                     previewView.updateSkeleton(emptyList())
-                    onPoseDetected(emptyList())
+                    onPoseDetected(emptyList(), 1f)
                 }
                 return
             }
@@ -677,19 +977,19 @@ private class IOSCameraManager(
                 previousJoints = joints
                 dispatch_async(dispatch_get_main_queue()) {
                     previewView.updateSkeleton(joints)
-                    onPoseDetected(joints)
+                    onPoseDetected(joints, uprightRatio)
                 }
             } else {
                 previousJoints = null
                 dispatch_async(dispatch_get_main_queue()) {
                     previewView.updateSkeleton(emptyList())
-                    onPoseDetected(emptyList())
+                    onPoseDetected(emptyList(), 1f)
                 }
             }
         } catch (_: Throwable) {
             dispatch_async(dispatch_get_main_queue()) {
                 previewView.updateSkeleton(emptyList())
-                onPoseDetected(emptyList())
+                onPoseDetected(emptyList(), 1f)
             }
         }
     }
@@ -701,7 +1001,7 @@ actual fun PlatformCameraPreview(
     modifier: Modifier,
     isFrontCamera: Boolean,
     onPermissionGranted: (Boolean) -> Unit,
-    onPoseDetected: (List<com.adhils.fitness.core.Joint>) -> Unit
+    onPoseDetected: (List<com.adhils.fitness.core.Joint>, Float) -> Unit
 ) {
     var hasPermission by remember { mutableStateOf(false) }
     var checkedPermission by remember { mutableStateOf(false) }
@@ -709,8 +1009,8 @@ actual fun PlatformCameraPreview(
 
     val currentOnPoseDetected by rememberUpdatedState(onPoseDetected)
     val manager = remember {
-        IOSCameraManager { joints ->
-            currentOnPoseDetected(joints)
+        IOSCameraManager { joints, ratio ->
+            currentOnPoseDetected(joints, ratio)
         }
     }
 
@@ -849,14 +1149,14 @@ actual fun PlatformWebView(
             }
             WKWebView(frame = platform.CoreGraphics.CGRectZero.readValue(), configuration = config).apply {
                 val nsUrl = NSURL.URLWithString(url)
-                if (nsUrl != null) {
+                if (nsUrl != null && nsUrl.scheme == "https") {
                     loadRequest(NSURLRequest.requestWithURL(nsUrl))
                 }
             }
         },
         update = { webView ->
             val nsUrl = NSURL.URLWithString(url)
-            if (nsUrl != null && webView.URL?.absoluteString != url) {
+            if (nsUrl != null && nsUrl.scheme == "https" && webView.URL?.absoluteString != url) {
                 webView.loadRequest(NSURLRequest.requestWithURL(nsUrl))
             }
         },
@@ -937,21 +1237,31 @@ private class IOSLoopingVideoView : UIView(frame = platform.CoreGraphics.CGRectZ
 
     private fun resolveVideoUrl(rawUrl: String): NSURL {
         val fileManager = NSFileManager.defaultManager
-        val filename = rawUrl.substringAfterLast("/").substringBefore("?")
+        val rawFilename = rawUrl.substringAfterLast("/").substringBefore("?")
+        val filename = rawFilename.takeIf { Regex("^[a-zA-Z0-9._-]{1,80}$").matches(it) } ?: "press.mp4"
         val baseName = filename.removeSuffix(".mp4")
 
-        // 1. Direct local file path
-        if (rawUrl.startsWith("/")) {
-            return NSURL.fileURLWithPath(rawUrl)
-        }
-        if (rawUrl.startsWith("file://")) {
-            val path = rawUrl.removePrefix("file://")
-            return NSURL.fileURLWithPath(path)
+        val cacheUrls = fileManager.URLsForDirectory(NSCachesDirectory, NSUserDomainMask)
+        val cacheRoot = (cacheUrls.firstOrNull() as? NSURL)?.path
+        val docUrls = fileManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask)
+        val docRoot = (docUrls.firstOrNull() as? NSURL)?.path
+
+        // 1. Direct local file path (restricted to app bundle, documents, or caches)
+        if (rawUrl.startsWith("/") || rawUrl.startsWith("file://")) {
+            val clean = rawUrl.removePrefix("file://")
+            val canonical = NSURL.fileURLWithPath(clean).URLByStandardizingPath?.URLByResolvingSymlinksInPath?.path
+            val bundleRoot = NSBundle.mainBundle.bundlePath
+            if (canonical != null && (
+                canonical.startsWith("$bundleRoot/") ||
+                (cacheRoot != null && canonical.startsWith("$cacheRoot/")) ||
+                (docRoot != null && canonical.startsWith("$docRoot/"))
+            )) {
+                return NSURL.fileURLWithPath(canonical)
+            }
+            return NSURL()
         }
 
-        // Cache directory reference for validation & cleanup
-        val cacheUrls = fileManager.URLsForDirectory(NSCachesDirectory, NSUserDomainMask)
-        val cacheDir = (cacheUrls.firstOrNull() as? NSURL)?.path?.let { "$it/exercise_videos" }
+        val cacheDir = cacheRoot?.let { "$it/exercise_videos" }
 
         // 2. Check main app bundle (embedded inside iOS app target for 100% offline playback)
         val bundlePath = NSBundle.mainBundle.pathForResource(baseName, "mp4")
@@ -959,34 +1269,27 @@ private class IOSLoopingVideoView : UIView(frame = platform.CoreGraphics.CGRectZ
             ?: NSBundle.mainBundle.resourcePath?.let { "$it/videos/$filename" }
             ?: NSBundle.mainBundle.resourcePath?.let { "$it/$filename" }
         if (bundlePath != null && fileManager.fileExistsAtPath(bundlePath)) {
-            // Bundle video is present: purge any stale legacy cached file so device stays pristine
             if (cacheDir != null && fileManager.fileExistsAtPath("$cacheDir/$filename")) {
                 try { fileManager.removeItemAtPath("$cacheDir/$filename", null) } catch (_: Throwable) {}
             }
             return NSURL.fileURLWithPath(bundlePath)
         }
 
-        // 3. Check simulator workspace path if running in development
-        val workspaceLocal = "/Users/dhiliprajendran/Workspace/adhils-fitness/videos/$filename"
-        if (fileManager.fileExistsAtPath(workspaceLocal)) {
-            return NSURL.fileURLWithPath(workspaceLocal)
-        }
-
-        // 4. Check local app cache: Caches/exercise_videos/$filename
+        // 3. Check local app cache: Caches/exercise_videos/$filename
         if (cacheDir != null) {
             val cachedFilePath = "$cacheDir/$filename"
             if (fileManager.fileExistsAtPath(cachedFilePath)) {
                 return NSURL.fileURLWithPath(cachedFilePath)
             }
 
-            // Not yet cached on device: trigger background download to cache for next time
+            // Not yet cached on device: trigger background download to cache for next time (HTTPS only, bounded size)
             val remoteUrl = NSURL.URLWithString(rawUrl)
-            if (remoteUrl != null) {
+            if (remoteUrl != null && remoteUrl.scheme == "https") {
                 dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) {
                     try {
                         fileManager.createDirectoryAtPath(cacheDir, withIntermediateDirectories = true, attributes = null, error = null)
                         val data = NSData.dataWithContentsOfURL(remoteUrl)
-                        if (data != null && data.length > 0u) {
+                        if (data != null && data.length in 1uL..25_000_000uL) {
                             data.writeToFile(cachedFilePath, atomically = true)
                         }
                     } catch (_: Throwable) {}
@@ -995,7 +1298,8 @@ private class IOSLoopingVideoView : UIView(frame = platform.CoreGraphics.CGRectZ
             }
         }
 
-        return NSURL.URLWithString(rawUrl) ?: NSURL()
+        val parsed = NSURL.URLWithString(rawUrl)
+        return if (parsed != null && parsed.scheme == "https") parsed else NSURL()
     }
 }
 
@@ -1024,3 +1328,120 @@ actual fun PlatformVideoPlayer(
     )
 }
 
+actual object PlatformNetwork : NetworkInfo {
+    // Written on the main queue only.
+    private var connected = false
+    private var expensive: Boolean? = null
+    private var listener: (() -> Unit)? = null
+    private val monitor by lazy {
+        platform.Network.nw_path_monitor_create().also { m ->
+            platform.Network.nw_path_monitor_set_queue(m, dispatch_get_main_queue())
+            platform.Network.nw_path_monitor_set_update_handler(m) { path ->
+                val now = platform.Network.nw_path_get_status(path) == platform.Network.nw_path_status_satisfied
+                expensive = if (now) platform.Network.nw_path_is_expensive(path) || platform.Network.nw_path_is_constrained(path) else null
+                val came = now && !connected
+                connected = now
+                if (came) listener?.invoke()
+            }
+            platform.Network.nw_path_monitor_start(m)
+        }
+    }
+    actual override fun metered(): Boolean? { monitor; return expensive }
+    actual override fun onConnected(callback: () -> Unit) { listener = callback; monitor }
+}
+
+/** Reads the code from one photo with Apple's own detector. The photo is deleted straight away. */
+@OptIn(ExperimentalForeignApi::class)
+actual object PlatformBarcodeScanner {
+    actual val available: Boolean get() = UIImagePickerController.isSourceTypeAvailable(UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypeCamera)
+    actual fun scan(onResult: (String?) -> Unit) = PlatformPhotoPicker.takePhoto { path ->
+        if (path == null) onResult(null) else dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) {
+            val code = runCatching {
+                val data = PlatformStorage.readPhoto(path)!!.toNSData()
+                val request = VNDetectBarcodesRequest()
+                VNImageRequestHandler(data, emptyMap<Any?, Any>()).performRequests(listOf(request), null)
+                request.results.orEmpty().firstNotNullOfOrNull { (it as? VNBarcodeObservation)?.payloadStringValue?.let(com.adhils.fitness.core.Barcode::normal) }
+            }.getOrNull()
+            PlatformStorage.deletePhoto(path)
+            dispatch_async(dispatch_get_main_queue()) { onResult(code ?: "") }
+        }
+    }
+}
+
+/** Refuses redirects, so an access code or request body is never passed on to another address. Android does the same. */
+private class NoRedirects : platform.darwin.NSObject(), NSURLSessionTaskDelegateProtocol {
+    override fun URLSession(session: NSURLSession, task: NSURLSessionTask, willPerformHTTPRedirection: NSHTTPURLResponse, newRequest: NSURLRequest, completionHandler: (NSURLRequest?) -> Unit) = completionHandler(null)
+}
+
+@OptIn(ExperimentalForeignApi::class)
+actual object PlatformBackendClient : BackendTransport, AiCredentials {
+    private val session by lazy { NSURLSession.sessionWithConfiguration(NSURLSessionConfiguration.ephemeralSessionConfiguration, NoRedirects(), null) }
+    actual val defaultHostUrl: String = "http://127.0.0.1:8000"
+
+    private fun secretPath(name: String = "backend-credential"): String {
+        val documents = (NSFileManager.defaultManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask).firstOrNull() as? NSURL)?.path
+            ?: error("Documents directory unavailable")
+        return "$documents/$name"
+    }
+
+    private fun secret(name: String = "backend-credential"): String? {
+        val data = NSData.create(contentsOfFile = secretPath(name)) ?: return null
+        if (data.length == 0uL) return null
+        val bytes = ByteArray(data.length.toInt())
+        bytes.usePinned { pinned -> memcpy(pinned.addressOf(0), data.bytes, data.length) }
+        return bytes.decodeToString()
+    }
+
+    actual fun hasApiKey(): Boolean = !secret().isNullOrBlank()
+
+    /** One file per address, so a code is only ever read back for the service it was entered for. */
+    private fun aiName(origin: String) = "ai-credential-" + com.adhils.fitness.core.Sha256.hash(origin.encodeToByteArray()).joinToString("") { (it.toInt() and 255).toString(16).padStart(2, '0') }.take(32)
+    actual override fun aiToken(origin: String): String? = secret(aiName(origin))
+    actual override fun saveAiToken(origin: String, value: String) {
+        require(value.isEmpty() || (value.length in 16..512 && value.all { it.code in 33..126 })) { "That doesn't look like an access code." }
+        save(aiName(origin), value)
+    }
+    actual fun saveApiKey(value: String) {
+        require(value.isBlank() || value.length >= 32) { "Backend key must be at least 32 characters" }
+        save("backend-credential", value)
+    }
+    private fun save(name: String, value: String) {
+        val path = secretPath(name)
+        if (value.isBlank()) {
+            NSFileManager.defaultManager.removeItemAtPath(path, null)
+            return
+        }
+        val data = NSString.create(string = value).dataUsingEncoding(NSUTF8StringEncoding)
+            ?: error("Could not encode backend key")
+        check(data.writeToFile(path, NSDataWritingFileProtectionComplete or NSDataWritingAtomic, null)) {
+            "Could not save backend key"
+        }
+        excludeFromBackup(path)
+    }
+
+    actual override fun apiKey(): String? = secret()
+
+    actual override suspend fun post(url: String, contentType: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): HttpReply? =
+        kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+            val nsUrl = NSURL.URLWithString(url)
+            if (nsUrl == null) {
+                cont.resume(null, null)
+                return@suspendCancellableCoroutine
+            }
+            val request = NSMutableURLRequest.requestWithURL(nsUrl).apply {
+                setHTTPMethod("POST")
+                setTimeoutInterval(timeoutMs / 1000.0)
+                setValue(contentType, forHTTPHeaderField = "Content-Type")
+                headers.forEach { (name, value) -> setValue(value, forHTTPHeaderField = name) }
+                setHTTPBody(body.toNSData())
+            }
+            val task = session.dataTaskWithRequest(request) { data, response, _ ->
+                val status = (response as? NSHTTPURLResponse)?.statusCode?.toInt()
+                val reply = if (status == null || (data?.length ?: 0uL) > 16_000_000uL) null
+                    else HttpReply(status, data?.toBytes() ?: ByteArray(0))
+                cont.resume(reply, null)
+            }
+            cont.invokeOnCancellation { task.cancel() }
+            task.resume()
+        }
+}

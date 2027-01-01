@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -40,6 +41,12 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import androidx.compose.ui.layout.ContentScale
+import com.adhils.fitness.core.DEFAULT_MALE_ARCHETYPES
+import com.adhils.fitness.core.DEFAULT_FEMALE_ARCHETYPES
+import com.adhils.fitness.core.getArchetypesForGender
+import com.adhils.fitness.core.PhysiqueArchetype
+import com.adhils.fitness.core.Equipment
 import com.adhils.fitness.core.Profile
 
 enum class GoalIconType { DUMBBELL, CHEVRON_UP, TARGET, CHEVRON_DOWN }
@@ -86,14 +93,11 @@ fun OnboardingQuestionnaire(
     var selectedSpecificDays by remember { mutableStateOf(setOf("Monday", "Wednesday", "Friday")) }
 
     // Workout Previews (Step 6)
-    var workoutPreviewEnabled by remember { mutableStateOf(true) }
+    var workoutPreviewEnabled by remember { mutableStateOf(false) }
     var workoutPreviewTime by remember { mutableStateOf("9:00 AM") }
     var showTimePicker by remember { mutableStateOf(false) }
     var showNotificationSettingsDialog by remember { mutableStateOf(false) }
     var notificationPermissionGranted by remember { mutableStateOf(false) }
-    val coroutineScope = rememberCoroutineScope()
-    var healthSyncEnabled by remember { mutableStateOf(false) }
-    var isReadingHealthData by remember { mutableStateOf(false) }
     var selectedGender by remember { mutableStateOf("Male") }
     var birthDate by remember { mutableStateOf("1995-06-15") }
     var userHeightText by remember { mutableStateOf("5' 10\"") }
@@ -121,6 +125,11 @@ fun OnboardingQuestionnaire(
             "Build muscle" -> "Build muscle"
             "Get lean and defined" -> "General fitness"
             "Lose weight" -> "Support weight management"
+            "Athletic Lean", "athletic_lean" -> "General fitness"
+            "Mesomorph Athletic", "functional_warrior", "Functional Warrior" -> "Athletic performance"
+            "Bulky & Muscular", "bulky_muscular" -> "Build muscle"
+            "Bodybuilder Sculpted", "bodybuilder_sculpted" -> "Hypertrophy"
+            "Hourglass", "Pear", "Rectangle", "Inverted Triangle", "Apple" -> "General fitness"
             else -> "Build muscle"
         }
         val mappedExp = when (selectedExperience) {
@@ -155,23 +164,23 @@ fun OnboardingQuestionnaire(
         return initialProfile.copy(
             name = athleteName.trim().ifEmpty { "Athlete" },
             goal = mappedGoal,
+            goalArchetype = selectedGoal,
             fitnessHabit = selectedHabit,
             rawExperience = selectedExperience,
             experience = mappedExp,
             gymPreset = mappedPreset,
-            equipment = selectedEquipment,
+            equipment = Equipment.normalize(selectedEquipment),
+            savedEquipment = initialProfile.savedEquipment + (mappedPreset to Equipment.normalize(selectedEquipment)),
             availableDumbbellWeights = dumbbellWeights.sorted(),
             days = effectiveDays.coerceIn(1, 7),
             scheduleType = scheduleType,
             specificDays = selectedSpecificDays,
-            workoutPreviewEnabled = workoutPreviewEnabled,
+            workoutPreviewEnabled = workoutPreviewEnabled && notificationPermissionGranted,
             workoutPreviewTime = workoutPreviewTime,
-            healthSyncEnabled = healthSyncEnabled,
             gender = selectedGender,
             birthDate = birthDate,
             heightCm = heightInCm,
             bodyWeight = weightVal,
-            connectedWearable = if (healthSyncEnabled) PlatformHealth.defaultWearableModel else null,
             onboardingComplete = true
         )
     }
@@ -265,17 +274,11 @@ fun OnboardingQuestionnaire(
             // STEP ROUTER
             when (step) {
                 0 -> {
-                    QuestionStepContent(
-                        headline = "What is your top\nfitness goal?",
-                        subtitle = null,
-                        options = listOf(
-                            QuestionOption("Lift heavier", "Lift heavier", iconType = GoalIconType.DUMBBELL),
-                            QuestionOption("Build muscle", "Build muscle", iconType = GoalIconType.CHEVRON_UP),
-                            QuestionOption("Get lean and defined", "Get lean and defined", iconType = GoalIconType.TARGET),
-                            QuestionOption("Lose weight", "Lose weight", iconType = GoalIconType.CHEVRON_DOWN)
-                        ),
-                        selectedId = selectedGoal,
-                        onSelect = { selectedGoal = it },
+                    PhysiqueArchetypeSelectionStep(
+                        selectedGoal = selectedGoal,
+                        selectedGender = selectedGender,
+                        onSelectGoal = { selectedGoal = it },
+                        onSelectGender = { selectedGender = it },
                         onNext = { step = 1 }
                     )
                 }
@@ -391,17 +394,16 @@ fun OnboardingQuestionnaire(
                             PlatformNotification.requestPermission { allowed ->
                                 notificationPermissionGranted = allowed
                                 PlatformNotification.sendTestNotification(
-                                    title = "TODAY'S WORKOUT IS READY 🏋️",
-                                    message = "Push Day: Barbell Bench Press, Dumbbell Shoulder Press, Lateral Raise & 3 more."
+                                    title = "Your suggestion for today is ready",
+                                    message = "Open ADhils Fitness to review today's workout or rest day."
                                 )
                             }
                         },
                         onEnableNotifications = {
                             PlatformNotification.requestPermission { allowed ->
                                 notificationPermissionGranted = allowed
-                                workoutPreviewEnabled = true
-                                val (h, m) = parseTimeString(workoutPreviewTime)
-                                PlatformNotification.scheduleReminder(h, m, setOf(1, 2, 3, 4, 5, 6, 7))
+                                // Scheduled when the profile is saved, on the days chosen.
+                                workoutPreviewEnabled = allowed
                                 step = 7
                             }
                         },
@@ -413,23 +415,6 @@ fun OnboardingQuestionnaire(
                 }
                 7 -> {
                     BodyStatsStepContent(
-                        isHealthSyncEnabled = healthSyncEnabled,
-                        isSyncing = isReadingHealthData,
-                        onSyncHealthClicked = {
-                            isReadingHealthData = true
-                            coroutineScope.launch {
-                                kotlinx.coroutines.delay(500)
-                                PlatformHealth.requestAuthorization { granted ->
-                                    isReadingHealthData = false
-                                    if (granted) {
-                                        healthSyncEnabled = true
-                                    }
-                                }
-                            }
-                        },
-                        onLearnMoreClicked = {
-                            // Information dialog
-                        },
                         gender = selectedGender,
                         onGenderChange = { selectedGender = it },
                         birthDate = birthDate,
@@ -533,7 +518,7 @@ fun OnboardingQuestionnaire(
                 Button(
                     onClick = {
                         showNotificationSettingsDialog = false
-                        WorkoutNotificationManager.openNotificationSettings(null)
+                        PlatformNotification.openNotificationSettings()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF2D55))
                 ) {
@@ -1130,6 +1115,231 @@ fun AthleticCheckbox(
 }
 
 @Composable
+private fun PhysiqueArchetypeSelectionStep(
+    selectedGoal: String,
+    selectedGender: String,
+    onSelectGoal: (String) -> Unit,
+    onSelectGender: (String) -> Unit,
+    onNext: () -> Unit
+) {
+    val archetypes = remember(selectedGender) {
+        getArchetypesForGender(selectedGender)
+    }
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
+        // Large Italic Headline
+        Text(
+            text = "What is your dream\nphysique archetype?",
+            style = TextStyle(
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                fontStyle = FontStyle.Italic,
+                lineHeight = 38.sp,
+                color = Color.White
+            )
+        )
+
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = "Select your goal target aligned with BodySpec somatotypes & clinical body shapes. We lock this target with realistic likeness and calibrate every workout to achieve it.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color(0xFF8E8E93),
+            lineHeight = 20.sp
+        )
+
+        Spacer(Modifier.height(20.dp))
+
+        // Gender Switcher Tabs
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            FilterChip(
+                selected = selectedGender == "Male",
+                onClick = {
+                    onSelectGender("Male")
+                    val maleArchs = getArchetypesForGender("Male")
+                    if (maleArchs.none { it.id.equals(selectedGoal, ignoreCase = true) || it.name.equals(selectedGoal, ignoreCase = true) }) {
+                        onSelectGoal(maleArchs.first().id)
+                    }
+                },
+                label = { Text("♂ Male Somatotypes", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.weight(1f),
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = Color(0xFFFF2D55),
+                    selectedLabelColor = Color.White,
+                    containerColor = Color(0xFF1E202B),
+                    labelColor = Color(0xFF8E8E93)
+                )
+            )
+            FilterChip(
+                selected = selectedGender == "Female",
+                onClick = {
+                    onSelectGender("Female")
+                    val femaleArchs = getArchetypesForGender("Female")
+                    if (femaleArchs.none { it.id.equals(selectedGoal, ignoreCase = true) || it.name.equals(selectedGoal, ignoreCase = true) }) {
+                        onSelectGoal(femaleArchs.first().id)
+                    }
+                },
+                label = { Text("♀ Female Shapes", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.weight(1f),
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = Color(0xFFFF2D55),
+                    selectedLabelColor = Color.White,
+                    containerColor = Color(0xFF1E202B),
+                    labelColor = Color(0xFF8E8E93)
+                )
+            )
+        }
+
+        Spacer(Modifier.height(18.dp))
+
+        // BodySpec Archetype Cards
+        archetypes.forEach { arch ->
+            val isSelected = (selectedGoal.equals(arch.id, ignoreCase = true) || selectedGoal.equals(arch.name, ignoreCase = true))
+            val archKey = arch.imageAssetKey.ifBlank {
+                ExerciseImageLoader.getPhysiqueKey(arch.id, selectedGender)
+            }
+            var archBitmap by remember(archKey) {
+                mutableStateOf(ExerciseImageLoader.getCachedPhysique(archKey))
+            }
+            LaunchedEffect(archKey) {
+                if (archBitmap == null) {
+                    archBitmap = ExerciseImageLoader.loadPhysiqueBitmap(archKey)
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = if (isSelected) Color(0xFF1F1D2B) else Color(0xFF12131C),
+                border = BorderStroke(
+                    width = if (isSelected) 2.dp else 1.dp,
+                    color = if (isSelected) Color(0xFFFF2D55) else Color(0xFF222432)
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 6.dp)
+                    .clickable { onSelectGoal(arch.id) }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Realistic Human Body Thumbnail with Dhilip's face swapped
+                    Box(
+                        modifier = Modifier
+                            .size(78.dp, 108.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFF090A0F)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (archBitmap != null) {
+                            Image(
+                                bitmap = archBitmap!!,
+                                contentDescription = arch.name,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        } else {
+                            Text("🎯", fontSize = 28.sp)
+                        }
+                    }
+
+                    // Details Column
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = arch.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                modifier = Modifier.weight(1f, fill = false),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            AthleticRadioButton(selected = isSelected)
+                        }
+
+                        Text(
+                            text = arch.subtitle,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = Color(0xFF8E8E93)
+                        )
+
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = Color(0xFFFF2D55).copy(alpha = 0.15f)
+                        ) {
+                            Text(
+                                text = arch.targetBodyFat,
+                                color = Color(0xFFFF6482),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+
+                        Text(
+                            text = arch.description,
+                            fontSize = 12.sp,
+                            color = Color(0xFFA1A1AA),
+                            lineHeight = 16.sp,
+                            maxLines = 3
+                        )
+
+                        if (arch.focusAreas.isNotEmpty()) {
+                            Text(
+                                text = "Focus: ${arch.focusAreas.joinToString(" · ")}",
+                                fontSize = 11.sp,
+                                color = Color(0xFF6C6C78)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(28.dp))
+
+        // Next Button
+        Button(
+            onClick = onNext,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+            shape = RoundedCornerShape(28.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFFF2D55),
+                contentColor = Color.White
+            )
+        ) {
+            Text(
+                text = "Lock Target & Continue",
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Spacer(Modifier.height(32.dp))
+    }
+}
+
+@Composable
 private fun QuestionStepContent(
     headline: String,
     subtitle: String?,
@@ -1282,7 +1492,7 @@ private fun NameStepContent(
         OutlinedTextField(
             value = name,
             onValueChange = onNameChange,
-            placeholder = { Text("Enter your name (e.g. Alex, Jordan)", color = Color(0xFF636366)) },
+            placeholder = { Text("Enter your name (e.g. Dhilip, Alex)", color = Color(0xFF636366)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             shape = RoundedCornerShape(14.dp),
@@ -1296,7 +1506,74 @@ private fun NameStepContent(
             )
         )
 
-        Spacer(Modifier.height(48.dp))
+        Spacer(Modifier.height(24.dp))
+
+        // Face Likeness & Demonstration Personalization Card
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = Color(0xFF161724),
+            border = BorderStroke(1.dp, Color(0xFF2E3146)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = Color(0xFFFFB300).copy(alpha = 0.2f),
+                        border = BorderStroke(2.dp, Color(0xFFFFB300)),
+                        modifier = Modifier.size(52.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text("🧔", fontSize = 26.sp)
+                        }
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = "AI DEMO FACE PERSONALIZATION",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color(0xFFFFB300),
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.sp
+                        )
+                        Text(
+                            text = "Face-Swapped Workout Demos",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
+                }
+                Text(
+                    text = "Exercise demonstrations will feature this likeness performing every repetition with proper biomechanics and form.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF8E8E93),
+                    lineHeight = 18.sp
+                )
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = Color(0xFF00E676).copy(alpha = 0.15f)
+                ) {
+                    Text(
+                        text = "✓ InsightFace Inswapper Engine Active",
+                        color = Color(0xFF00E676),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(36.dp))
 
         Button(
             onClick = onFinish,
@@ -2031,10 +2308,6 @@ private fun WorkoutTimePickerDialog(
 
 @Composable
 private fun BodyStatsStepContent(
-    isHealthSyncEnabled: Boolean,
-    isSyncing: Boolean = false,
-    onSyncHealthClicked: () -> Unit,
-    onLearnMoreClicked: () -> Unit,
     gender: String,
     onGenderChange: (String) -> Unit,
     birthDate: String,
@@ -2052,172 +2325,16 @@ private fun BodyStatsStepContent(
             .verticalScroll(rememberScrollState())
     ) {
         Text(
-            text = "Sync with ${PlatformHealth.platformName}",
-            style = TextStyle(
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold,
-                fontStyle = FontStyle.Italic,
-                lineHeight = 38.sp,
-                color = Color.White
-            )
+            text = "Your body stats",
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White
         )
-
-        Spacer(Modifier.height(20.dp))
-
-        // Bullet 1: Exercises, reps and weight
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = Icons.Default.Person,
-                contentDescription = null,
-                tint = Color(0xFFFF2D55),
-                modifier = Modifier.size(22.dp)
-            )
-            Spacer(Modifier.width(14.dp))
-            Text(
-                text = "Exercises, reps and weight that match your profile",
-                color = Color.White,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium
-            )
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        // Bullet 2: Calories burned
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = Icons.Default.LocalFireDepartment,
-                contentDescription = null,
-                tint = Color(0xFFFF5252),
-                modifier = Modifier.size(22.dp)
-            )
-            Spacer(Modifier.width(14.dp))
-            Text(
-                text = "Calculate calories burned & ${PlatformHealth.wearableName} heart rate",
-                color = Color.White,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium
-            )
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        // Bullet 3: Progress tracking
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = Icons.Default.TrendingUp,
-                contentDescription = null,
-                tint = Color(0xFFFF4081),
-                modifier = Modifier.size(22.dp)
-            )
-            Spacer(Modifier.width(14.dp))
-            Text(
-                text = "Track your fitness progress & recovery",
-                color = Color.White,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium
-            )
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        // Bullet 4: Secure and private
-        Row(verticalAlignment = Alignment.Top) {
-            Icon(
-                imageVector = Icons.Default.Lock,
-                contentDescription = null,
-                tint = Color(0xFFFF2D55),
-                modifier = Modifier.size(22.dp)
-            )
-            Spacer(Modifier.width(14.dp))
-            Column {
-                Text(
-                    text = "Secure and private",
-                    color = Color.White,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = "Secure and private. We don't sell your data to third parties. It stays on your device to help customize your workouts and sync your sessions.",
-                    color = Color(0xFF8E8E93),
-                    fontSize = 13.sp,
-                    lineHeight = 18.sp
-                )
-            }
-        }
-
-        Spacer(Modifier.height(28.dp))
-
-        // Sync with Platform Health Button
-        Button(
-            onClick = onSyncHealthClicked,
-            enabled = !isSyncing,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp),
-            shape = RoundedCornerShape(26.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color.White,
-                contentColor = Color(0xFFFF2D55)
-            )
-        ) {
-            if (isSyncing) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(22.dp),
-                    color = Color(0xFFFF2D55),
-                    strokeWidth = 2.dp
-                )
-                Spacer(Modifier.width(10.dp))
-                Text(
-                    text = "Connecting to ${PlatformHealth.platformName}...",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                    color = Color(0xFFFF2D55)
-                )
-            } else {
-                Text(
-                    text = if (isHealthSyncEnabled) "✓ Synced with ${PlatformHealth.platformName}" else "Sync with ${PlatformHealth.platformName}",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
-                    fontStyle = FontStyle.Italic
-                )
-            }
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { onLearnMoreClicked() },
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "Learn More",
-                color = Color(0xFFFF2D55),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp
-            )
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        // OR Divider
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            HorizontalDivider(modifier = Modifier.weight(1f), color = Color(0xFF2C2D3A), thickness = 1.dp)
-            Text(
-                text = "  OR  ",
-                color = Color(0xFF8E8E93),
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold
-            )
-            HorizontalDivider(modifier = Modifier.weight(1f), color = Color(0xFF2C2D3A), thickness = 1.dp)
-        }
-
+        Text(
+            text = "Kept on this phone. You can choose which watch or health readings to use later, in the Devices tab.",
+            fontSize = 15.sp,
+            color = Color(0xFF8E8E93)
+        )
         Spacer(Modifier.height(24.dp))
 
         // Enter Manually Section

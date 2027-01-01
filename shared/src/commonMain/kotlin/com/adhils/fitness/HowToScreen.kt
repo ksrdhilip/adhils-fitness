@@ -80,14 +80,14 @@ fun HowToScreen(
                 style = MaterialTheme.typography.headlineMedium,
                 fontStyle = FontStyle.Italic,
                 fontWeight = FontWeight.Black,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 28.sp
             )
             if (details.aliases.isNotEmpty()) {
                 Text(
                     text = "Also called: " + details.aliases.joinToString(", "),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFF8E8E93)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -138,7 +138,7 @@ fun HowToScreen(
                         Text(
                             text = paragraph,
                             style = MaterialTheme.typography.bodyLarge,
-                            color = Color(0xFFE0E0E6),
+                            color = MaterialTheme.colorScheme.onBackground,
                             lineHeight = 24.sp
                         )
                     }
@@ -146,8 +146,8 @@ fun HowToScreen(
                     if (e.breathing.isNotBlank()) {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = Color(0xFF181A22),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF282B38)),
+                            color = MaterialTheme.colorScheme.surfaceContainer,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -155,7 +155,7 @@ fun HowToScreen(
                                 Text(
                                     text = e.breathing,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color(0xFFCCD0DF)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -198,7 +198,7 @@ fun HowToScreen(
                             text = "Primary",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFF8E8E93)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         details.primaryMuscles.forEach { muscle ->
                             MuscleTargetItem(muscle = muscle)
@@ -212,7 +212,7 @@ fun HowToScreen(
                                 text = "Secondary",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFF8E8E93)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             details.secondaryMuscles.forEach { muscle ->
                                 MuscleTargetItem(muscle = muscle)
@@ -233,13 +233,13 @@ fun HowToScreen(
                         text = details.equipmentNeeded,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onBackground
                     )
 
                     Surface(
                         shape = RoundedCornerShape(14.dp),
-                        color = Color(0xFF181A22),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF282B38)),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -258,13 +258,13 @@ fun HowToScreen(
                                     text = if (e.equipment == "Bodyweight") "Bodyweight Resistance" else "${e.equipment} Setup",
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onBackground
                                 )
                                 Text(
                                     text = if (e.equipment == "Bodyweight") "Can be performed anywhere without any equipment."
                                     else "Ensure proper grip and secure collars if using adjustable weights.",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color(0xFF8E8E93)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -288,8 +288,8 @@ fun MuscleTargetItem(muscle: String) {
         Surface(
             modifier = Modifier.size(56.dp),
             shape = RoundedCornerShape(12.dp),
-            color = Color(0xFF1E202B),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF2E3142))
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Canvas(modifier = Modifier.fillMaxSize().padding(4.dp)) {
                 drawAnatomicalBody(
@@ -308,7 +308,7 @@ fun MuscleTargetItem(muscle: String) {
             },
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = MaterialTheme.colorScheme.onBackground
         )
     }
 }

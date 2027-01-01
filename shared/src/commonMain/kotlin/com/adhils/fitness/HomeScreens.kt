@@ -19,7 +19,7 @@ import kotlinx.datetime.*
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TodayScreen(
+fun WorkoutBuilder(
     state: AppState,
     vm: FitnessViewModel,
     onStart: () -> Unit,
@@ -93,6 +93,31 @@ fun TodayScreen(
         } ?: preview?.title ?: "Full Body Strength"
     }
 
+    var askGym by remember { mutableStateOf(false) }
+    if (askGym) EquipmentDialog(p, "Commercial Gym", onDismiss = { askGym = false }) { preset, owned -> vm.confirmEquipment(preset, owned); askGym = false }
+
+    val beginnerReason = BeginnerGym.unavailableReason(state)
+    val lastBeginner = BeginnerGym.recent(state).firstOrNull()
+    PanelCard {
+        SectionTitle("Beginner gym · gentle restart", "Two nonconsecutive sessions per week · about 25–30 minutes")
+        Text("Easy level walk, then one light set each: supported chest press, chest-supported row, seated hammer curls, high-bench sit-to-stand, glute bridge, and supported calf raises. Finish with seated breathing. Rest 60–90 seconds; aim for RPE 3–4/10 and the lowest comfortable resistance.")
+        Text("Use the high-bench movement only if your PT has approved it. Respect all PT restrictions. Avoid deep or painful knee bending, heavy leg press, running, jumping, and heavy overhead work. Stop for increased pain, swelling, numbness, weakness, or other neurologic symptoms.")
+        Text("Your logged sets and next-day symptoms guide gradual rep progression. Keep at least one full recovery day between visits.")
+        if (beginnerReason != null) Text(beginnerReason)
+        PrimaryButton("Start gentle gym session", beginnerReason == null) {
+            vm.startBeginnerGym()
+            onResume()
+        }
+        if (lastBeginner != null && state.symptomReports.none { it.sessionId == lastBeginner.id } &&
+            nowMillis() - (lastBeginner.finishedAt ?: nowMillis()) >= 18L * 60 * 60 * 1000) {
+            Text("Next-day check: how did your knee, neck, and overall symptoms feel after the last session?")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { vm.reportNextDaySymptoms(lastBeginner.id, "well") }) { Text("No worsening") }
+                OutlinedButton(onClick = { vm.reportNextDaySymptoms(lastBeginner.id, "worse") }) { Text("Worse symptoms") }
+            }
+        }
+    }
+
     // 1. Fitbod Today Workout Plan Overview Header (Matching Screenshot 1)
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -103,9 +128,9 @@ fun TodayScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SmallLabel("${(p.name.ifBlank { "ATHLETE" }).uppercase()}'S PLAN · TODAY")
+            SmallLabel("${(p.name.ifBlank { "ATHLETE" }).uppercase()}'S PLAN · GOAL: ${p.goalArchetype.uppercase()}")
             IconButton(onClick = onStart, modifier = Modifier.size(36.dp)) {
-                Icon(Icons.Default.Tune, contentDescription = "Workout Generator Preferences", tint = Color(0xFF8E8E93))
+                Icon(Icons.Default.Tune, contentDescription = "Workout Generator Preferences", tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
@@ -113,7 +138,7 @@ fun TodayScreen(
             text = activeDisplayTitle.uppercase(),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Black,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onBackground,
             fontSize = 26.sp
         )
 
@@ -121,7 +146,7 @@ fun TodayScreen(
             text = "${plannedExercises.size} Exercises • $musclesCount Muscles",
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF8E8E93)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         // Pill Selection Row
@@ -164,7 +189,9 @@ fun TodayScreen(
                             text = { Text((if (p.gymPreset == preset) "✓ " else "") + preset) },
                             onClick = {
                                 showGymMenu = false
-                                vm.switchGymPreset(preset, quickCheck)
+                                // Never assume what a gym has: ask once, then remember it.
+                                if (preset == "Commercial Gym" && preset != p.gymPreset && preset !in p.savedEquipment) askGym = true
+                                else vm.switchGymPreset(preset, quickCheck)
                             }
                         )
                     }
@@ -237,8 +264,8 @@ fun TodayScreen(
         // AI Coach Guidance Card
         Surface(
             shape = RoundedCornerShape(14.dp),
-            color = Color(0xFF191B26),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF282B3C)),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -248,7 +275,7 @@ fun TodayScreen(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFF252838),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier.size(38.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -266,7 +293,7 @@ fun TodayScreen(
                         if (state.active != null) "Session in progress. Tap any exercise to log sets or start live AI Camera Coach."
                         else "Balanced for your freshest muscles (${freshMuscles.joinToString(", ")}). Ready to train?",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFFCCD0DF)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -296,14 +323,14 @@ fun TodayScreen(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = if (state.active?.results?.any { it.exerciseId == e.id } == true) Mint else Color(0xFF2C2D3A),
+                        color = if (state.active?.results?.any { it.exerciseId == e.id } == true) Mint else MaterialTheme.colorScheme.surfaceContainer,
                         modifier = Modifier.size(24.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             if (state.active?.results?.any { it.exerciseId == e.id } == true) {
                                 Icon(Icons.Default.Check, null, modifier = Modifier.size(14.dp), tint = Color.Black)
                             } else {
-                                Text("${index + 1}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                Text("${index + 1}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                     }
@@ -312,7 +339,7 @@ fun TodayScreen(
                             modifier = Modifier
                                 .width(2.dp)
                                 .height(56.dp)
-                                .background(Color(0xFF2C2D3A))
+                                .background(MaterialTheme.colorScheme.surfaceContainer)
                         )
                     }
                 }
@@ -326,8 +353,8 @@ fun TodayScreen(
                         onExercise(planned.exerciseId)
                     },
                     shape = RoundedCornerShape(14.dp),
-                    color = Color(0xFF1E202B),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF2E3142)),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier.weight(1f)
                 ) {
                     Row(
@@ -349,7 +376,7 @@ fun TodayScreen(
                                 text = e.name,
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             val setsText = "${planned.sets} Sets • " + if (e.timed) "${planned.seconds}s" else "${planned.minReps}–${planned.maxReps} Reps" +
                                 (if (planned.weightKg > 0.0) " • ${weightLabel(planned.weightKg, p)}" else " • Bodyweight")

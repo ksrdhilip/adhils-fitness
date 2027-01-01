@@ -1,405 +1,91 @@
 package com.adhils.fitness
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.os.Build
-import android.util.Log
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.*
+import androidx.health.connect.client.records.metadata.DataOrigin
 import androidx.health.connect.client.records.metadata.Metadata
+import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
-import androidx.health.connect.client.units.Energy
-import androidx.health.connect.client.units.Length
-import androidx.health.connect.client.units.Mass
-import com.adhils.fitness.core.Session
+import com.adhils.fitness.core.*
 import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
-import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
- * HealthConnectManager handles direct, native communication with Android Health Connect
- * and Samsung Health (which uses Health Connect as its data sharing layer).
- *
- * Reads user body stats (height, weight, body fat) and Galaxy Watch vitals (heartbeats,
- * active calories burned, steps, exercises), and writes completed strength workouts.
+ * Reads Health Connect, including what Samsung Health (Galaxy Watch) or Garmin Connect has written there.
+ * Read-only. A metric that isn't there stays absent, and every reading keeps the app and device that reported it.
  */
-object AndroidHealthConnectManager {
-    private const val TAG = "HealthConnectManager"
+class HealthConnectReader(private val context: Context, private val ask: (Set<String>, () -> Unit) -> Unit) : HealthSource {
+    override val storeName = "Health Connect"
+    private fun permission(metric: HealthMetric) = HealthPermission.getReadPermission(when (metric) {
+        HealthMetric.STEPS -> StepsRecord::class
+        HealthMetric.ACTIVE_CALORIES -> ActiveCaloriesBurnedRecord::class
+        HealthMetric.HEART_RATE -> HeartRateRecord::class
+        HealthMetric.RESTING_HEART_RATE -> RestingHeartRateRecord::class
+        HealthMetric.SLEEP -> SleepSessionRecord::class
+    })
+    private fun client() = if (HealthConnectClient.getSdkStatus(context) == HealthConnectClient.SDK_AVAILABLE) HealthConnectClient.getOrCreate(context) else null
 
-    const val SAMSUNG_HEALTH_PACKAGE = "com.sec.android.app.shealth"
-    const val HEALTH_CONNECT_PACKAGE = "com.google.android.apps.healthdata"
-
-    val READ_PERMISSIONS = setOf(
-        HealthPermission.getReadPermission(HeartRateRecord::class),
-        HealthPermission.getReadPermission(StepsRecord::class),
-        HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class),
-        HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class),
-        HealthPermission.getReadPermission(WeightRecord::class),
-        HealthPermission.getReadPermission(HeightRecord::class),
-        HealthPermission.getReadPermission(BodyFatRecord::class),
-        HealthPermission.getReadPermission(LeanBodyMassRecord::class),
-        HealthPermission.getReadPermission(ExerciseSessionRecord::class)
-    )
-
-    val WRITE_PERMISSIONS = setOf(
-        HealthPermission.getWritePermission(ExerciseSessionRecord::class),
-        HealthPermission.getWritePermission(ActiveCaloriesBurnedRecord::class),
-        HealthPermission.getWritePermission(TotalCaloriesBurnedRecord::class)
-    )
-
-    val ALL_PERMISSIONS = READ_PERMISSIONS + WRITE_PERMISSIONS
-
-    data class BodyStats(
-        val weightKg: Double? = null,
-        val weightLb: Double? = null,
-        val heightMeters: Double? = null,
-        val heightFeet: Int? = null,
-        val heightInches: Int? = null,
-        val bodyFatPercentage: Double? = null,
-        val lastUpdated: Instant? = null,
-        val sourceApp: String = "Samsung Health"
-    )
-
-    data class WearableVitals(
-        val liveHeartRateBpm: Int? = null,
-        val minHeartRateBpm: Int? = null,
-        val maxHeartRateBpm: Int? = null,
-        val caloriesBurnedToday: Int = 0,
-        val stepsToday: Long = 0,
-        val activeMinutesToday: Long = 0,
-        val lastSyncTime: Instant = Instant.now(),
-        val isFromWearable: Boolean = true,
-        val deviceName: String = "Galaxy Watch"
-    )
-
-    /**
-     * Check if Health Connect is available on the device.
-     */
-    fun getAvailability(context: Context): Int {
-        return try {
-            HealthConnectClient.getSdkStatus(context)
-        } catch (e: Exception) {
-            Log.w(TAG, "Error checking Health Connect availability", e)
-            HealthConnectClient.SDK_UNAVAILABLE
-        }
+    override fun request(metrics: Set<HealthMetric>, onResult: (Boolean) -> Unit) {
+        val client = client() ?: return onResult(false)
+        val needed = metrics.map(::permission).toSet()
+        val scope = CoroutineScope(Dispatchers.Main)
+        fun granted(then: (Boolean) -> Unit) { scope.launch { then(runCatching { client.permissionController.getGrantedPermissions() }.getOrDefault(emptySet()).containsAll(needed)) } }
+        granted { already -> if (already) onResult(true) else ask(needed) { granted(onResult) } }
     }
 
-    fun isAvailable(context: Context): Boolean {
-        return getAvailability(context) == HealthConnectClient.SDK_AVAILABLE
-    }
-
-    private fun getClient(context: Context): HealthConnectClient? {
-        return try {
-            if (isAvailable(context)) HealthConnectClient.getOrCreate(context) else null
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to initialize HealthConnectClient", e)
-            null
-        }
-    }
-
-    /**
-     * Check if Samsung Health application is installed on this device.
-     */
-    fun isSamsungHealthInstalled(context: Context): Boolean {
-        return try {
-            context.packageManager.getPackageInfo(SAMSUNG_HEALTH_PACKAGE, 0)
-            true
-        } catch (_: Exception) {
-            false
-        }
-    }
-
-    /**
-     * Get the set of currently granted permissions.
-     */
-    suspend fun getGrantedPermissions(context: Context): Set<String> {
-        val client = getClient(context) ?: return emptySet()
-        return try {
-            client.permissionController.getGrantedPermissions()
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to get granted permissions", e)
-            emptySet()
-        }
-    }
-
-    /**
-     * Checks if minimum necessary permissions for reading body stats and wearable vitals are granted.
-     */
-    suspend fun hasRequiredPermissions(context: Context): Boolean {
-        val granted = getGrantedPermissions(context)
-        return granted.contains(HealthPermission.getReadPermission(HeartRateRecord::class)) ||
-               granted.contains(HealthPermission.getReadPermission(WeightRecord::class)) ||
-               granted.contains(HealthPermission.getReadPermission(StepsRecord::class))
-    }
-
-    /**
-     * Read the latest Weight, Height, and Body Fat records written by Samsung Health / Health Connect.
-     */
-    suspend fun readLatestBodyStats(context: Context): BodyStats? {
-        val client = getClient(context) ?: return null
-        return try {
-            val now = Instant.now()
-            val thirtyDaysAgo = now.minus(180, ChronoUnit.DAYS)
-            val timeRange = TimeRangeFilter.between(thirtyDaysAgo, now)
-
-            // Read Weight
-            var weightKg: Double? = null
-            var weightLb: Double? = null
-            var weightTime: Instant? = null
-            try {
-                val weightResponse = client.readRecords(
-                    ReadRecordsRequest(
-                        recordType = WeightRecord::class,
-                        timeRangeFilter = timeRange,
-                        ascendingOrder = false,
-                        pageSize = 1
-                    )
-                )
-                weightResponse.records.firstOrNull()?.let { record ->
-                    weightKg = record.weight.inKilograms
-                    weightLb = record.weight.inPounds
-                    weightTime = record.time
+    override suspend fun read(metrics: Set<HealthMetric>, epochDay: Long, dayStart: Long, now: Long): List<HealthReading> {
+        val client = client() ?: return emptyList()
+        val granted = client.permissionController.getGrantedPermissions()
+        val today = TimeRangeFilter.between(Instant.ofEpochMilli(dayStart), Instant.ofEpochMilli(now))
+        return metrics.filter { permission(it) in granted }.mapNotNull { metric ->
+            when (metric) {
+                // Aggregates remove overlap between apps using the priority the user set in Health Connect.
+                HealthMetric.STEPS -> client.aggregate(AggregateRequest(setOf(StepsRecord.COUNT_TOTAL), today)).let { r ->
+                    r[StepsRecord.COUNT_TOTAL]?.let { HealthReading(metric, epochDay, it.toDouble(), dayStart, now, names(r.dataOrigins)) }
                 }
-            } catch (e: Exception) {
-                Log.w(TAG, "Could not read WeightRecord", e)
-            }
-
-            // Read Height
-            var heightMeters: Double? = null
-            var heightFeet: Int? = null
-            var heightInches: Int? = null
-            try {
-                val heightResponse = client.readRecords(
-                    ReadRecordsRequest(
-                        recordType = HeightRecord::class,
-                        timeRangeFilter = timeRange,
-                        ascendingOrder = false,
-                        pageSize = 1
-                    )
-                )
-                heightResponse.records.firstOrNull()?.let { record ->
-                    heightMeters = record.height.inMeters
-                    val totalInches = record.height.inInches.roundToInt()
-                    heightFeet = totalInches / 12
-                    heightInches = totalInches % 12
+                HealthMetric.ACTIVE_CALORIES -> client.aggregate(AggregateRequest(setOf(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL), today)).let { r ->
+                    r[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.let { HealthReading(metric, epochDay, it.inKilocalories, dayStart, now, names(r.dataOrigins)) }
                 }
-            } catch (e: Exception) {
-                Log.w(TAG, "Could not read HeightRecord", e)
-            }
-
-            // Read Body Fat % (Galaxy Watch BIA sensor)
-            var bodyFat: Double? = null
-            try {
-                val bodyFatResponse = client.readRecords(
-                    ReadRecordsRequest(
-                        recordType = BodyFatRecord::class,
-                        timeRangeFilter = timeRange,
-                        ascendingOrder = false,
-                        pageSize = 1
-                    )
-                )
-                bodyFatResponse.records.firstOrNull()?.let { record ->
-                    bodyFat = record.percentage.value
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Could not read BodyFatRecord", e)
-            }
-
-            if (weightKg != null || heightMeters != null || bodyFat != null) {
-                BodyStats(
-                    weightKg = weightKg,
-                    weightLb = weightLb,
-                    heightMeters = heightMeters,
-                    heightFeet = heightFeet,
-                    heightInches = heightInches,
-                    bodyFatPercentage = bodyFat,
-                    lastUpdated = weightTime ?: now
-                )
-            } else {
-                null
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error reading body stats", e)
-            null
-        }
-    }
-
-    /**
-     * Read today's wearable activity:
-     * - Heart rate (bpm) and samples recorded by Galaxy Watch
-     * - Calories burned today (Active + Basal)
-     * - Daily step count
-     * - Past exercise sessions
-     */
-    suspend fun readTodayWearableVitals(context: Context): WearableVitals {
-        val client = getClient(context)
-        if (client == null) {
-            return WearableVitals(deviceName = if (isSamsungHealthInstalled(context)) "Samsung Galaxy Watch" else "Connected Wearable")
-        }
-
-        val startOfDay = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant()
-        val now = Instant.now()
-        val todayFilter = TimeRangeFilter.between(startOfDay, now)
-
-        var liveHeartRate: Int? = null
-        var minHr: Int? = null
-        var maxHr: Int? = null
-        var totalCalories = 0
-        var totalSteps = 0L
-
-        // 1. Read Heart Rate (Galaxy Watch continuous or workout HR)
-        try {
-            val hrResponse = client.readRecords(
-                ReadRecordsRequest(
-                    recordType = HeartRateRecord::class,
-                    timeRangeFilter = TimeRangeFilter.between(now.minus(4, ChronoUnit.HOURS), now),
-                    ascendingOrder = false,
-                    pageSize = 10
-                )
-            )
-            val allSamples = hrResponse.records.flatMap { it.samples }
-            if (allSamples.isNotEmpty()) {
-                liveHeartRate = allSamples.first().beatsPerMinute.toInt()
-                minHr = allSamples.minOf { it.beatsPerMinute }.toInt()
-                maxHr = allSamples.maxOf { it.beatsPerMinute }.toInt()
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not read HeartRateRecord", e)
-        }
-
-        // 2. Read Active Calories Burned
-        try {
-            val activeCalResponse = client.readRecords(
-                ReadRecordsRequest(
-                    recordType = ActiveCaloriesBurnedRecord::class,
-                    timeRangeFilter = todayFilter
-                )
-            )
-            val sumActive = activeCalResponse.records.sumOf { it.energy.inKilocalories }
-            totalCalories += sumActive.roundToInt()
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not read ActiveCaloriesBurnedRecord", e)
-        }
-
-        // 3. Read Total Calories Burned (if available and higher)
-        try {
-            val totalCalResponse = client.readRecords(
-                ReadRecordsRequest(
-                    recordType = TotalCaloriesBurnedRecord::class,
-                    timeRangeFilter = todayFilter
-                )
-            )
-            val sumTotal = totalCalResponse.records.sumOf { it.energy.inKilocalories }.roundToInt()
-            if (sumTotal > totalCalories) {
-                totalCalories = sumTotal
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not read TotalCaloriesBurnedRecord", e)
-        }
-
-        // 4. Read Steps
-        try {
-            val stepsResponse = client.readRecords(
-                ReadRecordsRequest(
-                    recordType = StepsRecord::class,
-                    timeRangeFilter = todayFilter
-                )
-            )
-            totalSteps = stepsResponse.records.sumOf { it.count }
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not read StepsRecord", e)
-        }
-
-        return WearableVitals(
-            liveHeartRateBpm = liveHeartRate,
-            minHeartRateBpm = minHr,
-            maxHeartRateBpm = maxHr,
-            caloriesBurnedToday = totalCalories,
-            stepsToday = totalSteps,
-            lastSyncTime = now,
-            deviceName = if (isSamsungHealthInstalled(context)) "Galaxy Watch6 (Samsung Health)" else "Android Wearable"
-        )
-    }
-
-    /**
-     * Write completed ADhils Fitness workout session to Health Connect.
-     * This syncs into Samsung Health on Galaxy devices!
-     */
-    suspend fun writeWorkoutSession(
-        context: Context,
-        session: Session,
-        caloriesBurned: Int
-    ): Boolean {
-        val client = getClient(context) ?: return false
-        return try {
-            val start = Instant.ofEpochMilli(session.startedAt)
-            val end = session.finishedAt?.let { Instant.ofEpochMilli(it) } ?: Instant.now()
-
-            val exerciseSession = ExerciseSessionRecord(
-                startTime = start,
-                startZoneOffset = ZoneId.systemDefault().rules.getOffset(start),
-                endTime = end,
-                endZoneOffset = ZoneId.systemDefault().rules.getOffset(end),
-                exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING,
-                title = "ADhils Fitness: Strength Workout",
-                notes = "Completed ${session.results.size} sets. Logged with ADhils Fitness Coach.",
-                metadata = Metadata()
-            )
-
-            val caloriesRecord = ActiveCaloriesBurnedRecord(
-                startTime = start,
-                startZoneOffset = ZoneId.systemDefault().rules.getOffset(start),
-                endTime = end,
-                endZoneOffset = ZoneId.systemDefault().rules.getOffset(end),
-                energy = Energy.kilocalories(caloriesBurned.toDouble()),
-                metadata = Metadata()
-            )
-
-            var success = false
-            try {
-                client.insertRecords(listOf<Record>(exerciseSession, caloriesRecord))
-                Log.i(TAG, "Successfully inserted workout session & active calories to Health Connect / Samsung Health")
-                success = true
-            } catch (e: Exception) {
-                Log.w(TAG, "Batch insert failed ($e). Attempting exercise session insert alone...", e)
-                try {
-                    client.insertRecords(listOf<Record>(exerciseSession))
-                    Log.i(TAG, "Successfully inserted exercise session to Health Connect")
-                    success = true
-                } catch (e2: Exception) {
-                    Log.e(TAG, "Failed to write exercise session to Health Connect", e2)
+                HealthMetric.HEART_RATE -> client.readRecords(ReadRecordsRequest(HeartRateRecord::class, today, ascendingOrder = false, pageSize = 20)).records
+                    .flatMap { record -> record.samples.map { it to record.metadata } }.maxByOrNull { it.first.time }?.let { (sample, meta) ->
+                        reading(metric, epochDay, sample.beatsPerMinute.toDouble(), sample.time, sample.time, meta)
+                    }
+                HealthMetric.RESTING_HEART_RATE -> client.readRecords(ReadRecordsRequest(RestingHeartRateRecord::class, today, ascendingOrder = false, pageSize = 1)).records
+                    .firstOrNull()?.let { reading(metric, epochDay, it.beatsPerMinute.toDouble(), it.time, it.time, it.metadata) }
+                HealthMetric.SLEEP -> {
+                    val night = TimeRangeFilter.between(Instant.ofEpochMilli(dayStart - 6 * 3_600_000L), Instant.ofEpochMilli(now))
+                    // One session from one app: two apps may describe the same night.
+                    client.readRecords(ReadRecordsRequest(SleepSessionRecord::class, night)).records
+                        .maxByOrNull { it.endTime.toEpochMilli() - it.startTime.toEpochMilli() }?.let { sleep(it, epochDay) }
                 }
             }
-            success
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to prepare workout session records for Health Connect", e)
-            false
         }
     }
 
-    /**
-     * Intent to open the Health Connect settings screen.
-     */
-    fun createSettingsIntent(context: Context): Intent {
-        val intent = Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS)
-        return if (intent.resolveActivity(context.packageManager) != null) {
-            intent
-        } else {
-            // Fallback to Samsung Health or Play Store
-            Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$HEALTH_CONNECT_PACKAGE"))
-        }
+    private fun sleep(session: SleepSessionRecord, epochDay: Long): HealthReading {
+        fun minutes(vararg stages: Int) = HealthLog.unionMinutes(session.stages.filter { it.stage in stages }.map { it.startTime.toEpochMilli() to it.endTime.toEpochMilli() })
+        // Without stages the session only says when it began and ended, which isn't time asleep.
+        val asleep = minutes(SleepSessionRecord.STAGE_TYPE_SLEEPING, SleepSessionRecord.STAGE_TYPE_LIGHT, SleepSessionRecord.STAGE_TYPE_DEEP, SleepSessionRecord.STAGE_TYPE_REM)
+        return reading(HealthMetric.SLEEP, epochDay, asleep?.toDouble(), session.startTime, session.endTime, session.metadata).copy(
+            stages = if (session.stages.isEmpty()) null else SleepStages(
+                minutes(SleepSessionRecord.STAGE_TYPE_AWAKE, SleepSessionRecord.STAGE_TYPE_AWAKE_IN_BED), minutes(SleepSessionRecord.STAGE_TYPE_LIGHT),
+                minutes(SleepSessionRecord.STAGE_TYPE_DEEP), minutes(SleepSessionRecord.STAGE_TYPE_REM), minutes(SleepSessionRecord.STAGE_TYPE_SLEEPING)))
     }
-
-    /**
-     * Intent to open the Samsung Health application.
-     */
-    fun createSamsungHealthIntent(context: Context): Intent? {
-        val launchIntent = context.packageManager.getLaunchIntentForPackage(SAMSUNG_HEALTH_PACKAGE)
-        return launchIntent
-    }
+    private fun reading(metric: HealthMetric, day: Long, value: Double?, start: Instant, end: Instant, meta: Metadata) = HealthReading(
+        metric, day, value, start.toEpochMilli(), end.toEpochMilli(), names(setOf(meta.dataOrigin)),
+        listOfNotNull(meta.device?.manufacturer, meta.device?.model).joinToString(" ").ifBlank { null },
+        when (meta.recordingMethod) {
+            Metadata.RECORDING_METHOD_MANUAL_ENTRY -> true
+            Metadata.RECORDING_METHOD_ACTIVELY_RECORDED, Metadata.RECORDING_METHOD_AUTOMATICALLY_RECORDED -> false
+            else -> null
+        })
+    /** The app's own label where Android lets us see it, otherwise its package name. */
+    private fun names(origins: Set<DataOrigin>): String? = origins.map { it.packageName }.filter { it.isNotBlank() }.map { pkg ->
+        runCatching { context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
+    }.distinct().sorted().joinToString(", ").ifEmpty { null }
 }

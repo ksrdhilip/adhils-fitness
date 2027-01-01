@@ -1,4 +1,4 @@
-import { readFileSync,writeFileSync,existsSync,mkdirSync,chmodSync } from 'node:fs';
+import { readFileSync,writeFileSync,existsSync,mkdirSync,chmodSync,unlinkSync } from 'node:fs';
 import { join,resolve,dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
@@ -11,7 +11,7 @@ import { CodexClient,resolveCodexExecutable } from './codex.mjs';
 import { CoachService,fitnessServer,privateAddress } from './server.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const state=join(root,'.state');mkdirSync(state,{recursive:true});
+const state=join(root,'.state');mkdirSync(state,{recursive:true,mode:0o700});
 const args=process.argv.slice(2),command=args[0]??'help';
 const option=name=>{const i=args.indexOf(name);return i>=0?args[i+1]:undefined;};
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -85,10 +85,12 @@ async function main() {
     const {default:QRCode}=await import('qrcode');
     const qr=await QRCode.toDataURL(JSON.stringify(invitation),{width:480,margin:3,errorCorrectionLevel:'M'});
     const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pair ADhils Fitness</title><style>body{background:#101614;color:#f2f6f3;font:18px system-ui;max-width:680px;margin:40px auto;padding:20px}h1{color:#b4f5d5}img{max-width:100%;border-radius:18px}textarea{width:100%;height:150px;background:#1b2420;color:inherit}p{line-height:1.5}</style><h1>Connect your training companion</h1><p>On your S22 or Tab A9+, open Settings → Scan PC pairing QR. This invitation works once and expires in five minutes. Restart the companion to issue a new invitation.</p><img alt="One-use pairing QR" src="${qr}"><p>Or copy this invitation into Settings → Paste invitation.</p><textarea readonly>${escape(JSON.stringify(invitation))}</textarea><p>Keep this page private. Both devices must be on your trusted network.</p></html>`;
-    writeFileSync(join(state,'pairing.html'),html);
-    console.log(`Companion listening on ${invitation.url}\nOpen ${join(state,'pairing.html')} to pair. Press Ctrl+C to stop.`);
+    const pairingFile=join(state,'pairing.html');
+    writeFileSync(pairingFile,html,{mode:0o600});
+    if(process.platform!=='win32') chmodSync(pairingFile,0o600);
+    console.log(`Companion listening on ${invitation.url}\nOpen ${pairingFile} to pair. Press Ctrl+C to stop.`);
     if(host==='127.0.0.1') console.log('Loopback mode: for a phone, restart with --host followed by your PC private Wi-Fi IPv4 address.');
-    const stop=()=>{server.close();codex.close();journal.close();process.exit(0);};
+    const stop=()=>{try{unlinkSync(pairingFile);}catch{}server.close();codex.close();journal.close();process.exit(0);};
     process.on('SIGINT',stop);process.on('SIGTERM',stop);return;
   }
   journal.close();

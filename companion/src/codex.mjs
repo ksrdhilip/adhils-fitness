@@ -42,8 +42,9 @@ export class CodexClient {
     try {await this.ready;} catch(e) {this.close();throw e;}
   }
   async initialize() {
-    const cwd=join(this.root,'.state','coach-workspace');mkdirSync(cwd,{recursive:true});
-    const codexHome=join(this.root,'.state','codex-home');mkdirSync(codexHome,{recursive:true});
+    const cwd=join(this.root,'.state','coach-workspace');mkdirSync(cwd,{recursive:true,mode:0o700});
+    const codexHome=join(this.root,'.state','codex-home');mkdirSync(codexHome,{recursive:true,mode:0o700});
+    if(process.platform!=='win32') {try{chmodSync(cwd,0o700);chmodSync(codexHome,0o700);}catch{}}
     const targetAuth=join(codexHome,'auth.json');const defaultAuth=join(homedir(),'.codex','auth.json');
     if(!isFile(targetAuth) && isFile(defaultAuth)) {
       try {copyFileSync(defaultAuth,targetAuth);chmodSync(targetAuth,0o600);} catch {}

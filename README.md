@@ -1,6 +1,6 @@
 # ADhils Fitness
 
-Personal Android fitness app for Samsung Galaxy S22 and Galaxy Tab A9+. Native Kotlin/Compose UI, local Room persistence, on-device MediaPipe camera analysis, and an optional Windows AI companion.
+Personal fitness app for Android and iPhone. Shared Kotlin/Compose UI, private storage on the phone, on-device camera analysis (MediaPipe on Android, Apple Vision on iPhone), an AI assistant that works over any internet connection once its service is set up, and optional sync to your own home server. See [offline use, sync and privacy](docs/offline-sync-and-privacy.md) for what works where.
 
 Download the Samsung APK and checksum from [GitHub Releases](https://github.com/ksrdhilip/adhils-fitness/releases). Sign in to the account with access to this private repository. Release notes describe tested behavior and remaining device validation.
 
@@ -9,13 +9,17 @@ Download the Samsung APK and checksum from [GitHub Releases](https://github.com/
 - Separate profiles: preferences, exclusions, workouts, measurements, routines, chats, progression, and unfinished workouts.
 - Workout generation for home equipment, experience, goal, time, energy and soreness. Transparent progression from actual completed sets and RPE.
 - Sets/reps/weight/hold logging, warm-up tagging, notes, previous performance, rest timer, exercise substitutions, workout summaries and saved routines.
-- Five camera variations: dumbbell Romanian deadlift, standing dumbbell shoulder press, goblet/bodyweight squat, standard push-up and forearm plank. Counts return to an editable set form before saving.
+- Daily suggestion with rest days, based on goal, confirmed equipment, exclusions and recovery. It can be changed or skipped before anything starts.
+- Today screen with one-tap water glasses, food photo logging, sleep diary, habits and the day's workout suggestion.
+- Food diary with 1,654 USDA foods and 95 estimated Indian recipes offline, calories and macros, your own targets, trends, saved meals and recipes, barcode and label entry.
+- Activity coach: on-device suggestions from your logged training, with the evidence and dates behind each. Nothing changes without your confirmation.
+- Automatic camera counting for goblet and bodyweight squats, dumbbell Romanian deadlift, shoulder press, push-up, dumbbell and hammer curls, plus timed holds. Other exercises use manual counting. Counts return to an editable form before saving.
 - Exercise instructions, placement illustrations, and optional personal demonstration videos selected on the device.
 - Exercise trends, workout history, body-weight records, weekly coach review and reviewed reductions to active-workout sets.
-- Encrypted multi-profile backup export/import. No automatic device synchronization.
+- Optional sync to your own home server, off by default and chosen for each kind of data. Encrypted backup export exists in the core code but has no screen yet.
 - Dark, light and system themes; bottom navigation on phones and a navigation rail on larger displays.
 
-This is a personal preview, not a reproduction of another app's proprietary videos, branding or database. Nutrition, wearables, social features, advanced periodization, trainer administration and iOS remain future work.
+This is a personal preview, not a reproduction of another app's proprietary videos, branding or database. Social features, advanced periodization and trainer administration remain future work.
 
 ## Build Android
 
@@ -33,7 +37,7 @@ Windows PowerShell:
 ./scripts/build.ps1
 ```
 
-This runs core tests, debug APK assembly and Android lint. The script uses the existing Android Studio runtime and a project-local Gradle cache. The `.tmp` directory supplies Java's local socket files to avoid packaged-app TEMP redirection on Windows.
+This runs core tests and debug APK assembly. Run Android lint with `./scripts/build.sh :app:lintDebug`. The script uses the existing Android Studio runtime and a project-local Gradle cache. The `.tmp` directory supplies Java's local socket files to avoid packaged-app TEMP redirection on Windows.
 
 Samsung APK output: `app/build/outputs/apk/debug/app-arm64-v8a-debug.apk`. The separate `app-x86_64-debug.apk` is for the test emulator. Transfer the ARM64 file to your own phone/tablet and open it to install the preview. Android may request permission for the specific app opening the APK to install unknown apps; do not disable Play Protect. Future builds must use the same signing key to update existing data.
 
@@ -41,17 +45,11 @@ Samsung APK output: `app/build/outputs/apk/debug/app-arm64-v8a-debug.apk`. The s
 
 Actual emulator captures: [Today](docs/screenshots/today-phone.png), [workout logging](docs/screenshots/workout-phone.png), and [camera fallback on x86](docs/screenshots/camera-phone.png). These use test profiles. Live camera inference requires the Samsung ARM64 build.
 
-1. **First launch → Profile:** enter name, goal, experience, equipment, weekly target, duration, units and exercise exclusions; save.
-2. **Today → Check in & start:** adjust energy/soreness/time, then start the generated session. Today resumes an unfinished session.
-3. **Workout:** choose a set, enter actual values and save. Open exercise guidance or replace an exercise. Camera-supported exercises open camera setup → permission → tap start → 5-second step-back countdown → tracked set → editable set form. Pause/end controls remain available.
-4. **Finish → Summary:** review logged sets and progression reasons; save the plan as a routine if desired.
-5. **Workouts:** browse/search exercises, start saved routines, or open completed-session history.
-6. **Progress:** view exercise trends and log body weight. Empty states remain empty until you record real data.
-7. **Coach:** ask about the selected profile's recent training or request a weekly review. A workout change appears as a proposal; tap Apply only after reviewing it.
-8. **Settings:** edit/switch profiles, choose AI provider, pair PC, configure voice/cue/theme preferences, export/import backup, or clear the selected profile's training data.
-9. **Profile button at the top of root screens:** switch or add a profile. Each profile keeps its unfinished workout. Profiles are separate data collections, not password-protected user accounts.
+Five tabs: **Today**, **Workout**, **Nutrition**, **Rest** and **Devices**. Settings and profiles are at the top of every tab. Coach, Exercises & history, and Body & recovery open from Workout.
 
 ## Local AI companion (macOS & Windows)
+
+> The current app has no screen that connects to this companion. The code and instructions are kept for reference.
 
 The companion uses the installed Node 24+ runtime and Codex CLI. No cloud server or paid API is required for workout logging or camera tracking. ChatGPT mode uses an official Codex App Server client with its own local login; the computer must stay awake. Subscription availability and limits still apply.
 

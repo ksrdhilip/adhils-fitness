@@ -6,25 +6,29 @@ import android.content.Intent
 
 class WorkoutReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val action = intent.action
-        android.util.Log.d("WorkoutReminderReceiver", "Received action: $action")
-
-        val previewTime = intent.getStringExtra("PREVIEW_TIME") ?: "9:00 AM"
-
-        if (action == AndroidWorkoutNotificationManager.ACTION_WORKOUT_PREVIEW) {
-            // Post the notification
-            AndroidWorkoutNotificationManager.sendWorkoutPreviewNotification(
-                context = context,
-                previewTime = previewTime,
-                title = "TODAY'S WORKOUT IS READY 🏋️",
-                message = "Push Day: Barbell Bench Press, Dumbbell Shoulder Press, Lateral Raise & 3 more."
-            )
-            // Reschedule for next day
-            AndroidWorkoutNotificationManager.scheduleWorkoutPreview(context, previewTime)
-        } else if (action == Intent.ACTION_BOOT_COMPLETED) {
-            // Re-register channel & reschedule on reboot
-            AndroidWorkoutNotificationManager.createNotificationChannel(context)
-            AndroidWorkoutNotificationManager.scheduleWorkoutPreview(context, previewTime)
+        when (intent.action) {
+            AndroidWorkoutNotificationManager.ACTION_WORKOUT_PREVIEW ->
+                if (AndroidWorkoutNotificationManager.hasReminder(context)) {
+                    AndroidWorkoutNotificationManager.sendWorkoutPreviewNotification(context)
+                    AndroidWorkoutNotificationManager.scheduleNext(context)
+                }
+            AndroidWorkoutNotificationManager.ACTION_WIND_DOWN ->
+                if (AndroidWorkoutNotificationManager.hasWindDown(context)) {
+                    AndroidWorkoutNotificationManager.sendWorkoutPreviewNotification(context, "Time to wind down", "Your evening reminder from ADhils Fitness.")
+                    AndroidWorkoutNotificationManager.scheduleWindDown(context)
+                }
+            AndroidWorkoutNotificationManager.ACTION_FOOD_REMINDER ->
+                if (AndroidWorkoutNotificationManager.hasFoodReminders(context)) {
+                    if (intent.getBooleanExtra("water", false)) AndroidWorkoutNotificationManager.sendWorkoutPreviewNotification(context, "Water reminder", "Log a glass if you've had one.")
+                    else AndroidWorkoutNotificationManager.sendWorkoutPreviewNotification(context, "Meal reminder", "Log your meal while you remember it.")
+                    AndroidWorkoutNotificationManager.scheduleFood(context)
+                }
+            // Alarms don't survive a restart. Only reminders the user still wants are set again.
+            Intent.ACTION_BOOT_COMPLETED -> {
+                AndroidWorkoutNotificationManager.scheduleNext(context)
+                AndroidWorkoutNotificationManager.scheduleWindDown(context)
+                AndroidWorkoutNotificationManager.scheduleFood(context)
+            }
         }
     }
 }

@@ -43,6 +43,10 @@ if [[ "$ACTION" == "Set" ]]; then
         printf "keychain" > "$CRED_FILE"
         chmod 600 "$CRED_FILE"
         echo "Credential saved in macOS Keychain for user $ACCOUNT. Restart the companion if it is running."
+    elif [[ "$(uname -s)" == "Linux" ]] && command -v secret-tool >/dev/null 2>&1 && printf "%s" "$SECRET_VALUE" | secret-tool store --label="ADhils Fitness ($NAME)" service "$SERVICE" account "$ACCOUNT" >/dev/null 2>&1; then
+        printf "libsecret" > "$CRED_FILE"
+        chmod 600 "$CRED_FILE"
+        echo "Credential saved in Linux Secret Service keyring for user $ACCOUNT. Restart the companion if it is running."
     else
         umask 077
         printf "%s" "$SECRET_VALUE" > "$CRED_FILE"
@@ -57,12 +61,16 @@ elif [[ "$ACTION" == "Read" ]]; then
     CONTENT="$(cat "$CRED_FILE")"
     if [[ "$CONTENT" == "keychain" ]] && command -v /usr/bin/security >/dev/null 2>&1; then
         /usr/bin/security find-generic-password -a "$ACCOUNT" -s "$SERVICE" -w | tr -d '\r\n'
+    elif [[ "$CONTENT" == "libsecret" ]] && command -v secret-tool >/dev/null 2>&1; then
+        secret-tool lookup service "$SERVICE" account "$ACCOUNT" | tr -d '\r\n'
     else
         printf "%s" "$CONTENT"
     fi
 elif [[ "$ACTION" == "Delete" ]]; then
     if [[ "$(uname -s)" == "Darwin" ]] && command -v /usr/bin/security >/dev/null 2>&1; then
         /usr/bin/security delete-generic-password -a "$ACCOUNT" -s "$SERVICE" >/dev/null 2>&1 || true
+    elif [[ "$(uname -s)" == "Linux" ]] && command -v secret-tool >/dev/null 2>&1; then
+        secret-tool clear service "$SERVICE" account "$ACCOUNT" >/dev/null 2>&1 || true
     fi
     rm -f "$CRED_FILE"
 fi

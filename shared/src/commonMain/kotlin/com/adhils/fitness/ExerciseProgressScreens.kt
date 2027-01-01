@@ -2,6 +2,7 @@ package com.adhils.fitness
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -236,8 +239,8 @@ fun ExerciseScreen(
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = androidx.compose.ui.graphics.Color(0xFF2C2D3A),
-                contentColor = androidx.compose.ui.graphics.Color.White
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
             )
         ) {
             Icon(Icons.Default.PlayArrow, contentDescription = "How To", modifier = Modifier.size(18.dp))
@@ -344,8 +347,8 @@ fun ExerciseScreen(
     // Phase guidance & targets
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = androidx.compose.ui.graphics.Color(0xFF161822),
-        border = androidx.compose.foundation.BorderStroke(1.dp, androidx.compose.ui.graphics.Color(0xFF262836)),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -358,7 +361,7 @@ fun ExerciseScreen(
                 Text(
                     "Target: ${if (e.timed) "${plannedItem.seconds} seconds" else "${plannedItem.minReps}–${plannedItem.maxReps} reps"} · ${e.equipment}",
                     fontWeight = FontWeight.Bold,
-                    color = androidx.compose.ui.graphics.Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 val ormNote = if (!e.timed && best1RmKg > 0.0) " · Est. 1RM ${weightLabel(best1RmKg, state.profile)}" else ""
@@ -586,7 +589,7 @@ fun SummaryScreen(s: Session, state: AppState, vm: FitnessViewModel, onDone: () 
         }
     }
     var saved by remember { mutableStateOf(false) }
-    OutlinedButton(onClick = { vm.saveRoutine(s.title, s.plan); saved = true }, enabled = !saved, modifier = Modifier.fillMaxWidth()) { Text(if (saved) "Routine saved" else "Save as a routine") }
+    OutlinedButton(onClick = { vm.saveRoutine(s.title, s.plan, s.programId); saved = true }, enabled = !saved, modifier = Modifier.fillMaxWidth()) { Text(if (saved) "Routine saved" else "Save as a routine") }
     OutlinedButton(onClick = onCoach, modifier = Modifier.fillMaxWidth()) { Text("Ask your coach") }
     PrimaryButton("Back to Today · Up next: $nextWorkoutTitle", onClick = onDone)
 }
@@ -600,9 +603,61 @@ fun ProgressScreen(state: AppState, vm: FitnessViewModel) {
         val last = completed.maxOfOrNull { it.finishedAt ?: 0L } ?: 0L
         if (last == 0L) 0 else ((nowMillis() - last) / (24L * 3600 * 1000)).toInt()
     }
-    MuscleHeatmapCard(recovery, daysSinceLastWorkout = daysSinceLastWorkout, defaultExpanded = true)
-    if (completed.isEmpty()) EmptyState("Your first milestone awaits", "Complete a workout to see your exercise trends, tonnage, and personal records.")
-    else {
+
+    var progressTab by remember { mutableIntStateOf(0) } // 0: Transformation Gallery, 1: Muscle Recovery, 2: Exercise PRs
+
+    // Top Tab Segmented Selector
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            val tabs = listOf("Transformation", "Recovery", "Records")
+            tabs.forEachIndexed { index, title ->
+                val selected = progressTab == index
+                Surface(
+                    shape = RoundedCornerShape(9.dp),
+                    color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                    modifier = Modifier.weight(1f).clickable { progressTab = index }
+                ) {
+                    Box(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    when (progressTab) {
+        0 -> {
+            TransformationGalleryView(state = state, vm = vm)
+        }
+        1 -> {
+            MuscleHeatmapCard(recovery, daysSinceLastWorkout = daysSinceLastWorkout, defaultExpanded = true)
+            SectionTitle("Body weight")
+            var weight by remember { mutableStateOf("") }
+            OutlinedTextField(weight, { weight = it }, label = { Text("Weight (${p.unit})") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
+            val kg = weight.toDoubleOrNull()?.let { toKg(it, p.unit) }
+            Button(onClick = { vm.bodyWeight(kg!!); weight = "" }, enabled = kg != null && kg.isFinite() && kg in 1.0..650.0) { Text("Record weight") }
+            state.measurements.takeLast(5).reversed().forEach { SmallLabel(formatDate(it.at) + " · " + weightLabel(it.weightKg, p)) }
+        }
+        2 -> {
+            if (completed.isEmpty()) EmptyState("Your first milestone awaits", "Complete a workout to see your exercise trends, tonnage, and personal records.")
+            else {
         val since = nowMillis() - 28L * 24 * 3600 * 1000
         val recentVolKg = completed.filter { it.finishedAt!! >= since }.sumOf { Recovery.sessionVolumeKg(it) }
         val totalVolKg = completed.sumOf { Recovery.sessionVolumeKg(it) }
@@ -657,10 +712,6 @@ fun ProgressScreen(state: AppState, vm: FitnessViewModel) {
             }
         }
     }
-    SectionTitle("Body weight")
-    var weight by remember { mutableStateOf("") }
-    OutlinedTextField(weight, { weight = it }, label = { Text("Weight (${p.unit})") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
-    val kg = weight.toDoubleOrNull()?.let { toKg(it, p.unit) }
-    Button(onClick = { vm.bodyWeight(kg!!); weight = "" }, enabled = kg != null && kg.isFinite() && kg in 1.0..650.0) { Text("Record weight") }
-    state.measurements.takeLast(5).reversed().forEach { SmallLabel(formatDate(it.at) + " · " + weightLabel(it.weightKg, p)) }
+}
+}
 }

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+google-genai
+pillow
+cryptography
+opencv-python-headless
+insightface
+onnxruntime

@@ -6,6 +6,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 object ExerciseImageLoader {
+    // Angle controls are shown only when the matching motion clip is actually bundled.
+    fun hasSideView(exerciseId: String): Boolean =
+        PlatformVideoAsset.hasBundledVideo("${exerciseId}_side.mp4") &&
+            PlatformVideoAsset.hasBundledVideo("${exerciseId}_front.mp4")
     private const val BASE_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
     private val memoryCache = mutableMapOf<String, ImageBitmap>()
     private val mutex = Mutex()
@@ -195,11 +199,19 @@ object ExerciseImageLoader {
     private const val CDN_VIDEO_BASE = "https://cdn.jsdelivr.net/gh/ksrdhilip/adhils-fitness@main/videos/"
     private const val RAW_VIDEO_BASE = "https://raw.githubusercontent.com/ksrdhilip/adhils-fitness/main/videos/"
 
-    fun getVideoUrl(exerciseId: String): String {
-        return "$CDN_VIDEO_BASE$exerciseId.mp4?v=3"
+    fun getVideoUrl(exerciseId: String, angle: ExerciseViewAngle = ExerciseViewAngle.BOTH): String {
+        val suffix = when (angle) {
+            ExerciseViewAngle.BOTH -> ""
+            ExerciseViewAngle.FRONT -> if (PlatformVideoAsset.hasBundledVideo("${exerciseId}_front.mp4")) "_front" else ""
+            ExerciseViewAngle.SIDE -> "_side"
+        }
+        return "$CDN_VIDEO_BASE$exerciseId$suffix.mp4?v=6"
     }
 
-    fun hasVideo(exerciseId: String): Boolean = true
+    fun hasVideo(exerciseId: String): Boolean = exerciseId !in setOf(
+        "easy-walk", "supported-chest-press", "seated-hammer-curl",
+        "high-bench-sit-to-stand", "supported-calf-raise", "seated-breathing"
+    )
 
     private val animationCache = mutableMapOf<String, List<ExerciseAnimationFrame>>()
 
@@ -219,18 +231,72 @@ object ExerciseImageLoader {
         return frames
     }
 
-    suspend fun loadExerciseFrame(exerciseId: String, frame: Int): ImageBitmap? {
-        val key = "${exerciseId}_$frame"
+    fun getFrameUrl(exerciseId: String, frame: Int, angle: ExerciseViewAngle = ExerciseViewAngle.BOTH): String {
+        val validFrame = if (frame in 0..1) frame else 0
+        val suffix = when (angle) {
+            ExerciseViewAngle.BOTH -> ""
+            ExerciseViewAngle.FRONT -> if (PlatformVideoAsset.hasBundledVideo("${exerciseId}_front.mp4")) "_front" else ""
+            ExerciseViewAngle.SIDE -> "_side"
+        }
+        return "${RAW_VIDEO_BASE}thumbs/${exerciseId}${suffix}_$validFrame.jpg"
+    }
+
+    fun getCachedFrame(exerciseId: String, frame: Int, angle: ExerciseViewAngle = ExerciseViewAngle.BOTH): ImageBitmap? {
+        val suffix = when (angle) {
+            ExerciseViewAngle.BOTH -> ""
+            ExerciseViewAngle.FRONT -> if (PlatformVideoAsset.hasBundledVideo("${exerciseId}_front.mp4")) "_front" else ""
+            ExerciseViewAngle.SIDE -> "_side"
+        }
+        val key = "${exerciseId}${suffix}_$frame"
+        return memoryCache[key] ?: if (angle != ExerciseViewAngle.BOTH) memoryCache["${exerciseId}_$frame"] else null
+    }
+
+    suspend fun loadExerciseFrame(exerciseId: String, frame: Int, angle: ExerciseViewAngle = ExerciseViewAngle.BOTH): ImageBitmap? {
+        val suffix = when (angle) {
+            ExerciseViewAngle.BOTH -> ""
+            ExerciseViewAngle.FRONT -> if (PlatformVideoAsset.hasBundledVideo("${exerciseId}_front.mp4")) "_front" else ""
+            ExerciseViewAngle.SIDE -> "_side"
+        }
+        val key = "${exerciseId}${suffix}_$frame"
         memoryCache[key]?.let { return it }
-        val url = getFrameUrl(exerciseId, frame)
+        val url = getFrameUrl(exerciseId, frame, angle)
         val loaded = PlatformImageLoader.loadExerciseImage(key, url)
+            ?: if (angle != ExerciseViewAngle.BOTH) PlatformImageLoader.loadExerciseImage("${exerciseId}_$frame", getFrameUrl(exerciseId, frame, ExerciseViewAngle.BOTH)) else null
         if (loaded != null) {
             mutex.withLock {
                 memoryCache[key] = loaded
-                if (frame == 0) memoryCache[exerciseId] = loaded
+                if (frame == 0 && angle == ExerciseViewAngle.BOTH) memoryCache[exerciseId] = loaded
+            }
+        }
+        return loaded
+    }
+
+    fun getPhysiqueKey(archetypeId: String, gender: String = "Male"): String {
+        val arch = com.adhils.fitness.core.getArchetypeById(archetypeId)
+        if (arch.imageAssetKey.isNotBlank()) return arch.imageAssetKey
+        return if (gender.equals("Female", ignoreCase = true)) "physique_female_hourglass" else "physique_athletic_lean_dhilip"
+    }
+
+    fun getBaselineKey(gender: String = "Male"): String {
+        return if (gender.equals("Female", ignoreCase = true)) "physique_female_baseline" else "physique_baseline_dhilip"
+    }
+
+    fun getCachedPhysique(key: String): ImageBitmap? = memoryCache[key]
+
+    suspend fun loadPhysiqueBitmap(key: String): ImageBitmap? {
+        memoryCache[key]?.let { return it }
+        val loaded = PlatformImageLoader.loadExerciseImage(key, "")
+        if (loaded != null) {
+            mutex.withLock {
+                memoryCache[key] = loaded
             }
         }
         return loaded
     }
 }
 
+enum class ExerciseViewAngle(val label: String, val shortLabel: String) {
+    BOTH("Both (Front + Side)", "Both"),
+    FRONT("Front View", "Front"),
+    SIDE("Side View", "Side")
+}

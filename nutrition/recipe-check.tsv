@@ -1,0 +1,96 @@
+recipe	yield_g	kcal_100g	protein_g	carbs_g	fat_g	atwater_gap	portion	portion_g	portion_kcal	fndds_id	fndds_kcal	difference
+recipe:idli	1000	147	4.8	30.3	0.5	-2%	1 idli	40	59	usda-fndds:2708346	128	+15%
+recipe:idli@restaurant	1010	157	4.8	30.0	1.8	-1%	1 idli	55	87	usda-fndds:2708346	128	+23%
+recipe:plain-dosa	760	229	6.4	39.9	4.6	-1%	1 dosa	50	114	usda-fndds:2708347	210	+9%
+recipe:plain-dosa@restaurant	800	273	6.0	37.9	10.6	-1%	1 dosa	100	273	usda-fndds:2708347	210	+30%
+recipe:masala-dosa	1400	173	4.4	29.1	4.4	+0%	1 masala dosa	140	243	usda-fndds:2709129	184	-6%
+recipe:masala-dosa@restaurant	1440	206	4.3	28.3	8.4	+0%	1 masala dosa	180	370	usda-fndds:2709129	184	+12%
+recipe:rava-dosa	660	271	5.8	42.5	8.5	-1%	1 rava dosa	65	176			
+recipe:rava-dosa@restaurant	700	315	5.7	40.5	14.3	-0%	1 rava dosa	115	362			
+recipe:ven-pongal	1250	128	3.4	18.6	4.4	+0%	1 katori	150	192	usda-fndds:2709030	150	-15%
+recipe:ven-pongal@restaurant	1290	152	3.4	18.3	7.3	+0%	1 plate	250	381	usda-fndds:2709030	150	+2%
+recipe:upma	1000	112	3.3	17.3	3.3	-0%	1 katori	150	168	usda-fndds:2709128	87	+29%
+recipe:medu-vada	540	288	11.9	29.0	14.7	+3%	1 vada	45	130	usda-fndds:2709130	266	+8%
+recipe:medu-vada@restaurant	560	317	11.5	28.0	18.6	+3%	1 vada	70	222	usda-fndds:2709130	266	+19%
+recipe:appam	600	216	3.4	37.9	5.6	-0%	1 appam	60	130			
+recipe:idiyappam	600	160	2.5	33.4	1.4	-2%	1 idiyappam	50	80			
+recipe:puttu	540	235	3.4	39.9	6.9	-0%	1 puttu	180	423			
+recipe:poori	375	345	8.8	48.0	15.0	+5%	1 poori	25	86	usda-fndds:2707714	409	-16%
+recipe:poori@restaurant	395	381	7.8	46.4	19.5	+3%	1 poori	40	152	usda-fndds:2707714	409	-7%
+recipe:chapati	350	268	9.4	51.4	4.6	+6%	1 chapati	35	94	usda-fndds:2707713	299	-10%
+recipe:steamed-white-rice	560	130	2.5	28.6	0.2	-3%	1 cup	160	209	usda-sr:168878	130	+0%
+recipe:brown-rice	590	124	2.5	25.8	1.1	-1%	1 cup	160	199	usda-sr:169704	123	+1%
+recipe:sambar-rice	1400	105	2.7	18.0	2.6	+2%	1 katori	150	157			
+recipe:sambar-rice@restaurant	1420	119	2.7	17.8	4.3	+2%	1 plate	350	416			
+recipe:curd-rice	1150	102	2.9	16.3	2.6	-1%	1 katori	150	153			
+recipe:lemon-rice	800	175	3.6	27.3	5.7	-0%	1 cup	160	280			
+recipe:tamarind-rice	820	204	3.7	29.5	8.1	+1%	1 cup	160	326			
+recipe:tomato-rice	1030	132	2.2	22.3	3.7	-0%	1 cup	160	211	usda-fndds:2709010	107	+23%
+recipe:vegetable-biryani	1300	127	2.6	21.0	3.7	+1%	1 cup	190	241	usda-fndds:2708985	109	+17%
+recipe:vegetable-biryani@restaurant	1330	156	2.6	20.6	7.2	+1%	1 cup	190	297	usda-fndds:2708985	109	+44%
+recipe:chicken-biryani	1500	156	8.7	18.6	4.9	-1%	1 cup	190	296	usda-fndds:2706538	104	+50%
+recipe:chicken-biryani@restaurant	1500	190	8.3	21.3	7.8	-1%	half plate	300	571	usda-fndds:2706538	104	+83%
+recipe:mutton-biryani	1480	158	9.0	18.9	5.0	-1%	1 cup	190	301	usda-fndds:2706490	145	+9%
+recipe:mutton-biryani@restaurant	1500	192	8.4	21.3	7.8	-1%	half plate	300	575	usda-fndds:2706490	145	+32%
+recipe:fried-rice	870	151	2.6	25.2	4.3	-1%	1 cup	170	256	usda-fndds:2708951	174	-13%
+recipe:fried-rice@restaurant	900	175	2.5	24.4	7.5	-0%	full plate	400	700	usda-fndds:2708951	174	+1%
+recipe:parotta	390	329	6.6	50.2	10.9	-1%	1 parotta	65	214	usda-fndds:2707715	326	+1%
+recipe:parotta@restaurant	420	358	6.1	46.6	16.1	-1%	1 parotta	85	304	usda-fndds:2707715	326	+10%
+recipe:roti	340	250	9.7	52.9	1.8	+7%	1 roti	34	85	usda-fndds:2707713	299	-16%
+recipe:naan	385	275	7.3	51.7	3.8	-2%	1 naan	95	262	usda-fndds:2707613	311	-11%
+recipe:naan@restaurant	420	313	6.8	47.4	10.4	-1%	1 naan	105	329	usda-fndds:2707613	311	+1%
+recipe:south-indian-thali	810	111	2.8	16.4	4.0	+2%	1 thali	810	898			
+recipe:south-indian-thali@restaurant	1050	125	2.8	17.2	5.2	+1%	1 thali	1050	1310			
+recipe:sambar	950	72	3.2	11.9	1.7	+6%	1 ladle	75	54	usda-fndds:2707430	86	-17%
+recipe:sambar@restaurant	1000	79	3.0	11.8	2.7	+6%	1 ladle	75	59	usda-fndds:2707430	86	-8%
+recipe:rasam	900	26	0.9	3.6	1.1	+7%	1 ladle	75	19			
+recipe:dal	650	117	5.4	16.7	3.6	+3%	1 ladle	75	88	usda-fndds:2707427	145	-19%
+recipe:dal@restaurant	650	145	5.4	16.7	6.7	+3%	1 ladle	75	108	usda-fndds:2707427	145	-0%
+recipe:coconut-chutney	270	216	3.7	13.7	17.5	+5%	1 tbsp	16	35			
+recipe:tomato-chutney	300	118	2.6	12.2	7.5	+7%	1 tbsp	16	19			
+recipe:chicken-curry	900	131	12.0	4.8	7.2	+1%	1 ladle	75	98	usda-fndds:2706437	107	+22%
+recipe:chicken-curry@restaurant	900	168	12.4	5.4	10.9	+1%	1 ladle	75	126	usda-fndds:2706437	107	+57%
+recipe:chicken-65	560	271	19.8	11.3	16.0	-1%	1 piece	25	68			
+recipe:chicken-65@restaurant	580	300	19.2	10.9	19.7	-1%	1 plate	200	600			
+recipe:fish-curry	1050	115	9.8	4.2	6.6	+1%	1 ladle	75	86	usda-fndds:2706460	93	+23%
+recipe:fish-curry@restaurant	1050	139	9.9	4.4	9.3	+2%	1 ladle	75	104	usda-fndds:2706460	93	+49%
+recipe:fish-fry	470	252	21.0	4.1	16.6	-1%	1 piece	80	201			
+recipe:fish-fry@restaurant	500	297	19.8	7.6	20.6	-1%	1 piece	100	297			
+recipe:mutton-curry	850	135	13.0	5.2	7.0	+1%	1 ladle	75	101			
+recipe:mutton-curry@restaurant	870	164	12.7	5.1	10.5	+1%	1 ladle	75	123			
+recipe:egg-curry	650	133	6.7	5.5	9.7	+2%	1 egg with gravy	110	147			
+recipe:paneer-butter-masala	650	221	9.6	7.4	17.6	+3%	1 ladle	75	166			
+recipe:paneer-butter-masala@restaurant	700	262	9.3	7.9	22.3	+3%	1 ladle	75	197			
+recipe:palak-paneer	680	124	7.1	6.0	8.8	+6%	1 ladle	75	93	usda-fndds:2709631	101	+23%
+recipe:palak-paneer@restaurant	680	168	7.9	6.0	13.3	+4%	1 ladle	75	126	usda-fndds:2709631	101	+67%
+recipe:vegetable-poriyal	390	106	2.3	10.5	6.9	+8%	1 ladle	60	63			
+recipe:kootu	700	76	3.1	9.3	3.4	+5%	1 ladle	75	57			
+recipe:avial	560	133	2.0	15.6	7.6	+5%	1 ladle	75	100			
+recipe:chana-masala	850	132	5.5	18.6	4.6	+4%	1 ladle	75	99			
+recipe:chana-masala@restaurant	850	161	5.5	18.6	7.8	+4%	1 ladle	75	120			
+recipe:rajma	850	123	6.0	18.2	3.5	+4%	1 ladle	75	92			
+recipe:vegetable-kurma	800	101	2.2	10.3	6.3	+6%	1 ladle	75	76	usda-fndds:2710067	86	+18%
+recipe:vegetable-kurma@restaurant	800	138	2.5	10.9	10.2	+5%	1 ladle	75	103	usda-fndds:2710067	86	+60%
+recipe:curd	1000	61	3.3	4.6	3.2	-1%	1 katori	150	92	usda-sr:171284	61	+0%
+recipe:papad	115	515	22.3	52.1	24.6	+1%	1 papad	12	62	usda-fndds:2707429	371	+39%
+recipe:filter-coffee	148	62	2.3	8.5	2.2	+0%	1 tumbler	150	94			
+recipe:filter-coffee@restaurant	172	70	2.3	10.2	2.2	+0%	1 tumbler	150	105			
+recipe:milk-tea	165	47	1.5	7.1	1.5	+1%	1 cup	165	78	usda-fndds:2710506	51	-8%
+recipe:milk-tea@restaurant	165	64	1.9	10.1	1.8	+1%	1 glass	120	76	usda-fndds:2710506	51	+25%
+recipe:masala-chai	180	51	1.8	7.3	1.7	+1%	1 cup	165	85	usda-fndds:2710506	51	+1%
+recipe:buttermilk	300	21	1.2	1.7	1.1	+3%	1 tumbler	200	42			
+recipe:sweet-lassi	300	77	2.9	10.6	2.7	+2%	1 glass	250	192			
+recipe:sweet-lassi@restaurant	300	106	3.0	14.7	4.2	+3%	1 glass	300	317			
+recipe:sundal	370	200	8.7	26.8	7.0	+3%	1 katori	100	200			
+recipe:murukku	400	516	7.3	58.1	28.4	+0%	1 murukku	15	77			
+recipe:samosa	650	287	5.0	35.0	14.4	+1%	1 samosa	65	187	usda-fndds:2708730	310	-7%
+recipe:samosa@restaurant	680	314	4.7	33.4	18.2	+1%	1 samosa	100	314	usda-fndds:2708730	310	+1%
+recipe:pakora	430	321	8.8	29.7	18.8	+1%	1 piece	20	64	usda-fndds:2710066	125	+157%
+recipe:pakora@restaurant	440	354	8.6	29.1	22.9	+1%	1 plate	150	531	usda-fndds:2710066	125	+183%
+recipe:mixture	480	560	15.3	40.2	38.5	+2%	1 katori	50	280			
+recipe:laddu	600	454	8.2	64.7	18.7	+1%	1 laddu	40	182	usda-fndds:2710351	411	+11%
+recipe:laddu@restaurant	620	478	7.9	65.0	21.3	+1%	1 laddu	60	287	usda-fndds:2710351	411	+16%
+recipe:jalebi	500	382	3.8	64.4	12.5	+1%	1 jalebi	30	115			
+recipe:gulab-jamun	480	361	6.6	48.2	16.3	+2%	1 gulab jamun	40	144			
+recipe:gulab-jamun@restaurant	520	377	6.1	49.3	18.0	+2%	1 gulab jamun	52	196			
+recipe:payasam	1000	156	4.7	22.3	5.5	+1%	1 katori	130	203			

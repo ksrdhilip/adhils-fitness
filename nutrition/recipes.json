@@ -1,0 +1,1053 @@
+{
+  "comment": "Original recipe templates: typical home-cooking proportions chosen for this app, not copied from a book or site and not measured in a laboratory. Weights in grams. foods maps short names to USDA records in the subset. An ingredient is [food, grams, role]. Raw weights go in; yield_g is the finished dish, so added or lost water is in the yield. compare is a USDA record of the same dish, used only for a check.",
+  "foods": {
+    "rice": "usda-sr:168877",
+    "parboiled_rice": "usda-sr:169707",
+    "brown_rice": "usda-sr:169703",
+    "rice_flour": "usda-sr:169714",
+    "atta": "usda-sr:168893",
+    "maida": "usda-sr:168894",
+    "semolina": "usda-sr:169715",
+    "vermicelli": "usda-sr:169736",
+    "cornstarch": "usda-sr:169698",
+    "urad": "usda-sr:174259",
+    "toor": "usda-sr:172436",
+    "moong": "usda-sr:174256",
+    "chickpeas": "usda-sr:173756",
+    "besan": "usda-sr:174288",
+    "kidney_beans": "usda-sr:173744",
+    "papad": "usda-sr:168106",
+    "peanuts": "usda-sr:172430",
+    "coconut": "usda-sr:170169",
+    "cashew": "usda-sr:170162",
+    "sesame": "usda-sr:170150",
+    "raisins": "usda-sr:168165",
+    "sunflower_oil": "usda-sr:171025",
+    "sesame_oil": "usda-sr:171016",
+    "coconut_oil": "usda-sr:171412",
+    "ghee": "usda-sr:171314",
+    "butter": "usda-sr:173430",
+    "cream": "usda-sr:170859",
+    "milk": "usda-fndds:2705385",
+    "curd": "usda-sr:171284",
+    "milk_powder": "usda-sr:173454",
+    "paneer": "usda-sr:172224",
+    "egg": "usda-sr:171287",
+    "chicken": "usda-sr:171067",
+    "goat": "usda-sr:175303",
+    "fish": "usda-sr:173673",
+    "onion": "usda-sr:170000",
+    "tomato": "usda-sr:170457",
+    "ginger": "usda-sr:169231",
+    "garlic": "usda-sr:169230",
+    "green_chilli": "usda-sr:170497",
+    "coriander_leaves": "usda-sr:169997",
+    "lemon_juice": "usda-sr:167747",
+    "tamarind": "usda-sr:167763",
+    "potato": "usda-sr:170026",
+    "carrot": "usda-sr:170393",
+    "beans": "usda-sr:169961",
+    "peas": "usda-sr:170419",
+    "cauliflower": "usda-sr:169986",
+    "cabbage": "usda-sr:169975",
+    "capsicum": "usda-sr:170427",
+    "spring_onion": "usda-sr:170005",
+    "eggplant": "usda-sr:169228",
+    "drumstick": "usda-sr:170483",
+    "ash_gourd": "usda-sr:170069",
+    "raw_banana": "usda-sr:168215",
+    "yam": "usda-sr:170071",
+    "spinach": "usda-sr:168462",
+    "turmeric": "usda-sr:172231",
+    "chilli_powder": "usda-sr:170932",
+    "coriander_seed": "usda-sr:170922",
+    "cumin": "usda-sr:170923",
+    "mustard": "usda-sr:170929",
+    "fenugreek": "usda-sr:171324",
+    "pepper": "usda-sr:170931",
+    "cardamom": "usda-sr:170919",
+    "curry_powder": "usda-sr:170924",
+    "salt": "usda-sr:173468",
+    "sugar": "usda-sr:169655",
+    "brown_sugar": "usda-sr:168833",
+    "coffee": "usda-sr:171890",
+    "tea": "usda-sr:173227",
+    "soy_sauce": "usda-sr:174277"
+  },
+  "recipes": [
+    {
+      "slug": "idli",
+      "name": "Idli",
+      "category": "breakfast dishes",
+      "aliases": ["idly", "idlis", "idlies", "iddli", "இட்லி", "இட்லிகள்"],
+      "compare": "usda-fndds:2708346",
+      "homemade": {
+        "yield_g": 1000,
+        "ingredients": [["parboiled_rice", 300, "main"], ["urad", 100, "main"], ["fenugreek", 3, "other"], ["salt", 8, "other"]],
+        "portions": [["1 idli", 40], ["1 piece", 40], ["2 idlis", 80], ["1 large idli", 60], ["1 mini idli", 12]],
+        "note": "Batter of parboiled rice and urad dal, 3 to 1. Fermentation losses are ignored. Steamed, about 65% water. 25 idlis."
+      },
+      "restaurant": {
+        "yield_g": 1010,
+        "ingredients": [["parboiled_rice", 300, "main"], ["urad", 100, "main"], ["fenugreek", 3, "other"], ["salt", 9, "other"], ["sunflower_oil", 5, "oil"], ["ghee", 8, "ghee"]],
+        "portions": [["1 idli", 55], ["1 piece", 55], ["2 idlis", 110], ["1 mini idli", 14]],
+        "note": "Batter of parboiled rice and urad dal, 3 to 1. Fermentation losses are ignored. Larger idlis with a little oil on the moulds and ghee on top."
+      }
+    },
+    {
+      "slug": "plain-dosa",
+      "name": "Plain dosa",
+      "category": "breakfast dishes",
+      "aliases": ["dosa", "dosas", "dosai", "thosai", "dosha", "sada dosa", "தோசை", "சாதா தோசை"],
+      "compare": "usda-fndds:2708347",
+      "homemade": {
+        "yield_g": 760,
+        "ingredients": [["parboiled_rice", 300, "main"], ["urad", 100, "main"], ["fenugreek", 3, "other"], ["salt", 8, "other"], ["sesame_oil", 30, "oil"]],
+        "portions": [["1 dosa", 50], ["1 piece", 50], ["2 dosas", 100], ["1 large dosa", 85]],
+        "note": "Batter of parboiled rice and urad dal, 3 to 1. Fermentation losses are ignored. About 2 g of oil a dosa. About 45% water after the pan. 15 dosas."
+      },
+      "restaurant": {
+        "yield_g": 800,
+        "ingredients": [["parboiled_rice", 300, "main"], ["urad", 100, "main"], ["fenugreek", 3, "other"], ["salt", 8, "other"], ["sunflower_oil", 40, "oil"], ["ghee", 40, "ghee"]],
+        "portions": [["1 dosa", 100], ["1 piece", 100], ["1 ghee roast", 130]],
+        "note": "Batter of parboiled rice and urad dal, 3 to 1. Fermentation losses are ignored. Large thin dosa with about 10 g of oil and ghee each. 8 dosas."
+      }
+    },
+    {
+      "slug": "masala-dosa",
+      "name": "Masala dosa",
+      "category": "breakfast dishes",
+      "aliases": ["masal dosa", "masala dosai", "masala thosai", "potato dosa", "மசாலா தோசை"],
+      "compare": "usda-fndds:2709129",
+      "homemade": {
+        "yield_g": 1400,
+        "ingredients": [["parboiled_rice", 300, "main"], ["urad", 100, "main"], ["fenugreek", 3, "other"], ["potato", 500, "main"], ["onion", 150, "other"], ["green_chilli", 8, "other"], ["mustard", 3, "other"], ["turmeric", 1, "other"], ["salt", 13, "other"], ["sesame_oil", 55, "oil"]],
+        "portions": [["1 masala dosa", 140], ["1 piece", 140], ["1 large masala dosa", 200]],
+        "note": "Batter of parboiled rice and urad dal, 3 to 1. Fermentation losses are ignored. Filled with potato and onion masala. 10 dosas with about 65 g of filling each."
+      },
+      "restaurant": {
+        "yield_g": 1440,
+        "ingredients": [["parboiled_rice", 300, "main"], ["urad", 100, "main"], ["fenugreek", 3, "other"], ["potato", 500, "main"], ["onion", 150, "other"], ["green_chilli", 8, "other"], ["mustard", 3, "other"], ["turmeric", 1, "other"], ["salt", 15, "other"], ["sunflower_oil", 70, "oil"], ["ghee", 45, "ghee"]],
+        "portions": [["1 masala dosa", 180], ["1 piece", 180], ["1 large masala dosa", 240]],
+        "note": "Batter of parboiled rice and urad dal, 3 to 1. Fermentation losses are ignored. More oil and ghee on the pan and in the filling. 8 dosas."
+      }
+    },
+    {
+      "slug": "rava-dosa",
+      "name": "Rava dosa",
+      "category": "breakfast dishes",
+      "aliases": ["rawa dosa", "rava dosai", "sooji dosa", "semolina dosa", "ரவா தோசை", "ரவை தோசை"],
+      "homemade": {
+        "yield_g": 660,
+        "ingredients": [["semolina", 150, "main"], ["rice_flour", 150, "main"], ["maida", 50, "main"], ["curd", 50, "milk"], ["onion", 60, "other"], ["green_chilli", 5, "other"], ["cumin", 3, "other"], ["salt", 7, "other"], ["cashew", 10, "other"], ["sunflower_oil", 45, "oil"]],
+        "portions": [["1 rava dosa", 65], ["1 piece", 65], ["2 rava dosas", 130]],
+        "note": "Thin batter; most of the added water boils off, about 40% water left. 10 dosas."
+      },
+      "restaurant": {
+        "yield_g": 700,
+        "ingredients": [["semolina", 150, "main"], ["rice_flour", 150, "main"], ["maida", 50, "main"], ["curd", 50, "milk"], ["onion", 60, "other"], ["green_chilli", 5, "other"], ["cumin", 3, "other"], ["salt", 7, "other"], ["cashew", 20, "other"], ["sunflower_oil", 55, "oil"], ["ghee", 30, "ghee"]],
+        "portions": [["1 rava dosa", 115], ["1 piece", 115], ["1 ghee rava dosa", 125]],
+        "note": "More oil and ghee, more cashew. 6 large dosas."
+      }
+    },
+    {
+      "slug": "ven-pongal",
+      "name": "Ven pongal",
+      "category": "breakfast dishes",
+      "aliases": ["pongal", "khara pongal", "ghee pongal", "ven pongal rice", "வெண் பொங்கல்", "பொங்கல்"],
+      "compare": "usda-fndds:2709030",
+      "homemade": {
+        "yield_g": 1250,
+        "ingredients": [["rice", 200, "main"], ["moong", 100, "main"], ["ghee", 45, "ghee"], ["cashew", 15, "other"], ["pepper", 4, "other"], ["cumin", 4, "other"], ["ginger", 8, "other"], ["salt", 10, "other"]],
+        "portions": [["1 katori", 150], ["1 cup", 220], ["1 ladle", 100]],
+        "note": "Rice and moong dal 2 to 1, cooked soft in about 4 times their weight of water. Whole mung beans stand in for split moong dal. Curry leaves and asafoetida are left out."
+      },
+      "restaurant": {
+        "yield_g": 1290,
+        "ingredients": [["rice", 200, "main"], ["moong", 100, "main"], ["ghee", 80, "ghee"], ["cashew", 25, "other"], ["pepper", 4, "other"], ["cumin", 4, "other"], ["ginger", 8, "other"], ["salt", 12, "other"]],
+        "portions": [["1 plate", 250], ["1 katori", 150], ["1 cup", 220]],
+        "note": "As homemade with nearly twice the ghee."
+      }
+    },
+    {
+      "slug": "upma",
+      "name": "Upma",
+      "category": "breakfast dishes",
+      "aliases": ["uppuma", "rava upma", "uppumavu", "sooji upma", "semolina upma", "உப்புமா", "ரவா உப்புமா"],
+      "compare": "usda-fndds:2709128",
+      "homemade": {
+        "yield_g": 1000,
+        "ingredients": [["semolina", 200, "main"], ["sunflower_oil", 20, "oil"], ["ghee", 5, "ghee"], ["onion", 100, "other"], ["carrot", 40, "other"], ["beans", 30, "other"], ["peas", 30, "other"], ["green_chilli", 5, "other"], ["ginger", 5, "other"], ["urad", 5, "other"], ["cashew", 10, "other"], ["mustard", 2, "other"], ["salt", 8, "other"]],
+        "portions": [["1 katori", 150], ["1 cup", 180], ["1 plate", 250]],
+        "note": "Semolina in about 3.5 times its weight of water, with vegetables."
+      }
+    },
+    {
+      "slug": "medu-vada",
+      "name": "Medu vada",
+      "category": "breakfast dishes",
+      "aliases": ["vada", "vadas", "vadai", "ulundu vadai", "ulundhu vadai", "medhu vadai", "medu vadai", "uzhunnu vada", "urad dal vada", "மெது வடை", "வடை", "உளுந்து வடை"],
+      "compare": "usda-fndds:2709130",
+      "homemade": {
+        "yield_g": 540,
+        "ingredients": [["urad", 250, "main"], ["onion", 60, "other"], ["green_chilli", 8, "other"], ["ginger", 8, "other"], ["pepper", 2, "other"], ["salt", 6, "other"], ["sunflower_oil", 75, "oil"]],
+        "portions": [["1 vada", 45], ["1 piece", 45], ["2 vadas", 90]],
+        "note": "Deep-fried. Assumes 30 g of oil stays in per 100 g of dry dal, about 14% of the finished weight. 12 vadas."
+      },
+      "restaurant": {
+        "yield_g": 560,
+        "ingredients": [["urad", 250, "main"], ["onion", 60, "other"], ["green_chilli", 8, "other"], ["ginger", 8, "other"], ["pepper", 2, "other"], ["salt", 6, "other"], ["sunflower_oil", 100, "oil"]],
+        "portions": [["1 vada", 70], ["1 piece", 70], ["2 vadas", 140]],
+        "note": "Deep-fried. Assumes about 18% oil in the finished vada. 8 large vadas."
+      }
+    },
+    {
+      "slug": "appam",
+      "name": "Appam",
+      "category": "breakfast dishes",
+      "aliases": ["aappam", "palappam", "vellayappam", "hoppers", "ஆப்பம்"],
+      "homemade": {
+        "yield_g": 600,
+        "ingredients": [["rice", 250, "main"], ["coconut", 80, "coconut"], ["sugar", 15, "sugar"], ["sunflower_oil", 5, "oil"], ["salt", 5, "other"]],
+        "portions": [["1 appam", 60], ["1 piece", 60], ["2 appams", 120]],
+        "note": "Raw rice and fresh coconut batter, fermented, little oil. About 52% water. 10 appams."
+      }
+    },
+    {
+      "slug": "idiyappam",
+      "name": "Idiyappam",
+      "category": "breakfast dishes",
+      "aliases": ["idiappam", "string hoppers", "nool puttu", "noolappam", "sevai", "santhakai", "இடியாப்பம்", "சேவை"],
+      "homemade": {
+        "yield_g": 600,
+        "ingredients": [["rice_flour", 250, "main"], ["sunflower_oil", 5, "oil"], ["salt", 4, "other"]],
+        "portions": [["1 idiyappam", 50], ["1 piece", 50], ["2 idiyappams", 100], ["1 katori", 110]],
+        "note": "Rice flour pressed into strings and steamed, about 62% water. Without coconut or sugar on top. 12 pieces."
+      }
+    },
+    {
+      "slug": "puttu",
+      "name": "Puttu",
+      "category": "breakfast dishes",
+      "aliases": ["pittu", "rice puttu", "arisi puttu", "புட்டு", "அரிசி புட்டு"],
+      "homemade": {
+        "yield_g": 540,
+        "ingredients": [["rice_flour", 250, "main"], ["coconut", 100, "main"], ["salt", 4, "other"]],
+        "portions": [["1 puttu", 180], ["1 piece", 180], ["1 katori", 110], ["1 cup", 150]],
+        "note": "Moistened rice flour steamed in layers with fresh coconut, about 48% water. 3 cylinders."
+      }
+    },
+    {
+      "slug": "poori",
+      "name": "Poori",
+      "category": "breakfast dishes",
+      "aliases": ["puri", "pooris", "puris", "பூரி"],
+      "compare": "usda-fndds:2707714",
+      "homemade": {
+        "yield_g": 375,
+        "ingredients": [["atta", 250, "main"], ["sunflower_oil", 50, "oil"], ["salt", 3, "other"]],
+        "portions": [["1 poori", 25], ["1 piece", 25], ["2 pooris", 50], ["3 pooris", 75]],
+        "note": "Whole wheat dough, deep-fried. Assumes 45 g of oil taken up by 15 small pooris (12% of the finished weight), plus 5 g in the dough."
+      },
+      "restaurant": {
+        "yield_g": 395,
+        "ingredients": [["atta", 170, "main"], ["maida", 80, "main"], ["sunflower_oil", 72, "oil"], ["salt", 4, "other"]],
+        "portions": [["1 poori", 40], ["1 piece", 40], ["2 pooris", 80], ["3 pooris", 120]],
+        "note": "Part white flour, larger, and about 18% oil. 10 pooris."
+      }
+    },
+    {
+      "slug": "chapati",
+      "name": "Chapati",
+      "category": "breakfast dishes",
+      "aliases": ["chapathi", "chappathi", "chapatti", "chappati", "chapatis", "சப்பாத்தி"],
+      "compare": "usda-fndds:2707713",
+      "homemade": {
+        "yield_g": 350,
+        "ingredients": [["atta", 250, "main"], ["sunflower_oil", 10, "oil"], ["salt", 3, "other"]],
+        "portions": [["1 chapati", 35], ["1 piece", 35], ["2 chapatis", 70], ["3 chapatis", 105], ["1 large chapati", 50]],
+        "note": "Whole wheat flour with 40 g of oil per kg of flour in the dough and on the pan. About 32% water after cooking. 10 chapatis."
+      }
+    },
+    {
+      "slug": "steamed-white-rice",
+      "name": "Steamed white rice",
+      "category": "rice dishes",
+      "aliases": ["steamed rice", "boiled rice", "sadam", "saadam", "satham", "choru", "chawal", "plain rice", "white rice", "சாதம்", "சோறு", "வெள்ளை சாதம்"],
+      "compare": "usda-sr:168878",
+      "homemade": {
+        "yield_g": 560,
+        "ingredients": [["rice", 200, "main"]],
+        "portions": [["1 cup", 160], ["1 katori", 130], ["half plate", 200], ["full plate", 350]],
+        "note": "Rice takes up about 1.8 times its weight of water."
+      }
+    },
+    {
+      "slug": "brown-rice",
+      "name": "Brown rice",
+      "category": "rice dishes",
+      "aliases": ["brown rice cooked", "cooked brown rice", "brown rice sadam", "kaikuthal arisi sadam", "பழுப்பு அரிசி சாதம்", "கைக்குத்தல் அரிசி சாதம்"],
+      "compare": "usda-sr:169704",
+      "homemade": {
+        "yield_g": 590,
+        "ingredients": [["brown_rice", 200, "main"]],
+        "portions": [["1 cup", 160], ["1 katori", 130], ["half plate", 200], ["full plate", 350]],
+        "note": "Brown rice takes up about twice its weight of water."
+      }
+    },
+    {
+      "slug": "sambar-rice",
+      "name": "Sambar rice",
+      "category": "rice dishes",
+      "aliases": ["sambar sadam", "sambhar rice", "bisi bele bath", "bisibelebath", "சாம்பார் சாதம்"],
+      "homemade": {
+        "yield_g": 1400,
+        "ingredients": [["rice", 200, "main"], ["toor", 80, "main"], ["carrot", 50, "other"], ["beans", 50, "other"], ["drumstick", 50, "other"], ["eggplant", 50, "other"], ["onion", 60, "other"], ["tomato", 80, "other"], ["tamarind", 15, "other"], ["sesame_oil", 15, "oil"], ["ghee", 15, "ghee"], ["coriander_seed", 8, "other"], ["chilli_powder", 5, "other"], ["cumin", 2, "other"], ["turmeric", 1, "other"], ["salt", 13, "other"]],
+        "portions": [["1 katori", 150], ["1 cup", 220], ["full plate", 350]],
+        "note": "Rice and toor dal cooked soft with vegetables. The spice powder is coriander, chilli and cumin."
+      },
+      "restaurant": {
+        "yield_g": 1420,
+        "ingredients": [["rice", 200, "main"], ["toor", 80, "main"], ["carrot", 50, "other"], ["beans", 50, "other"], ["drumstick", 50, "other"], ["eggplant", 50, "other"], ["onion", 60, "other"], ["tomato", 80, "other"], ["tamarind", 15, "other"], ["sesame_oil", 25, "oil"], ["ghee", 30, "ghee"], ["coriander_seed", 8, "other"], ["chilli_powder", 5, "other"], ["cumin", 2, "other"], ["turmeric", 1, "other"], ["salt", 15, "other"]],
+        "portions": [["1 plate", 350], ["1 cup", 220]],
+        "note": "As homemade with more oil and ghee."
+      }
+    },
+    {
+      "slug": "curd-rice",
+      "name": "Curd rice",
+      "category": "rice dishes",
+      "aliases": ["thayir sadam", "thayir satham", "yogurt rice", "yoghurt rice", "daddojanam", "bagala bath", "தயிர் சாதம்"],
+      "homemade": {
+        "yield_g": 1150,
+        "ingredients": [["rice", 200, "main"], ["curd", 400, "main"], ["milk", 150, "milk"], ["sunflower_oil", 10, "oil"], ["mustard", 2, "other"], ["ginger", 5, "other"], ["green_chilli", 5, "other"], ["salt", 9, "other"]],
+        "portions": [["1 katori", 150], ["1 cup", 220], ["full plate", 350]],
+        "note": "Soft-cooked rice mixed with whole-milk curd and milk."
+      }
+    },
+    {
+      "slug": "lemon-rice",
+      "name": "Lemon rice",
+      "category": "rice dishes",
+      "aliases": ["elumichai sadam", "chitranna", "chitrannam", "nimbu rice", "எலுமிச்சை சாதம்", "எலுமிச்சம்பழ சாதம்"],
+      "homemade": {
+        "yield_g": 800,
+        "ingredients": [["rice", 250, "main"], ["lemon_juice", 40, "other"], ["sesame_oil", 30, "oil"], ["peanuts", 25, "other"], ["chickpeas", 8, "other"], ["urad", 8, "other"], ["green_chilli", 8, "other"], ["mustard", 2, "other"], ["turmeric", 1, "other"], ["salt", 9, "other"]],
+        "portions": [["1 cup", 160], ["1 katori", 130], ["half plate", 200], ["full plate", 350]],
+        "note": "Cooked rice with an oil, peanut and dal tempering."
+      }
+    },
+    {
+      "slug": "tamarind-rice",
+      "name": "Tamarind rice",
+      "category": "rice dishes",
+      "aliases": ["puli sadam", "puliyodharai", "puliyodarai", "puliyogare", "pulihora", "புளி சாதம்", "புளியோதரை"],
+      "homemade": {
+        "yield_g": 820,
+        "ingredients": [["rice", 250, "main"], ["tamarind", 30, "other"], ["sesame_oil", 45, "oil"], ["peanuts", 30, "other"], ["chickpeas", 10, "other"], ["sesame", 5, "other"], ["coriander_seed", 5, "other"], ["chilli_powder", 5, "other"], ["brown_sugar", 5, "sugar"], ["turmeric", 1, "other"], ["salt", 10, "other"]],
+        "portions": [["1 cup", 160], ["1 katori", 130], ["half plate", 200], ["full plate", 350]],
+        "note": "Cooked rice with a fried tamarind paste. Raw tamarind pulp stands in for the soaked extract; brown sugar for jaggery."
+      }
+    },
+    {
+      "slug": "tomato-rice",
+      "name": "Tomato rice",
+      "category": "rice dishes",
+      "aliases": ["thakkali sadam", "thakkali satham", "tomato bath", "தக்காளி சாதம்"],
+      "compare": "usda-fndds:2709010",
+      "homemade": {
+        "yield_g": 1030,
+        "ingredients": [["rice", 250, "main"], ["tomato", 300, "main"], ["onion", 120, "other"], ["sunflower_oil", 35, "oil"], ["ginger", 5, "other"], ["garlic", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["salt", 11, "other"]],
+        "portions": [["1 cup", 160], ["1 katori", 130], ["half plate", 200], ["full plate", 350]],
+        "note": "Rice cooked with tomato and onion masala."
+      }
+    },
+    {
+      "slug": "vegetable-biryani",
+      "name": "Vegetable biryani",
+      "category": "rice dishes",
+      "aliases": ["veg biryani", "veg biriyani", "vegetable biriyani", "veg briyani", "vegetable pulao", "வெஜிடபிள் பிரியாணி", "காய்கறி பிரியாணி"],
+      "compare": "usda-fndds:2708985",
+      "homemade": {
+        "yield_g": 1300,
+        "ingredients": [["rice", 250, "main"], ["carrot", 80, "other"], ["beans", 60, "other"], ["peas", 60, "other"], ["potato", 100, "other"], ["cauliflower", 60, "other"], ["onion", 150, "other"], ["tomato", 100, "other"], ["curd", 60, "milk"], ["ginger", 8, "other"], ["garlic", 12, "other"], ["curry_powder", 8, "other"], ["cashew", 5, "other"], ["sunflower_oil", 30, "oil"], ["ghee", 10, "ghee"], ["salt", 13, "other"]],
+        "portions": [["1 cup", 190], ["half plate", 250], ["full plate", 400]],
+        "note": "Curry powder stands in for whole spices and garam masala; saffron is left out."
+      },
+      "restaurant": {
+        "yield_g": 1330,
+        "ingredients": [["rice", 250, "main"], ["carrot", 80, "other"], ["beans", 60, "other"], ["peas", 60, "other"], ["potato", 100, "other"], ["cauliflower", 60, "other"], ["onion", 150, "other"], ["tomato", 100, "other"], ["curd", 60, "milk"], ["ginger", 8, "other"], ["garlic", 12, "other"], ["curry_powder", 8, "other"], ["cashew", 10, "other"], ["sunflower_oil", 55, "oil"], ["ghee", 30, "ghee"], ["salt", 15, "other"]],
+        "portions": [["1 cup", 190], ["half plate", 250], ["full plate", 400]],
+        "note": "As homemade with about twice the oil and ghee."
+      }
+    },
+    {
+      "slug": "chicken-biryani",
+      "name": "Chicken biryani",
+      "category": "rice dishes",
+      "aliases": ["biryani", "biriyani", "briyani", "biriani", "chicken biriyani", "chicken briyani", "chicken biriani", "dum biryani", "சிக்கன் பிரியாணி", "கோழி பிரியாணி", "பிரியாணி"],
+      "compare": "usda-fndds:2706538",
+      "homemade": {
+        "yield_g": 1500,
+        "ingredients": [["rice", 300, "main"], ["chicken", 500, "main"], ["onion", 200, "other"], ["tomato", 120, "other"], ["curd", 80, "milk"], ["ginger", 12, "other"], ["garlic", 13, "other"], ["coriander_leaves", 15, "other"], ["curry_powder", 10, "other"], ["sunflower_oil", 30, "oil"], ["ghee", 15, "ghee"], ["salt", 15, "other"]],
+        "portions": [["1 cup", 190], ["half plate", 250], ["full plate", 400]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. Dark chicken meat without skin. Rice to meat 3 to 5 by raw weight. Curry powder stands in for whole spices."
+      },
+      "restaurant": {
+        "yield_g": 1500,
+        "ingredients": [["rice", 350, "main"], ["chicken", 450, "main"], ["onion", 200, "other"], ["tomato", 120, "other"], ["curd", 80, "milk"], ["ginger", 12, "other"], ["garlic", 13, "other"], ["coriander_leaves", 15, "other"], ["curry_powder", 10, "other"], ["sunflower_oil", 55, "oil"], ["ghee", 35, "ghee"], ["salt", 17, "other"]],
+        "portions": [["half plate", 300], ["full plate", 500], ["1 cup", 190]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. More rice, oil and ghee."
+      }
+    },
+    {
+      "slug": "mutton-biryani",
+      "name": "Mutton biryani",
+      "category": "rice dishes",
+      "aliases": ["mutton biriyani", "mutton briyani", "goat biryani", "lamb biryani", "மட்டன் பிரியாணி", "ஆட்டுக்கறி பிரியாணி"],
+      "compare": "usda-fndds:2706490",
+      "homemade": {
+        "yield_g": 1480,
+        "ingredients": [["rice", 300, "main"], ["goat", 500, "main"], ["onion", 200, "other"], ["tomato", 120, "other"], ["curd", 80, "milk"], ["ginger", 12, "other"], ["garlic", 13, "other"], ["coriander_leaves", 15, "other"], ["curry_powder", 10, "other"], ["sunflower_oil", 35, "oil"], ["ghee", 20, "ghee"], ["salt", 15, "other"]],
+        "portions": [["1 cup", 190], ["half plate", 250], ["full plate", 400]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. Goat meat; USDA goat is lean, so fatty cuts have more energy. Curry powder stands in for whole spices."
+      },
+      "restaurant": {
+        "yield_g": 1500,
+        "ingredients": [["rice", 350, "main"], ["goat", 450, "main"], ["onion", 200, "other"], ["tomato", 120, "other"], ["curd", 80, "milk"], ["ginger", 12, "other"], ["garlic", 13, "other"], ["coriander_leaves", 15, "other"], ["curry_powder", 10, "other"], ["sunflower_oil", 60, "oil"], ["ghee", 40, "ghee"], ["salt", 17, "other"]],
+        "portions": [["half plate", 300], ["full plate", 500], ["1 cup", 190]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. More rice, oil and ghee."
+      }
+    },
+    {
+      "slug": "fried-rice",
+      "name": "Fried rice",
+      "category": "rice dishes",
+      "aliases": ["veg fried rice", "vegetable fried rice", "ஃப்ரைட் ரைஸ்", "ப்ரைட் ரைஸ்", "வறுத்த சாதம்"],
+      "compare": "usda-fndds:2708951",
+      "homemade": {
+        "yield_g": 870,
+        "ingredients": [["rice", 250, "main"], ["carrot", 50, "other"], ["beans", 50, "other"], ["cabbage", 60, "other"], ["capsicum", 40, "other"], ["spring_onion", 30, "other"], ["garlic", 8, "other"], ["soy_sauce", 15, "other"], ["sunflower_oil", 35, "oil"], ["salt", 6, "other"]],
+        "portions": [["1 cup", 170], ["half plate", 220], ["full plate", 380]],
+        "note": "Vegetable fried rice, wok-tossed cooked rice."
+      },
+      "restaurant": {
+        "yield_g": 900,
+        "ingredients": [["rice", 250, "main"], ["carrot", 50, "other"], ["beans", 50, "other"], ["cabbage", 60, "other"], ["capsicum", 40, "other"], ["spring_onion", 30, "other"], ["garlic", 8, "other"], ["soy_sauce", 15, "other"], ["sunflower_oil", 65, "oil"], ["salt", 8, "other"]],
+        "portions": [["full plate", 400], ["half plate", 250], ["1 cup", 170]],
+        "note": "As homemade with nearly twice the oil."
+      }
+    },
+    {
+      "slug": "parotta",
+      "name": "Parotta",
+      "category": "rice dishes",
+      "aliases": ["parottas", "barotta", "porotta", "malabar parotta", "kerala parotta", "பரோட்டா", "புரோட்டா"],
+      "compare": "usda-fndds:2707715",
+      "homemade": {
+        "yield_g": 390,
+        "ingredients": [["maida", 250, "main"], ["sunflower_oil", 40, "oil"], ["sugar", 5, "sugar"], ["salt", 4, "other"]],
+        "portions": [["1 parotta", 65], ["1 piece", 65], ["2 parottas", 130]],
+        "note": "Layered white flour dough, 16 g of oil per 100 g of flour. About 30% water after cooking. 6 parottas."
+      },
+      "restaurant": {
+        "yield_g": 420,
+        "ingredients": [["maida", 250, "main"], ["sunflower_oil", 65, "oil"], ["sugar", 5, "sugar"], ["salt", 5, "other"]],
+        "portions": [["1 parotta", 85], ["1 piece", 85], ["2 parottas", 170]],
+        "note": "As homemade with 26 g of oil per 100 g of flour. 5 parottas."
+      }
+    },
+    {
+      "slug": "roti",
+      "name": "Roti",
+      "category": "rice dishes",
+      "aliases": ["phulka", "rotis", "roti chapati", "fulka", "ரொட்டி", "ஃபுல்கா"],
+      "compare": "usda-fndds:2707713",
+      "homemade": {
+        "yield_g": 340,
+        "ingredients": [["atta", 250, "main"], ["salt", 2, "other"]],
+        "portions": [["1 roti", 34], ["1 piece", 34], ["2 rotis", 68], ["3 rotis", 102]],
+        "note": "Whole wheat flour and water, no oil. About 33% water after cooking. 10 rotis."
+      }
+    },
+    {
+      "slug": "naan",
+      "name": "Naan",
+      "category": "rice dishes",
+      "aliases": ["naans", "nan bread", "plain naan", "naan bread", "நான்", "நாண்"],
+      "compare": "usda-fndds:2707613",
+      "homemade": {
+        "yield_g": 385,
+        "ingredients": [["maida", 250, "main"], ["curd", 40, "milk"], ["milk", 30, "milk"], ["sunflower_oil", 10, "oil"], ["sugar", 5, "sugar"], ["salt", 5, "other"]],
+        "portions": [["1 naan", 95], ["1 piece", 95], ["half naan", 48]],
+        "note": "White flour dough with curd and milk; yeast is left out. 4 naans."
+      },
+      "restaurant": {
+        "yield_g": 420,
+        "ingredients": [["maida", 250, "main"], ["curd", 40, "milk"], ["milk", 30, "milk"], ["sunflower_oil", 12, "oil"], ["butter", 33, "oil"], ["sugar", 5, "sugar"], ["salt", 6, "other"]],
+        "portions": [["1 naan", 105], ["1 piece", 105], ["1 butter naan", 115]],
+        "note": "Brushed with butter, about 8 g a naan. 4 naans."
+      }
+    },
+    {
+      "slug": "south-indian-thali",
+      "name": "South Indian thali",
+      "category": "rice dishes",
+      "aliases": ["south indian meals", "veg meals", "tamil meals", "thali", "full meals", "தென்னிந்திய சாப்பாடு", "சாப்பாடு", "தாலி"],
+      "homemade": {
+        "yield_g": 810,
+        "ingredients": [["rice", 100, "main"], ["toor", 25, "main"], ["carrot", 30, "other"], ["beans", 40, "other"], ["cabbage", 60, "other"], ["drumstick", 30, "other"], ["onion", 40, "other"], ["tomato", 60, "other"], ["tamarind", 5, "other"], ["curd", 100, "milk"], ["papad", 8, "other"], ["coriander_seed", 3, "other"], ["chilli_powder", 2, "other"], ["turmeric", 1, "other"], ["coconut", 20, "coconut"], ["sesame_oil", 15, "oil"], ["ghee", 5, "ghee"], ["salt", 6, "other"]],
+        "portions": [["1 thali", 810], ["half plate", 405]],
+        "note": "One plate: about 280 g rice, 150 g sambar, 100 g rasam, 170 g vegetables, 100 g curd and a papad."
+      },
+      "restaurant": {
+        "yield_g": 1050,
+        "ingredients": [["rice", 150, "main"], ["toor", 35, "main"], ["carrot", 30, "other"], ["beans", 40, "other"], ["cabbage", 60, "other"], ["drumstick", 30, "other"], ["onion", 40, "other"], ["tomato", 60, "other"], ["tamarind", 5, "other"], ["curd", 100, "milk"], ["papad", 8, "other"], ["coriander_seed", 3, "other"], ["chilli_powder", 2, "other"], ["turmeric", 1, "other"], ["coconut", 30, "coconut"], ["sesame_oil", 28, "oil"], ["ghee", 10, "ghee"], ["salt", 9, "other"]],
+        "portions": [["1 thali", 1050], ["half plate", 525]],
+        "note": "As homemade with half as much rice again, more dal, oil and ghee. No sweet."
+      }
+    },
+    {
+      "slug": "sambar",
+      "name": "Sambar",
+      "category": "curries and sides",
+      "aliases": ["sambhar", "saambaar", "sambaar", "sambar curry", "சாம்பார்"],
+      "compare": "usda-fndds:2707430",
+      "homemade": {
+        "yield_g": 950,
+        "ingredients": [["toor", 110, "main"], ["drumstick", 60, "other"], ["carrot", 60, "other"], ["eggplant", 60, "other"], ["onion", 70, "other"], ["tomato", 100, "other"], ["tamarind", 15, "other"], ["brown_sugar", 3, "sugar"], ["sesame_oil", 12, "oil"], ["turmeric", 1, "other"], ["chilli_powder", 3, "other"], ["coriander_seed", 6, "other"], ["cumin", 2, "other"], ["fenugreek", 1, "other"], ["salt", 10, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Toor dal with vegetables in about 5 times the dal weight of water. Asafoetida and curry leaves are left out."
+      },
+      "restaurant": {
+        "yield_g": 1000,
+        "ingredients": [["toor", 110, "main"], ["drumstick", 60, "other"], ["carrot", 60, "other"], ["eggplant", 60, "other"], ["onion", 70, "other"], ["tomato", 100, "other"], ["tamarind", 15, "other"], ["brown_sugar", 8, "sugar"], ["sunflower_oil", 22, "oil"], ["turmeric", 1, "other"], ["chilli_powder", 3, "other"], ["coriander_seed", 6, "other"], ["cumin", 2, "other"], ["fenugreek", 1, "other"], ["salt", 12, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "As homemade with more oil and slightly thinner."
+      }
+    },
+    {
+      "slug": "rasam",
+      "name": "Rasam",
+      "category": "curries and sides",
+      "aliases": ["saaru", "charu", "pepper rasam", "milagu rasam", "tomato rasam", "ரசம்", "மிளகு ரசம்"],
+      "homemade": {
+        "yield_g": 900,
+        "ingredients": [["toor", 20, "main"], ["tomato", 150, "main"], ["tamarind", 12, "other"], ["ghee", 8, "ghee"], ["pepper", 3, "other"], ["cumin", 3, "other"], ["garlic", 5, "other"], ["coriander_leaves", 10, "other"], ["mustard", 1, "other"], ["turmeric", 1, "other"], ["salt", 9, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 tumbler", 200]],
+        "note": "Thin tomato and tamarind broth, about 70% added water."
+      }
+    },
+    {
+      "slug": "dal",
+      "name": "Dal",
+      "category": "curries and sides",
+      "aliases": ["dhal", "daal", "dal tadka", "dal fry", "paruppu", "paruppu kadaiyal", "பருப்பு", "பருப்பு குழம்பு", "பருப்பு கடையல்"],
+      "compare": "usda-fndds:2707427",
+      "homemade": {
+        "yield_g": 650,
+        "ingredients": [["toor", 150, "main"], ["onion", 60, "other"], ["tomato", 80, "other"], ["ghee", 15, "ghee"], ["sunflower_oil", 5, "oil"], ["garlic", 8, "other"], ["cumin", 2, "other"], ["turmeric", 1, "other"], ["chilli_powder", 2, "other"], ["salt", 8, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Toor dal in about 3.5 times its weight of water, tempered."
+      },
+      "restaurant": {
+        "yield_g": 650,
+        "ingredients": [["toor", 150, "main"], ["onion", 60, "other"], ["tomato", 80, "other"], ["ghee", 25, "ghee"], ["sunflower_oil", 15, "oil"], ["garlic", 8, "other"], ["cumin", 2, "other"], ["turmeric", 1, "other"], ["chilli_powder", 2, "other"], ["salt", 9, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "As homemade with about twice the fat."
+      }
+    },
+    {
+      "slug": "coconut-chutney",
+      "name": "Coconut chutney",
+      "category": "curries and sides",
+      "aliases": ["chutney", "chatni", "thengai chutney", "nariyal chutney", "white chutney", "தேங்காய் சட்னி"],
+      "homemade": {
+        "yield_g": 270,
+        "ingredients": [["coconut", 120, "main"], ["chickpeas", 25, "other"], ["green_chilli", 8, "other"], ["ginger", 5, "other"], ["sunflower_oil", 5, "oil"], ["mustard", 1, "other"], ["urad", 2, "other"], ["salt", 4, "other"]],
+        "portions": [["1 tbsp", 16], ["1 ladle", 50], ["1 katori", 120]],
+        "note": "Raw bengal gram stands in for roasted gram. Thinned with about 100 g of water."
+      }
+    },
+    {
+      "slug": "tomato-chutney",
+      "name": "Tomato chutney",
+      "category": "curries and sides",
+      "aliases": ["thakkali chutney", "red chutney", "kara chutney", "தக்காளி சட்னி", "கார சட்னி"],
+      "homemade": {
+        "yield_g": 300,
+        "ingredients": [["tomato", 300, "main"], ["onion", 120, "other"], ["sesame_oil", 20, "oil"], ["chilli_powder", 5, "other"], ["garlic", 8, "other"], ["chickpeas", 5, "other"], ["urad", 5, "other"], ["tamarind", 3, "other"], ["mustard", 1, "other"], ["salt", 5, "other"]],
+        "portions": [["1 tbsp", 16], ["1 ladle", 50], ["1 katori", 120]],
+        "note": "Tomato and onion fried down to about two thirds of their weight."
+      }
+    },
+    {
+      "slug": "chicken-curry",
+      "name": "Chicken curry",
+      "category": "curries and sides",
+      "aliases": ["chicken kuzhambu", "chicken kulambu", "chicken gravy", "kozhi kuzhambu", "chicken masala", "சிக்கன் குழம்பு", "கோழிக் குழம்பு", "கோழி கறி", "சிக்கன் கறி"],
+      "compare": "usda-fndds:2706437",
+      "homemade": {
+        "yield_g": 900,
+        "ingredients": [["chicken", 500, "main"], ["onion", 200, "other"], ["tomato", 150, "other"], ["sunflower_oil", 30, "oil"], ["coconut", 30, "coconut"], ["ginger", 10, "other"], ["garlic", 12, "other"], ["coriander_seed", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["cumin", 2, "other"], ["salt", 10, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. Dark meat without skin."
+      },
+      "restaurant": {
+        "yield_g": 900,
+        "ingredients": [["chicken", 500, "main"], ["onion", 200, "other"], ["tomato", 150, "other"], ["sunflower_oil", 55, "oil"], ["coconut", 30, "coconut"], ["cashew", 20, "other"], ["ginger", 10, "other"], ["garlic", 12, "other"], ["coriander_seed", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["cumin", 2, "other"], ["salt", 12, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. More oil, with cashew paste."
+      }
+    },
+    {
+      "slug": "chicken-65",
+      "name": "Chicken 65",
+      "category": "curries and sides",
+      "aliases": ["chicken sixty five", "chilli chicken dry", "chicken pakora", "சிக்கன் 65", "சிக்கன் பகோடா"],
+      "homemade": {
+        "yield_g": 560,
+        "ingredients": [["chicken", 500, "main"], ["curd", 40, "milk"], ["egg", 50, "other"], ["ginger", 7, "other"], ["garlic", 8, "other"], ["chilli_powder", 8, "other"], ["rice_flour", 20, "other"], ["cornstarch", 40, "other"], ["sunflower_oil", 60, "oil"], ["salt", 8, "other"]],
+        "portions": [["1 piece", 25], ["1 katori", 120], ["1 plate", 150]],
+        "note": "Deep-fried. Assumes 60 g of oil taken up per 500 g of raw boneless chicken; the meat loses about a quarter of its weight."
+      },
+      "restaurant": {
+        "yield_g": 580,
+        "ingredients": [["chicken", 500, "main"], ["curd", 40, "milk"], ["egg", 50, "other"], ["ginger", 7, "other"], ["garlic", 8, "other"], ["chilli_powder", 8, "other"], ["rice_flour", 20, "other"], ["cornstarch", 40, "other"], ["sunflower_oil", 85, "oil"], ["salt", 10, "other"]],
+        "portions": [["1 plate", 200], ["1 piece", 30], ["1 katori", 120]],
+        "note": "Deep-fried and tossed in oil again, 85 g of oil per 500 g of raw chicken."
+      }
+    },
+    {
+      "slug": "fish-curry",
+      "name": "Fish curry",
+      "category": "curries and sides",
+      "aliases": ["meen kuzhambu", "meen kulambu", "meen curry", "fish kuzhambu", "மீன் குழம்பு", "மீன் கறி"],
+      "compare": "usda-fndds:2706460",
+      "homemade": {
+        "yield_g": 1050,
+        "ingredients": [["fish", 500, "main"], ["onion", 100, "other"], ["tomato", 150, "other"], ["tamarind", 20, "other"], ["sesame_oil", 25, "oil"], ["coconut", 30, "coconut"], ["garlic", 10, "other"], ["coriander_seed", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["cumin", 2, "other"], ["fenugreek", 1, "other"], ["salt", 11, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Boneless weight. Spanish mackerel stands in for seer fish and other Indian fish."
+      },
+      "restaurant": {
+        "yield_g": 1050,
+        "ingredients": [["fish", 500, "main"], ["onion", 100, "other"], ["tomato", 150, "other"], ["tamarind", 20, "other"], ["sesame_oil", 48, "oil"], ["coconut", 45, "coconut"], ["garlic", 10, "other"], ["coriander_seed", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["cumin", 2, "other"], ["fenugreek", 1, "other"], ["salt", 13, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "As homemade with about twice the oil."
+      }
+    },
+    {
+      "slug": "fish-fry",
+      "name": "Fish fry",
+      "category": "curries and sides",
+      "aliases": ["meen varuval", "fried fish", "masala fried fish", "tawa fish fry", "மீன் வறுவல்", "மீன் பொரித்தது"],
+      "homemade": {
+        "yield_g": 470,
+        "ingredients": [["fish", 500, "main"], ["rice_flour", 15, "other"], ["chilli_powder", 6, "other"], ["turmeric", 1, "other"], ["ginger", 5, "other"], ["garlic", 5, "other"], ["lemon_juice", 10, "other"], ["sunflower_oil", 45, "oil"], ["salt", 8, "other"]],
+        "portions": [["1 piece", 80], ["2 pieces", 160]],
+        "note": "Shallow-fried. Assumes 45 g of oil taken up; the fish loses about a fifth of its weight. Spanish mackerel. 6 pieces."
+      },
+      "restaurant": {
+        "yield_g": 500,
+        "ingredients": [["fish", 500, "main"], ["rice_flour", 15, "other"], ["cornstarch", 20, "other"], ["chilli_powder", 7, "other"], ["turmeric", 1, "other"], ["ginger", 5, "other"], ["garlic", 5, "other"], ["lemon_juice", 10, "other"], ["sunflower_oil", 70, "oil"], ["salt", 10, "other"]],
+        "portions": [["1 piece", 100], ["2 pieces", 200]],
+        "note": "Deep-fried in a thicker coating, 70 g of oil taken up. 5 pieces."
+      }
+    },
+    {
+      "slug": "mutton-curry",
+      "name": "Mutton curry",
+      "category": "curries and sides",
+      "aliases": ["mutton kuzhambu", "mutton kulambu", "mutton gravy", "goat curry", "lamb curry", "மட்டன் குழம்பு", "ஆட்டுக்கறி குழம்பு", "மட்டன் கறி"],
+      "homemade": {
+        "yield_g": 850,
+        "ingredients": [["goat", 500, "main"], ["onion", 200, "other"], ["tomato", 120, "other"], ["sesame_oil", 35, "oil"], ["coconut", 30, "coconut"], ["ginger", 12, "other"], ["garlic", 13, "other"], ["coriander_seed", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["cumin", 2, "other"], ["pepper", 2, "other"], ["salt", 10, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. USDA goat is lean, so fatty cuts have more energy."
+      },
+      "restaurant": {
+        "yield_g": 870,
+        "ingredients": [["goat", 500, "main"], ["onion", 200, "other"], ["tomato", 120, "other"], ["sunflower_oil", 65, "oil"], ["coconut", 35, "coconut"], ["ginger", 12, "other"], ["garlic", 13, "other"], ["coriander_seed", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["cumin", 2, "other"], ["pepper", 2, "other"], ["salt", 12, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Boneless weight of meat; bones on the plate are not counted. More oil."
+      }
+    },
+    {
+      "slug": "egg-curry",
+      "name": "Egg curry",
+      "category": "curries and sides",
+      "aliases": ["muttai kuzhambu", "muttai kulambu", "egg masala", "anda curry", "egg gravy", "முட்டை குழம்பு", "முட்டை கறி", "முட்டை மசாலா"],
+      "homemade": {
+        "yield_g": 650,
+        "ingredients": [["egg", 300, "main"], ["onion", 150, "other"], ["tomato", 150, "other"], ["sunflower_oil", 25, "oil"], ["coconut", 20, "coconut"], ["ginger", 5, "other"], ["garlic", 5, "other"], ["coriander_seed", 8, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["cumin", 2, "other"], ["salt", 8, "other"]],
+        "portions": [["1 egg with gravy", 110], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Six 50 g eggs without shell."
+      }
+    },
+    {
+      "slug": "paneer-butter-masala",
+      "name": "Paneer butter masala",
+      "category": "curries and sides",
+      "aliases": ["paneer curry", "paneer masala", "paneer gravy", "paneer makhani", "butter paneer", "paneer makhanwala", "shahi paneer", "பன்னீர் பட்டர் மசாலா"],
+      "homemade": {
+        "yield_g": 650,
+        "ingredients": [["paneer", 250, "main"], ["tomato", 300, "other"], ["onion", 100, "other"], ["cashew", 25, "other"], ["butter", 25, "oil"], ["sunflower_oil", 10, "oil"], ["cream", 30, "milk"], ["ginger", 5, "other"], ["garlic", 7, "other"], ["sugar", 5, "sugar"], ["curry_powder", 8, "other"], ["salt", 4, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "No USDA record matches Indian paneer well, so fresh white cheese (queso blanco) stands in; it is salted, so little salt is added."
+      },
+      "restaurant": {
+        "yield_g": 700,
+        "ingredients": [["paneer", 250, "main"], ["tomato", 300, "other"], ["onion", 100, "other"], ["cashew", 35, "other"], ["butter", 45, "oil"], ["sunflower_oil", 20, "oil"], ["cream", 60, "milk"], ["ginger", 5, "other"], ["garlic", 7, "other"], ["sugar", 8, "sugar"], ["curry_powder", 8, "other"], ["salt", 6, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "No USDA record matches Indian paneer well, so fresh white cheese (queso blanco) stands in; it is salted, so little salt is added. About twice the butter, cream and oil."
+      }
+    },
+    {
+      "slug": "palak-paneer",
+      "name": "Palak paneer",
+      "category": "curries and sides",
+      "aliases": ["spinach paneer", "saag paneer", "palak panner", "keerai paneer", "பாலக் பன்னீர்", "கீரை பன்னீர்"],
+      "compare": "usda-fndds:2709631",
+      "homemade": {
+        "yield_g": 680,
+        "ingredients": [["spinach", 500, "main"], ["paneer", 150, "main"], ["onion", 100, "other"], ["tomato", 80, "other"], ["sunflower_oil", 20, "oil"], ["ginger", 5, "other"], ["garlic", 7, "other"], ["curry_powder", 6, "other"], ["salt", 4, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "No USDA record matches Indian paneer well, so fresh white cheese (queso blanco) stands in; it is salted, so little salt is added. Spinach loses much of its water."
+      },
+      "restaurant": {
+        "yield_g": 680,
+        "ingredients": [["spinach", 450, "main"], ["paneer", 180, "main"], ["onion", 100, "other"], ["tomato", 80, "other"], ["sunflower_oil", 25, "oil"], ["butter", 10, "oil"], ["cream", 30, "milk"], ["ginger", 5, "other"], ["garlic", 7, "other"], ["curry_powder", 6, "other"], ["salt", 5, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "No USDA record matches Indian paneer well, so fresh white cheese (queso blanco) stands in; it is salted, so little salt is added. More paneer, oil and cream."
+      }
+    },
+    {
+      "slug": "vegetable-poriyal",
+      "name": "Vegetable poriyal",
+      "category": "curries and sides",
+      "aliases": ["poriyal", "beans poriyal", "carrot beans poriyal", "cabbage poriyal", "thoran", "பொரியல்", "காய்கறி பொரியல்", "பீன்ஸ் பொரியல்"],
+      "homemade": {
+        "yield_g": 390,
+        "ingredients": [["beans", 250, "main"], ["carrot", 100, "main"], ["onion", 50, "other"], ["coconut", 40, "coconut"], ["sunflower_oil", 12, "oil"], ["mustard", 2, "other"], ["urad", 4, "other"], ["green_chilli", 4, "other"], ["salt", 4, "other"]],
+        "portions": [["1 ladle", 60], ["1 katori", 100], ["1 cup", 140]],
+        "note": "Green beans and carrot stir-fried with coconut; the vegetables lose about a tenth of their weight."
+      }
+    },
+    {
+      "slug": "kootu",
+      "name": "Kootu",
+      "category": "curries and sides",
+      "aliases": ["koottu", "vegetable kootu", "poosanikai kootu", "cabbage kootu", "கூட்டு", "காய்கறி கூட்டு"],
+      "homemade": {
+        "yield_g": 700,
+        "ingredients": [["moong", 75, "main"], ["ash_gourd", 300, "main"], ["coconut", 40, "coconut"], ["cumin", 3, "other"], ["green_chilli", 5, "other"], ["coconut_oil", 8, "oil"], ["turmeric", 1, "other"], ["mustard", 1, "other"], ["salt", 7, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Moong dal with ash gourd and ground coconut. Whole mung beans stand in for split moong dal."
+      }
+    },
+    {
+      "slug": "avial",
+      "name": "Avial",
+      "category": "curries and sides",
+      "aliases": ["aviyal", "avial curry", "mixed vegetable avial", "அவியல்"],
+      "homemade": {
+        "yield_g": 560,
+        "ingredients": [["raw_banana", 80, "main"], ["yam", 80, "main"], ["drumstick", 60, "main"], ["carrot", 60, "other"], ["beans", 60, "other"], ["ash_gourd", 80, "other"], ["coconut", 80, "coconut"], ["curd", 80, "milk"], ["coconut_oil", 12, "oil"], ["cumin", 2, "other"], ["green_chilli", 6, "other"], ["turmeric", 1, "other"], ["salt", 7, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Mixed vegetables with coconut and curd."
+      }
+    },
+    {
+      "slug": "chana-masala",
+      "name": "Chana masala",
+      "category": "curries and sides",
+      "aliases": ["chole", "chole masala", "channa masala", "chickpea curry", "kondakadalai kuzhambu", "சன்னா மசாலா", "கொண்டைக்கடலை மசாலா", "கொண்டைக்கடலை குழம்பு"],
+      "homemade": {
+        "yield_g": 850,
+        "ingredients": [["chickpeas", 200, "main"], ["onion", 150, "other"], ["tomato", 200, "other"], ["sunflower_oil", 25, "oil"], ["ginger", 7, "other"], ["garlic", 8, "other"], ["curry_powder", 8, "other"], ["chilli_powder", 3, "other"], ["salt", 9, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Dry chickpeas; they roughly double in weight when soaked and boiled."
+      },
+      "restaurant": {
+        "yield_g": 850,
+        "ingredients": [["chickpeas", 200, "main"], ["onion", 150, "other"], ["tomato", 200, "other"], ["sunflower_oil", 52, "oil"], ["ginger", 7, "other"], ["garlic", 8, "other"], ["curry_powder", 8, "other"], ["chilli_powder", 3, "other"], ["salt", 11, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "As homemade with twice the oil."
+      }
+    },
+    {
+      "slug": "rajma",
+      "name": "Rajma",
+      "category": "curries and sides",
+      "aliases": ["rajma masala", "kidney bean curry", "rajma curry", "ராஜ்மா", "ராஜ்மா மசாலா"],
+      "homemade": {
+        "yield_g": 850,
+        "ingredients": [["kidney_beans", 200, "main"], ["onion", 150, "other"], ["tomato", 200, "other"], ["sunflower_oil", 25, "oil"], ["ginger", 7, "other"], ["garlic", 8, "other"], ["curry_powder", 8, "other"], ["chilli_powder", 3, "other"], ["salt", 9, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Dry red kidney beans; they roughly double in weight when soaked and boiled."
+      }
+    },
+    {
+      "slug": "vegetable-kurma",
+      "name": "Vegetable kurma",
+      "category": "curries and sides",
+      "aliases": ["kurma", "korma", "veg curry", "vegetable curry", "veg kurma", "veg korma", "vegetable korma", "kuruma", "குருமா", "வெஜிடபிள் குருமா", "காய்கறி குருமா"],
+      "compare": "usda-fndds:2710067",
+      "homemade": {
+        "yield_g": 800,
+        "ingredients": [["potato", 150, "main"], ["carrot", 80, "main"], ["beans", 60, "other"], ["peas", 60, "other"], ["cauliflower", 80, "main"], ["onion", 100, "other"], ["tomato", 80, "other"], ["ginger", 5, "other"], ["garlic", 6, "other"], ["curry_powder", 8, "other"], ["coconut", 50, "coconut"], ["cashew", 15, "other"], ["sunflower_oil", 25, "oil"], ["salt", 8, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "Mixed vegetables in coconut and cashew gravy."
+      },
+      "restaurant": {
+        "yield_g": 800,
+        "ingredients": [["potato", 150, "main"], ["carrot", 80, "main"], ["beans", 60, "other"], ["peas", 60, "other"], ["cauliflower", 80, "main"], ["onion", 100, "other"], ["tomato", 80, "other"], ["ginger", 5, "other"], ["garlic", 6, "other"], ["curry_powder", 8, "other"], ["coconut", 60, "coconut"], ["cashew", 25, "other"], ["sunflower_oil", 48, "oil"], ["salt", 10, "other"]],
+        "portions": [["1 ladle", 75], ["1 katori", 150], ["1 cup", 230]],
+        "note": "As homemade with more coconut, cashew and oil."
+      }
+    },
+    {
+      "slug": "curd",
+      "name": "Curd",
+      "category": "curries and sides",
+      "aliases": ["homemade curd", "dahi", "thayir", "plain curd", "தயிர்"],
+      "compare": "usda-sr:171284",
+      "homemade": {
+        "yield_g": 1000,
+        "ingredients": [["milk", 1000, "main"]],
+        "portions": [["1 katori", 150], ["1 cup", 240], ["1 tbsp", 15]],
+        "note": "Whole milk set with a spoon of curd. No water is removed."
+      }
+    },
+    {
+      "slug": "papad",
+      "name": "Papad (fried)",
+      "category": "curries and sides",
+      "aliases": ["papad", "appalam", "pappadam", "poppadom", "papadum", "pappad", "fried papad", "அப்பளம்", "பப்படம்"],
+      "compare": "usda-fndds:2707429",
+      "related": ["usda-sr:168106"],
+      "homemade": {
+        "yield_g": 115,
+        "ingredients": [["papad", 100, "main"], ["sunflower_oil", 25, "oil"]],
+        "portions": [["1 papad", 12], ["1 piece", 12], ["2 papads", 24]],
+        "note": "Deep-fried. Assumes 25 g of oil taken up per 100 g of dry papad and 10 g of water lost. A grilled papad has no added oil: use the USDA record."
+      }
+    },
+    {
+      "slug": "filter-coffee",
+      "name": "Filter coffee",
+      "category": "drinks",
+      "aliases": ["south indian coffee", "filter kaapi", "kaapi", "kapi", "milk coffee", "degree coffee", "ஃபில்டர் காபி", "காபி", "காப்பி"],
+      "homemade": {
+        "yield_g": 148,
+        "ingredients": [["milk", 100, "main"], ["coffee", 40, "main"], ["sugar", 8, "sugar"]],
+        "portions": [["1 tumbler", 150], ["1 small tumbler", 100], ["1 cup", 200]],
+        "note": "Black brewed coffee stands in for the stronger decoction. Two teaspoons of sugar a tumbler; choose without sugar by editing."
+      },
+      "restaurant": {
+        "yield_g": 172,
+        "ingredients": [["milk", 120, "main"], ["coffee", 40, "main"], ["sugar", 12, "sugar"]],
+        "portions": [["1 tumbler", 150], ["1 cup", 200]],
+        "note": "More milk and three teaspoons of sugar."
+      }
+    },
+    {
+      "slug": "milk-tea",
+      "name": "Milk tea",
+      "category": "drinks",
+      "aliases": ["chai", "tea with milk", "indian tea", "milk chai", "டீ", "தேநீர்", "பால் டீ"],
+      "compare": "usda-fndds:2710506",
+      "homemade": {
+        "yield_g": 165,
+        "ingredients": [["tea", 95, "main"], ["milk", 75, "main"], ["sugar", 8, "sugar"]],
+        "portions": [["1 cup", 165], ["1 small glass", 100], ["1 tumbler", 150]],
+        "note": "Boiled down by about 5%. Two teaspoons of sugar a cup."
+      },
+      "restaurant": {
+        "yield_g": 165,
+        "ingredients": [["tea", 75, "main"], ["milk", 95, "main"], ["sugar", 12, "sugar"]],
+        "portions": [["1 glass", 120], ["1 cup", 165]],
+        "note": "More milk and three teaspoons of sugar."
+      }
+    },
+    {
+      "slug": "masala-chai",
+      "name": "Masala chai",
+      "category": "drinks",
+      "aliases": ["masala tea", "spiced tea", "ginger tea with milk", "elaichi chai", "adrak chai", "மசாலா டீ", "மசாலா தேநீர்", "இஞ்சி டீ"],
+      "compare": "usda-fndds:2710506",
+      "homemade": {
+        "yield_g": 180,
+        "ingredients": [["tea", 90, "main"], ["milk", 95, "main"], ["sugar", 8, "sugar"], ["ginger", 2, "other"], ["cardamom", 0.3, "other"]],
+        "portions": [["1 cup", 165], ["1 small glass", 100], ["1 tumbler", 150]],
+        "note": "Tea boiled with milk, ginger and cardamom. The strained spices are counted, which overstates them slightly."
+      }
+    },
+    {
+      "slug": "buttermilk",
+      "name": "Spiced buttermilk",
+      "category": "drinks",
+      "aliases": ["buttermilk", "neer mor", "mor", "chaas", "majjige", "masala buttermilk", "sambaram", "மோர்", "நீர் மோர்"],
+      "homemade": {
+        "yield_g": 300,
+        "ingredients": [["curd", 100, "main"], ["ginger", 1, "other"], ["green_chilli", 1, "other"], ["coriander_leaves", 2, "other"], ["salt", 1.5, "other"]],
+        "portions": [["1 tumbler", 200], ["1 cup", 240]],
+        "note": "One part curd to two parts water. Much thinner than the cultured buttermilk in the USDA records."
+      }
+    },
+    {
+      "slug": "sweet-lassi",
+      "name": "Sweet lassi",
+      "category": "drinks",
+      "aliases": ["lassi", "punjabi lassi", "meetha lassi", "லஸ்ஸி", "இனிப்பு லஸ்ஸி"],
+      "homemade": {
+        "yield_g": 300,
+        "ingredients": [["curd", 200, "main"], ["milk", 50, "milk"], ["sugar", 20, "sugar"]],
+        "portions": [["1 glass", 250], ["1 tumbler", 200], ["1 cup", 240]],
+        "note": "Curd blended with milk, sugar and a little water."
+      },
+      "restaurant": {
+        "yield_g": 300,
+        "ingredients": [["curd", 220, "main"], ["milk", 30, "milk"], ["sugar", 32, "sugar"], ["cream", 12, "milk"]],
+        "portions": [["1 glass", 300], ["1 tumbler", 200]],
+        "note": "Thicker, with cream and more sugar."
+      }
+    },
+    {
+      "slug": "sundal",
+      "name": "Sundal",
+      "category": "snacks",
+      "aliases": ["chana sundal", "channa sundal", "kondakadalai sundal", "chickpea sundal", "சுண்டல்", "கொண்டைக்கடலை சுண்டல்"],
+      "homemade": {
+        "yield_g": 370,
+        "ingredients": [["chickpeas", 150, "main"], ["coconut", 25, "coconut"], ["coconut_oil", 8, "oil"], ["mustard", 2, "other"], ["green_chilli", 4, "other"], ["salt", 5, "other"]],
+        "portions": [["1 katori", 100], ["1 cup", 160]],
+        "note": "Dry chickpeas, soaked and boiled to about 2.2 times their weight, drained and tempered."
+      }
+    },
+    {
+      "slug": "murukku",
+      "name": "Murukku",
+      "category": "snacks",
+      "aliases": ["chakli", "chakri", "murukkus", "thenkuzhal", "முறுக்கு", "தேன்குழல்"],
+      "homemade": {
+        "yield_g": 400,
+        "ingredients": [["rice_flour", 250, "main"], ["urad", 50, "main"], ["butter", 20, "oil"], ["sesame", 5, "other"], ["cumin", 3, "other"], ["salt", 6, "other"], ["sunflower_oil", 90, "oil"]],
+        "portions": [["1 murukku", 15], ["1 piece", 15], ["1 large murukku", 30], ["1 katori", 50]],
+        "note": "Deep-fried until dry, about 3% water. Assumes 90 g of oil taken up, 22% of the finished weight. Raw urad dal stands in for roasted urad flour."
+      }
+    },
+    {
+      "slug": "samosa",
+      "name": "Samosa",
+      "category": "snacks",
+      "aliases": ["samosas", "samusa", "aloo samosa", "potato samosa", "punjabi samosa", "சமோசா"],
+      "compare": "usda-fndds:2708730",
+      "homemade": {
+        "yield_g": 650,
+        "ingredients": [["maida", 200, "main"], ["potato", 350, "main"], ["peas", 60, "other"], ["ginger", 5, "other"], ["green_chilli", 5, "other"], ["curry_powder", 6, "other"], ["sunflower_oil", 90, "oil"], ["salt", 8, "other"]],
+        "portions": [["1 samosa", 65], ["1 piece", 65], ["2 samosas", 130], ["1 small samosa", 30]],
+        "note": "Potato and pea filling. 30 g of oil in the dough and 60 g taken up in deep-frying (9% of the finished weight). 10 samosas."
+      },
+      "restaurant": {
+        "yield_g": 680,
+        "ingredients": [["maida", 200, "main"], ["potato", 350, "main"], ["peas", 60, "other"], ["ginger", 5, "other"], ["green_chilli", 5, "other"], ["curry_powder", 6, "other"], ["sunflower_oil", 120, "oil"], ["salt", 9, "other"]],
+        "portions": [["1 samosa", 100], ["1 piece", 100], ["2 samosas", 200]],
+        "note": "As homemade with 40 g of fat in the dough and 80 g taken up. 7 large samosas."
+      }
+    },
+    {
+      "slug": "pakora",
+      "name": "Pakora",
+      "category": "snacks",
+      "aliases": ["pakoda", "bajji", "bhajji", "bhaji", "onion pakora", "onion pakoda", "vengaya pakoda", "bhajiya", "பக்கோடா", "பகோடா", "பஜ்ஜி", "வெங்காய பக்கோடா"],
+      "compare": "usda-fndds:2710066",
+      "homemade": {
+        "yield_g": 430,
+        "ingredients": [["besan", 150, "main"], ["rice_flour", 20, "other"], ["onion", 250, "main"], ["green_chilli", 8, "other"], ["chilli_powder", 2, "other"], ["sunflower_oil", 70, "oil"], ["salt", 6, "other"]],
+        "portions": [["1 piece", 20], ["1 katori", 70], ["1 plate", 120]],
+        "note": "Onion in chickpea flour batter, deep-fried. Assumes 70 g of oil taken up, 16% of the finished weight."
+      },
+      "restaurant": {
+        "yield_g": 440,
+        "ingredients": [["besan", 150, "main"], ["rice_flour", 20, "other"], ["onion", 250, "main"], ["green_chilli", 8, "other"], ["chilli_powder", 2, "other"], ["sunflower_oil", 90, "oil"], ["salt", 7, "other"]],
+        "portions": [["1 plate", 150], ["1 piece", 25]],
+        "note": "As homemade with 90 g of oil taken up, 20% of the finished weight."
+      }
+    },
+    {
+      "slug": "mixture",
+      "name": "Mixture",
+      "category": "snacks",
+      "aliases": ["south indian mixture", "madras mixture", "chivda", "bombay mix", "namkeen", "மிக்சர்", "மிக்ஸர்", "காரா மிக்சர்"],
+      "homemade": {
+        "yield_g": 480,
+        "ingredients": [["besan", 200, "main"], ["rice_flour", 50, "other"], ["peanuts", 60, "other"], ["cashew", 20, "other"], ["chickpeas", 30, "other"], ["chilli_powder", 4, "other"], ["turmeric", 1, "other"], ["sunflower_oil", 130, "oil"], ["salt", 8, "other"]],
+        "portions": [["1 katori", 50], ["1 tbsp", 8], ["1 cup", 80]],
+        "note": "Fried chickpea flour noodles and drops with nuts and gram, about 3% water. Assumes 130 g of oil taken up, 27% of the finished weight."
+      }
+    },
+    {
+      "slug": "laddu",
+      "name": "Laddu",
+      "category": "sweets",
+      "aliases": ["laddoo", "ladoo", "boondi laddu", "boondi ladoo", "motichoor ladoo", "besan ladoo", "லட்டு", "பூந்தி லட்டு"],
+      "compare": "usda-fndds:2710351",
+      "homemade": {
+        "yield_g": 600,
+        "ingredients": [["besan", 200, "main"], ["sugar", 250, "main"], ["ghee", 90, "ghee"], ["cashew", 20, "other"], ["raisins", 20, "other"], ["cardamom", 1, "other"]],
+        "portions": [["1 laddu", 40], ["1 piece", 40], ["1 large laddu", 60]],
+        "note": "Fried chickpea flour drops in sugar syrup, about 8% water. Assumes 90 g of ghee. 15 laddus."
+      },
+      "restaurant": {
+        "yield_g": 620,
+        "ingredients": [["besan", 200, "main"], ["sugar", 265, "main"], ["ghee", 110, "ghee"], ["cashew", 20, "other"], ["raisins", 20, "other"], ["cardamom", 1, "other"]],
+        "portions": [["1 laddu", 60], ["1 piece", 60], ["1 small laddu", 40]],
+        "note": "More ghee and sugar. 10 large laddus."
+      }
+    },
+    {
+      "slug": "jalebi",
+      "name": "Jalebi",
+      "category": "sweets",
+      "aliases": ["jilebi", "jilapi", "jangiri", "imarti", "ஜிலேபி", "ஜாங்கிரி"],
+      "homemade": {
+        "yield_g": 500,
+        "ingredients": [["maida", 150, "main"], ["urad", 10, "other"], ["curd", 30, "milk"], ["sugar", 200, "main"], ["ghee", 60, "ghee"]],
+        "portions": [["1 jalebi", 30], ["1 piece", 30], ["1 large jalebi", 60], ["2 jalebis", 60]],
+        "note": "White flour batter, fried and soaked. Assumes 60 g of fat and 200 g of sugar taken up."
+      }
+    },
+    {
+      "slug": "gulab-jamun",
+      "name": "Gulab jamun",
+      "category": "sweets",
+      "aliases": ["gulab jamoon", "gulab jaman", "kala jamun", "குலாப் ஜாமுன்"],
+      "homemade": {
+        "yield_g": 480,
+        "ingredients": [["milk_powder", 100, "main"], ["maida", 40, "other"], ["milk", 40, "milk"], ["ghee", 10, "ghee"], ["sunflower_oil", 40, "oil"], ["sugar", 160, "main"], ["cardamom", 1, "other"]],
+        "portions": [["1 gulab jamun", 40], ["1 piece", 40], ["2 gulab jamuns", 80]],
+        "note": "Milk powder dough stands in for khoya. Assumes 40 g of oil and 160 g of sugar taken up; leftover syrup is not counted. 12 pieces."
+      },
+      "restaurant": {
+        "yield_g": 520,
+        "ingredients": [["milk_powder", 100, "main"], ["maida", 40, "other"], ["milk", 40, "milk"], ["ghee", 15, "ghee"], ["sunflower_oil", 50, "oil"], ["sugar", 185, "main"], ["cardamom", 1, "other"]],
+        "portions": [["1 gulab jamun", 52], ["1 piece", 52], ["2 gulab jamuns", 104]],
+        "note": "Larger, with more fat and syrup taken up. 10 pieces."
+      }
+    },
+    {
+      "slug": "payasam",
+      "name": "Payasam",
+      "category": "sweets",
+      "aliases": ["semiya payasam", "vermicelli payasam", "kheer", "seviyan kheer", "vermicelli kheer", "பாயசம்", "சேமியா பாயசம்", "பாயாசம்"],
+      "homemade": {
+        "yield_g": 1000,
+        "ingredients": [["milk", 1000, "main"], ["vermicelli", 80, "main"], ["sugar", 100, "sugar"], ["ghee", 15, "ghee"], ["cashew", 15, "other"], ["raisins", 15, "other"], ["cardamom", 1, "other"]],
+        "portions": [["1 katori", 130], ["1 tumbler", 200], ["1 cup", 220]],
+        "note": "Vermicelli payasam; the milk boils down so the pot ends at the weight of the milk. Dry pasta stands in for vermicelli."
+      }
+    }
+  ]
+}

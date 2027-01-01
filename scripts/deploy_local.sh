@@ -15,11 +15,17 @@ cp "$ROOT_DIR/dist/ADhils-Fitness-arm64.apk" "$ROOT_DIR/dist/app.apk"
 
 ADB="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb"
 if [[ -x "$ADB" ]]; then
-    DEVICES=$("$ADB" devices 2>/dev/null | grep "device$" | awk '{print $1}' || true)
+    DEVICES=$("$ADB" devices 2>/dev/null | awk '$2 == "device" { print $1 }' || true)
     if [[ -n "$DEVICES" ]]; then
         for DEV in $DEVICES; do
             echo "=== 3. Deploying to connected device: $DEV ==="
-            "$ADB" -s "$DEV" install -r "$ROOT_DIR/dist/ADhils-Fitness-arm64.apk"
+            ABI=$("$ADB" -s "$DEV" shell getprop ro.product.cpu.abi | tr -d '\r')
+            case "$ABI" in
+                arm64-v8a) APK="$ROOT_DIR/dist/ADhils-Fitness-arm64.apk" ;;
+                x86_64) APK="$ROOT_DIR/dist/ADhils-Fitness-x86_64.apk" ;;
+                *) echo "Unsupported ABI $ABI on $DEV; skipping install."; continue ;;
+            esac
+            "$ADB" -s "$DEV" install -r "$APK"
             "$ADB" -s "$DEV" shell am start -n com.adhils.fitness/.MainActivity
             echo "Installed and launched on $DEV!"
         done
@@ -28,6 +34,9 @@ if [[ -x "$ADB" ]]; then
     fi
 fi
 
-echo "=== 4. Local Wi-Fi Tablet Download Link ==="
-echo "http://192.168.1.156:8888/"
-echo "Direct APK: http://192.168.1.156:8888/ADhils-Fitness-arm64.apk"
+echo "=== 4. Optional local Wi-Fi APK download ==="
+echo "Start a server separately: python3 -m http.server 8888 --directory dist"
+LAN_IP=$(ipconfig getifaddr en0 2>/dev/null || true)
+if [[ -n "$LAN_IP" ]]; then
+    echo "Direct ARM APK: http://$LAN_IP:8888/ADhils-Fitness-arm64.apk"
+fi

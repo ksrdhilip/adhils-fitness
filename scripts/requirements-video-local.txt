@@ -1,0 +1,9 @@
+torch>=2.6
+diffusers>=0.39,<1
+transformers>=4.48,<5
+accelerate>=1.0
+safetensors>=0.5
+pillow>=11
+imageio>=2.0
+imageio-ffmpeg>=0.6
+huggingface-hub>=0.34,<1

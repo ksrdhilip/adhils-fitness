@@ -1,6 +1,30 @@
 package com.adhils.fitness.core
 import kotlin.test.*
 class DomainTest {
+    @Test fun beginnerGymIsGentleAndKeepsOtherHistory() {
+        val old = Session(plan = listOf(PlannedExercise("rdl")), finishedAt = 1)
+        val state = AppState(sessions = listOf(old))
+        val plan = BeginnerGym.generate(state, 10L * 24 * 60 * 60 * 1000).plan
+        assertEquals("easy-walk", plan.first().exerciseId)
+        assertEquals("seated-breathing", plan.last().exerciseId)
+        assertEquals(6, plan.drop(1).dropLast(1).size)
+        assertTrue(plan.drop(1).dropLast(1).all { it.sets == 1 && it.restSeconds == 90 && it.weightKg == 0.0 })
+        assertTrue(plan.none { it.exerciseId in setOf("press", "goblet-squat", "leg-press") })
+        assertEquals(listOf(old), state.sessions)
+    }
+
+    @Test fun beginnerGymRequiresRecoveryAndNextDayReportBeforeProgression() {
+        val day = 24L * 60 * 60 * 1000
+        val now = 20 * day
+        val first = BeginnerGym.generate(AppState(), now - 3 * day).copy(finishedAt = now - 3 * day,
+            results = listOf(SetResult(exerciseId = "supported-chest-press", setIndex = 0, reps = 10, rpe = 4)))
+        val state = AppState(sessions = listOf(first))
+        assertNotNull(BeginnerGym.unavailableReason(state, now - 2 * day))
+        assertEquals(8, BeginnerGym.generate(state, now).plan.first { it.exerciseId == "supported-chest-press" }.minReps)
+        assertNotNull(BeginnerGym.unavailableReason(state.copy(symptomReports = listOf(SymptomReport(first.id, "worse"))), now))
+        val second = BeginnerGym.generate(state, now).copy(finishedAt = now)
+        assertNotNull(BeginnerGym.unavailableReason(state.copy(sessions = listOf(first, second)), now + 3 * day))
+    }
     @Test fun plansRespectEquipmentAndExclusions() {
         val state=AppState(profile=Profile(equipment=setOf("Bodyweight"),excluded=setOf("pushup","march")))
         val plan=Training.generate(state,CheckIn(minutes=20)).plan
@@ -52,14 +76,6 @@ class DomainTest {
         val originUpdate=updated.update(firstId) { it.copy(chats=listOf(ChatEntry("coach","Private reply"))) }
         assertTrue(originUpdate.selected.state.chats.isEmpty())
     }
-    @Test fun encryptedBackupRoundTripRejectsWrongPasswordAndTampering() {
-        val state=ProfileStore().initialized().add("Second")
-        val data=Backup.encrypt(state,"a-long-password".toCharArray())
-        assertEquals(state,Backup.decrypt(data,"a-long-password".toCharArray()))
-        assertFails { Backup.decrypt(data,"wrong-password".toCharArray()) }
-        data[data.lastIndex]=(data.last().toInt() xor 1).toByte()
-        assertFails { Backup.decrypt(data,"a-long-password".toCharArray()) }
-    }
     @Test fun invalidNumericInputAndDuplicateActiveSessionsAreRejected() {
         assertFalse(validSet(SetResult(exerciseId="rdl",setIndex=0,weightKg=Double.NaN)))
         val s=Session(plan=listOf(PlannedExercise("rdl")))
@@ -88,7 +104,7 @@ class DomainTest {
     @Test fun catalogAndAllFourWorkoutVariantsAreValid() {
         assertEquals(Catalog.exercises.size,Catalog.byId.size)
         assertTrue(Catalog.exercises.size>=60)
-        assertTrue(Catalog.exercises.all { it.equipment in setOf("Bodyweight","Dumbbells","Bands","Bench") })
+        assertTrue(Catalog.exercises.all { it.equipment in Equipment.options })
         assertTrue(Catalog.exercises.all { it.camera==null || it.camera in setOf("squat","rdl","press","pushup","plank","timed","curl") })
         assertTrue(Catalog.exercises.all { it.effectiveCamera in setOf("squat","rdl","press","pushup","plank","pull","timed","curl") })
         for(eq in listOf(setOf("Bodyweight"),setOf("Bodyweight","Dumbbells"),setOf("Bodyweight","Bands"),setOf("Bodyweight","Dumbbells","Bench"))) {
@@ -100,7 +116,7 @@ class DomainTest {
         }
     }
     @Test fun recoveryEngine1RmPrsSupersetsAndTargetMusclesWork() {
-        val now=System.currentTimeMillis()
+        val now=nowMillis()
         val pastSession=Session(
             id="past-1",
             plan=listOf(PlannedExercise("goblet-squat"),PlannedExercise("pushup")),

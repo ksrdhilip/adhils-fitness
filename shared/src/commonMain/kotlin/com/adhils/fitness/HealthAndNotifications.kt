@@ -1,87 +1,28 @@
 package com.adhils.fitness
 
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-
-data class ConnectedWearable(
-    val name: String = PlatformHealth.wearableName,
-    val model: String = PlatformHealth.defaultWearableModel,
-    val liveHeartRateBpm: Int = 138,
-    val caloriesBurnedToday: Int = 420,
-    val stepsToday: Int = 8450,
-    val batteryPct: Int = 88
-)
-
-object HealthWearableManager {
-    val connectedDevice = MutableStateFlow<ConnectedWearable?>(
-        ConnectedWearable(
-            name = PlatformHealth.wearableName,
-            model = PlatformHealth.defaultWearableModel
-        )
-    )
-    val isSyncing = MutableStateFlow(false)
-
-    fun setHealthSyncEnabled(enabled: Boolean) {
-        if (enabled) {
-            connectedDevice.value = ConnectedWearable(
-                name = PlatformHealth.wearableName,
-                model = PlatformHealth.defaultWearableModel
-            )
-        } else {
-            connectedDevice.value = null
-        }
-    }
-
-    fun syncFromHealthConnect(context: Any? = null) {}
-
-    fun syncWorkoutSession(context: Any? = null, session: Any? = null, calories: Int = 0) {
-        PlatformHealth.syncWorkout(session?.toString() ?: "", calories)
-    }
-}
-
-object HealthConnectManager {
-    fun isSamsungHealthInstalled(context: Any? = null): Boolean = false
-    fun createSettingsIntent(context: Any? = null): Any? = null
-}
-
 object WorkoutNotificationManager {
-    fun hasNotificationPermission(context: Any? = null, callback: ((Boolean) -> Unit)? = null): Boolean {
-        PlatformNotification.checkPermission { granted ->
-            callback?.invoke(granted)
-        }
-        return true
+    private val week = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+    /** Days use 1 for Monday to 7 for Sunday. Without chosen weekdays the reminder is daily. */
+    fun reminderDays(profile: com.adhils.fitness.core.Profile): Set<Int> =
+        if (profile.scheduleType == "specific_days" && profile.specificDays.isNotEmpty())
+            profile.specificDays.map { week.indexOf(it) + 1 }.filter { it > 0 }.toSet()
+        else (1..7).toSet()
+
+    /** Makes the device match the saved choice, which also clears reminders that older versions left behind. */
+    fun apply(profile: com.adhils.fitness.core.Profile) {
+        if (profile.onboardingComplete && profile.workoutPreviewEnabled) {
+            val (h, m) = parseTimeString(profile.workoutPreviewTime)
+            PlatformNotification.scheduleReminder(h, m, reminderDays(profile))
+        } else PlatformNotification.cancelReminder()
     }
 
-    fun requestNotificationPermission(callback: ((Boolean) -> Unit)? = null) {
-        PlatformNotification.requestPermission { granted ->
-            callback?.invoke(granted)
-        }
-    }
+    fun applyWindDown(value: com.adhils.fitness.core.WindDown) = PlatformNotification.setWindDown(value.minute.takeIf { value.enabled })
 
-    fun createNotificationChannel(context: Any? = null) {}
+    fun applyFood(value: com.adhils.fitness.core.NutritionSettings) = PlatformNotification.setFoodReminders(value.mealReminders, value.waterReminders)
 
-    fun scheduleWorkoutPreview(context: Any? = null, time: String) {
-        val (h, m) = parseTimeString(time)
-        PlatformNotification.scheduleReminder(h, m, setOf(1, 2, 3, 4, 5, 6, 7))
-    }
-
-    fun sendWorkoutPreviewNotification(
-        context: Any? = null,
-        previewTime: String = "",
-        title: String = "",
-        message: String = ""
-    ) {
-        PlatformNotification.sendTestNotification(
-            title = title.ifEmpty { "TODAY'S WORKOUT IS READY 🏋️" },
-            message = message.ifEmpty { "Push Day: Barbell Bench Press, Shoulder Press & more." }
-        )
-    }
-
-    fun cancelWorkoutPreview(context: Any? = null) {}
-
-    fun openNotificationSettings(context: Any? = null) {
-        PlatformNotification.openNotificationSettings()
-    }
+    fun sendTest(time: String) = PlatformNotification.sendTestNotification(
+        "Reminders are on", "Set for $time. Open ADhils Fitness to review today's suggestion.")
 }
 
 fun parseTimeString(timeStr: String): Pair<Int, Int> {
@@ -93,5 +34,5 @@ fun parseTimeString(timeStr: String): Pair<Int, Int> {
     val minute = parts.getOrNull(1)?.trim()?.take(2)?.toIntOrNull() ?: 0
     if (isPm && hour < 12) hour += 12
     if (isAm && hour == 12) hour = 0
-    return Pair(hour, minute)
+    return Pair(hour.coerceIn(0, 23), minute.coerceIn(0, 59))
 }

@@ -26,3 +26,12 @@ dist/*.apk
 dist/*.ipa
 .cache_exercises/
 .cache_gifs/
+/legacy_media/
+/media_candidates/
+/media_source_frames/user_headshot_reference.jpg
+/.models/
+/.venv_faceswap/
+__pycache__/
+/backend/adhils_fitness.db
+/backend/adhils_fitness.db-*
+/backend/uploads/

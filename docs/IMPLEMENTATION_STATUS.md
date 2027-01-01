@@ -1,5 +1,7 @@
 # Implementation checkpoint — 2026-09-10
 
+> Historical record for versions 0.1.x. For current behaviour see [offline use, sync and privacy](offline-sync-and-privacy.md).
+
 The native Android app and Windows companion are implemented. The initial validation below was performed locally. Source and installable previews are distributed through the private ksrdhilip/adhils-fitness repository and its GitHub Releases page; publication does not deploy the Windows companion or install the mobile app. No paid AI calls have been made.
 
 ## Verified so far

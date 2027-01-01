@@ -41,24 +41,13 @@ object CameraDraft { var value by mutableStateOf<CameraSetDraft?>(null) }
 
     LaunchedEffect(s.id) { while(true) { now=nowMillis();delay(200) } }
     val draft=CameraDraft.value
-    LaunchedEffect(draft) {
-        if(draft!=null && draft.profileId==vm.store.value.selectedId && draft.sessionId==s.id) {
-            val draftEx=Catalog.get(draft.exerciseId)
-            val draftPlan=s.plan.find { it.exerciseId==draft.exerciseId }
-            if(draftPlan!=null) {
-                val nextSetIdx=(0 until draftPlan.sets).firstOrNull { i->s.results.none {it.exerciseId==draftEx.id && it.setIndex==i} } ?: (draftPlan.sets-1).coerceAtLeast(0)
-                if(viewMode=="stacked" && (draft.reps>0 || draft.seconds>0)) {
-                    vm.saveSet(SetResult(
-                        exerciseId=draftEx.id,
-                        setIndex=nextSetIdx,
-                        reps=if(draftEx.timed) 0 else draft.reps,
-                        seconds=if(draftEx.timed) draft.seconds else 0,
-                        weightKg=draftPlan.weightKg,
-                        observations=draft.observations
-                    ))
-                    CameraDraft.value=null
-                }
-            }
+    // The camera only suggests numbers. In the stacked view the user reviews them here; the focus view fills its own form.
+    if(viewMode=="stacked" && draft!=null && draft.profileId==vm.store.value.selectedId && draft.sessionId==s.id) {
+        s.plan.find { it.exerciseId==draft.exerciseId }?.let { draftPlan ->
+            CameraReviewDialog(draft,draftPlan,s,profile,
+                onSave={ vm.saveSet(it);CameraDraft.value=null },
+                onAddSet={ vm.adjustSetCount(draft.exerciseId,1) },
+                onDismiss={ CameraDraft.value=null })
         }
     }
 
@@ -78,8 +67,8 @@ object CameraDraft { var value by mutableStateOf<CameraSetDraft?>(null) }
     // Prominent Fitbod Live Workout Timer Banner (Matching Screenshot 2)
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = Color(0xFF14151C),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF262836)),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -105,7 +94,7 @@ object CameraDraft { var value by mutableStateOf<CameraSetDraft?>(null) }
                         timerStr,
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Black,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 30.sp
                     )
                 }
@@ -114,7 +103,7 @@ object CameraDraft { var value by mutableStateOf<CameraSetDraft?>(null) }
                 Text(
                     "$completedExCount of ${s.plan.size} Completed · Volume: ${weightLabel(sessionVolKg, profile)}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF8E8E93),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -133,27 +122,10 @@ object CameraDraft { var value by mutableStateOf<CameraSetDraft?>(null) }
         }
     }
 
-    // Galaxy Watch & Wearable Live Metrics Banner
-    if (state.profile.healthSyncEnabled) {
-        val wearable = HealthWearableManager.connectedDevice.collectAsState().value
-        if (wearable != null) {
-            PanelCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("⌚")
-                        Column {
-                            SmallLabel("${wearable.name} · LIVE VITALS")
-                            Text("❤️ ${wearable.liveHeartRateBpm} bpm · 🔥 ${wearable.caloriesBurnedToday} kcal", fontWeight = FontWeight.Bold)
-                        }
-                    }
-                    Text("${wearable.batteryPct}% 🔋", style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        }
+    // Only shown when there is a reading from today, with its time, because it isn't live.
+    HealthLog.imported(state.health, HealthMetric.HEART_RATE, calendarDay(now).epochDay)?.let { r ->
+        val minutes = r.end?.let { ((now - it) / 60_000).coerceAtLeast(0) }
+        SmallLabel("Last heart rate: ${describe(r)}" + (minutes?.let { " · $it min ago" } ?: ""))
     }
 
     // PR Celebration Banner
@@ -447,7 +419,7 @@ object CameraDraft { var value by mutableStateOf<CameraSetDraft?>(null) }
                 }
             }
             FilledTonalButton(onClick=onCamera,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)) {
-                Text("🎥 Live Camera & AI Posture Coach (Rep-by-Rep Feedback)")
+                Text("🎥 Camera Coach")
             }
         }
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
@@ -588,24 +560,25 @@ fun InlineRestTimerCard(
                         }
                     }
                 }
-                if (!isFinished) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        OutlinedButton(
-                            onClick = { onAdjust(-5_000) },
-                            modifier = Modifier.heightIn(min = 40.dp),
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                        ) { Text("-5s") }
-                        OutlinedButton(
-                            onClick = { onAdjust(5_000) },
-                            modifier = Modifier.heightIn(min = 40.dp),
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                        ) { Text("+5s") }
-                        TextButton(
-                            onClick = onSkip,
-                            modifier = Modifier.heightIn(min = 40.dp),
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
-                        ) { Text("Skip") }
-                    }
+            }
+            // On their own line, so Skip fits on narrow phones and with large text.
+            if (!isFinished) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(
+                        onClick = { onAdjust(-5_000) },
+                        modifier = Modifier.heightIn(min = 40.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                    ) { Text("-5s") }
+                    OutlinedButton(
+                        onClick = { onAdjust(5_000) },
+                        modifier = Modifier.heightIn(min = 40.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                    ) { Text("+5s") }
+                    TextButton(
+                        onClick = onSkip,
+                        modifier = Modifier.heightIn(min = 40.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) { Text("Skip") }
                 }
             }
 
@@ -701,7 +674,7 @@ fun InlineRestTimerCard(
                     IconButton(onClick={showMenu=true},modifier=Modifier.size(48.dp)) { Text("⋯",fontWeight=FontWeight.Bold) }
                     DropdownMenu(expanded=showMenu,onDismissRequest={showMenu=false}) {
                         DropdownMenuItem(text={Text("📺 Toggle Posture Video")},onClick={showVideo=!showVideo;showMenu=false})
-                        DropdownMenuItem(text={Text("🎥 Live AI Camera Rep Coach")},onClick={showMenu=false;onOpenCamera()})
+                        DropdownMenuItem(text={Text("🎥 Camera Coach")},onClick={showMenu=false;onOpenCamera()})
                         DropdownMenuItem(text={Text("📈 History & 1RM Progression")},onClick={showMenu=false;onOpenTrend()})
                         DropdownMenuItem(text={Text("⏱ Focus & Exercise Timer")},onClick={showMenu=false;onFocusTimer()})
                         if(index<totalCount-1 || plan.supersetGroup!=null) {
@@ -765,7 +738,8 @@ fun InlineRestTimerCard(
                 logged=logged,
                 previous=prevSet,
                 onSave={ res ->
-                    vm.nextExercise(index)
+                    // Correcting a logged set shouldn't move the workout.
+                    if(logged==null) vm.nextExercise(index)
                     vm.saveSet(res)
                 }
             )
@@ -833,8 +807,9 @@ fun InlineRestTimerCard(
     var amountText by remember(logged?.reps,logged?.seconds,plan.maxReps,plan.seconds) { mutableStateOf(defaultAmount) }
     var setType by remember(logged?.setType) { mutableStateOf(logged?.setType ?: if(logged?.warmup==true) "Warm-up" else "Working") }
 
-    val rowBg=if(logged!=null) Color(0xFF16291F) else MaterialTheme.colorScheme.surfaceVariant
+    val rowBg=if(logged!=null) Tones.move.back else MaterialTheme.colorScheme.surfaceVariant
     Surface(shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),color=rowBg,modifier=Modifier.fillMaxWidth()) {
+        Column {
         Row(
             Modifier.fillMaxWidth().padding(horizontal=8.dp,vertical=6.dp),
             verticalAlignment=Alignment.CenterVertically,
@@ -858,9 +833,9 @@ fun InlineRestTimerCard(
                 },
                 shape=androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
                 color=when(setType) {
-                    "Warm-up" -> Color(0xFF3E2E14)
-                    "Drop Set" -> Color(0xFF3B1520)
-                    "AMRAP" -> Color(0xFF1F2937)
+                    "Warm-up" -> Tones.food.back
+                    "Drop Set" -> Tones.sleep.back
+                    "AMRAP" -> Tones.water.back
                     else -> MaterialTheme.colorScheme.surfaceContainer
                 },
                 modifier=Modifier.size(48.dp)
@@ -905,6 +880,8 @@ fun InlineRestTimerCard(
                         weightKg=toKg(wVal!!,profile.unit),
                         warmup=(setType=="Warm-up"),
                         setType=setType,
+                        rpe=logged?.rpe,
+                        notes=logged?.notes ?: "",
                         observations=logged?.observations ?: emptyList()
                     ))
                 }
@@ -939,11 +916,61 @@ fun InlineRestTimerCard(
                 modifier=Modifier.size(48.dp)
             ) {
                 Box(contentAlignment=Alignment.Center) {
-                    Text("✓",fontWeight=FontWeight.Bold,color=if(logged!=null) Dark else androidx.compose.ui.graphics.Color.White)
+                    Text("✓",fontWeight=FontWeight.Bold,color=if(logged!=null) Dark else MaterialTheme.colorScheme.onPrimary)
                 }
             }
         }
+        if(logged!=null) LoggedSetDetails(logged,onSave)
+        }
     }
+}
+
+/** Effort drives progression, so it is asked for right where sets are logged. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable private fun LoggedSetDetails(logged:SetResult,onSave:(SetResult)->Unit) {
+    var choosing by remember(logged.id) { mutableStateOf(false) }
+    var editingNotes by remember(logged.id) { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically) {
+        TextButton(onClick={choosing=!choosing},modifier=Modifier.heightIn(min=48.dp)) {Text(logged.rpe?.let { "Effort $it/10" } ?: "Add effort (1–10)")}
+        TextButton(onClick={editingNotes=true},modifier=Modifier.heightIn(min=48.dp).weight(1f)) {Text(if(logged.notes.isBlank()) "Add note" else "“${logged.notes.take(40)}”",maxLines=1)}
+    }
+    if(choosing) FlowRow(Modifier.padding(horizontal=8.dp),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+        (1..10).forEach { n -> FilterChip(selected=logged.rpe==n,onClick={onSave(logged.copy(rpe=if(logged.rpe==n) null else n));choosing=false},label={Text("$n")}) }
+        SmallLabel("10 is the hardest you could do.")
+    }
+    if(editingNotes) {
+        var text by remember { mutableStateOf(logged.notes) }
+        AlertDialog(onDismissRequest={editingNotes=false},title={Text("Set note")},
+            text={OutlinedTextField(text,{text=it.take(2000)},modifier=Modifier.fillMaxWidth())},
+            confirmButton={TextButton(onClick={onSave(logged.copy(notes=text));editingNotes=false}) {Text("Save")}},
+            dismissButton={TextButton(onClick={editingNotes=false}) {Text("Cancel")}})
+    }
+}
+
+@Composable private fun CameraReviewDialog(draft:CameraSetDraft,plan:PlannedExercise,session:Session,profile:Profile,
+    onSave:(SetResult)->Unit,onAddSet:()->Unit,onDismiss:()->Unit) {
+    val e=Catalog.get(draft.exerciseId)
+    val open=(0 until plan.sets).firstOrNull { i->session.results.none { it.exerciseId==e.id && it.setIndex==i } }
+    var amount by remember(draft) { mutableStateOf((if(e.timed) draft.seconds else draft.reps).toString()) }
+    var weight by remember(draft) { mutableStateOf(decimal(fromKg(plan.weightKg,profile.unit))) }
+    val value=amount.toIntOrNull(); val load=if(e.timed) 0.0 else weight.toDoubleOrNull()?.let { toKg(it,profile.unit) }
+    val valid=value!=null && value in 1..(if(e.timed) 3600 else 100) && load!=null && load.isFinite() && load in 0.0..500.0
+    AlertDialog(onDismissRequest=onDismiss,
+        title={Text(if(open!=null) "Save set ${open+1} of ${e.name}?" else "All ${plan.sets} sets are already logged")},
+        text={
+            Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text(if(open!=null) "The camera count is an estimate. Correct it if needed." else "Add another set to keep this one. Your logged sets won't be replaced.")
+                OutlinedTextField(amount,{amount=it.take(4)},label={Text(if(e.timed) "Seconds" else "Reps")},singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
+                if(!e.timed) OutlinedTextField(weight,{weight=it.take(8)},label={Text(profile.unit+if(e.perHand) " / hand" else " total")},singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal))
+            }
+        },
+        confirmButton={
+            if(open!=null) TextButton(enabled=valid,onClick={
+                onSave(SetResult(exerciseId=e.id,setIndex=open,reps=if(e.timed) 0 else value!!,seconds=if(e.timed) value!! else 0,weightKg=load!!,observations=draft.observations))
+            }) {Text("Save set")}
+            else TextButton(onClick=onAddSet,enabled=plan.sets<8) {Text("Add a set")}
+        },
+        dismissButton={TextButton(onClick=onDismiss) {Text("Discard")}})
 }
 
 @Composable fun ExerciseTrendModal(exerciseId:String,state:AppState,vm:FitnessViewModel,onDismiss:()->Unit) {
@@ -1029,13 +1056,13 @@ fun InlineRestTimerCard(
         val existingIds=state.active?.plan?.map {it.exerciseId}?.toSet() ?: emptySet()
         val options=if(search.isBlank()) {
             val samePattern=Catalog.alternatives(e.id,state.profile).filter {it.id !in existingIds}
-            val others=Catalog.exercises.filter {it.id !in existingIds && it.id !in state.profile.excluded && (it.equipment=="Bodyweight" || it.equipment in state.profile.equipment) && it !in samePattern}
+            val others=Catalog.exercises.filter {it.id !in existingIds && PlanPolicy.allows(it,state.profile) && it !in samePattern}
             (samePattern + others).take(20)
         } else {
             Catalog.exercises.filter {it.id !in existingIds && it.id !in state.profile.excluded && (it.name.contains(search,true) || it.muscles.contains(search,true) || it.pattern.contains(search,true))}.take(25)
         }
         if(options.isEmpty()) Text("No matching exercises.")
-        options.forEach {alt->OutlinedButton(onClick={onReplace(alt.id,rememberChoice)},modifier=Modifier.fillMaxWidth()) {Text("${alt.name} (${alt.pattern})")}}
+        options.forEach {alt->OutlinedButton(onClick={onReplace(alt.id,rememberChoice)},modifier=Modifier.fillMaxWidth()) {Text("${alt.name} (${alt.pattern})"+if(Equipment.has(alt,state.profile.equipment)) "" else " · needs ${alt.equipment.lowercase()}")}}
     }},confirmButton={TextButton(onClick=onDismiss) {Text("Cancel")}})
 }
 @Composable fun AddExerciseDialog(state:AppState,onAdd:(String)->Unit,onDismiss:()->Unit) {
@@ -1045,10 +1072,10 @@ fun InlineRestTimerCard(
         val existingIds=state.active?.plan?.map {it.exerciseId}?.toSet() ?: emptySet()
         val options=Catalog.exercises.filter {
             it.id !in existingIds && it.id !in state.profile.excluded &&
-                (search.isNotBlank() || it.equipment=="Bodyweight" || it.equipment in state.profile.equipment) &&
+                (search.isNotBlank() || Equipment.has(it,state.profile.equipment)) &&
                 (search.isBlank() || it.name.contains(search,true) || it.muscles.contains(search,true) || it.pattern.contains(search,true))
         }.take(30)
         if(options.isEmpty()) Text("No matching exercises available.")
-        options.forEach {ex->OutlinedButton(onClick={onAdd(ex.id)},modifier=Modifier.fillMaxWidth()) {Text("${ex.name} · ${ex.muscles}")}}
+        options.forEach {ex->OutlinedButton(onClick={onAdd(ex.id)},modifier=Modifier.fillMaxWidth()) {Text("${ex.name} · ${ex.muscles}"+if(Equipment.has(ex,state.profile.equipment)) "" else " · needs ${ex.equipment.lowercase()}")}}
     }},confirmButton={TextButton(onClick=onDismiss) {Text("Cancel")}})
 }

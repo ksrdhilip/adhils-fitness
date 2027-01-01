@@ -8,6 +8,25 @@ object Catalog {
             "Choose a comfortable range. Stop the set if you feel pain."),
             "Breathe steadily; exhale through the effort.", camera, view, timed, perHand)
     val exercises = listOf(
+        // Gentle gym plan: no demonstration media is assumed for these exact variations.
+        ex("easy-walk", "Easy level walk", "Warm-up", "Bodyweight", "Whole body",
+            "Walk on level ground or a treadmill at an easy pace. Hold a rail only for balance if needed.",
+            "Stay at an easy conversational effort. Stop if knee or neck symptoms increase.", timed = true),
+        ex("supported-chest-press", "Supported chest press", "Push", "Machines", "Chest · Triceps",
+            "Use a seated chest press with back and head supported. Set the seat so handles are comfortable at chest height. Choose the lowest comfortable resistance.",
+            "Press smoothly without locking elbows or pushing your head forward. Return slowly within a pain-free range."),
+        ex("seated-hammer-curl", "Seated hammer curl", "Pull", "Dumbbells", "Biceps · Forearms",
+            "Sit with back supported, feet flat, and the lightest comfortable dumbbells at your sides, palms facing inward.",
+            "Keep neck relaxed and elbows near your sides. Curl slowly and lower with control.", perHand = true),
+        ex("high-bench-sit-to-stand", "High-bench sit-to-stand", "Squat", "Bodyweight", "Quads · Glutes",
+            "Only do this if your physical therapist has approved it. Use a stable high bench and a nearby hand support. Keep the bend shallow and comfortable.",
+            "Stand using hands as needed, then sit back slowly. Stop before knee pain or swelling increases."),
+        ex("supported-calf-raise", "Supported calf raise", "Accessory", "Bodyweight", "Calves",
+            "Stand beside a fixed support with feet flat and knees relaxed.",
+            "Rise gently onto your toes, pause, and lower slowly. Hold the support throughout."),
+        ex("seated-breathing", "Seated easy breathing", "Mobility", "Bodyweight", "Whole body",
+            "Sit with your back supported and neck neutral.",
+            "Breathe comfortably and let your effort return to normal. Avoid forced neck stretches.", timed = true),
         // Squat pattern
         ex("goblet-squat", "Goblet squat", "Squat", "Dumbbells", "Quads · Glutes",
             "Hold one dumbbell close to your chest. Stand with feet comfortably apart.",
@@ -227,9 +246,10 @@ object Catalog {
             "Breathe deeply into your back and ribs while relaxing your shoulders.", camera = "timed", view = "Side", timed = true)
     )
     val byId = exercises.associateBy { it.id }
-    fun get(id: String): Exercise = requireNotNull(byId[id]) { "Unknown exercise: $id" }
+    /** Falls back to a placeholder so old history still opens if an exercise leaves the catalog. */
+    fun get(id: String): Exercise = byId[id] ?: Exercise(id, id.replace('-', ' ').replaceFirstChar { it.uppercase() } + " (retired)",
+        "Other", "Bodyweight", "Unknown", listOf("This exercise is no longer in the catalog. Your logged sets are kept."), "")
     fun alternatives(id: String, profile: Profile) = exercises.filter {
-        it.id != id && it.pattern == get(id).pattern && it.id !in profile.excluded &&
-        (it.equipment == "Bodyweight" || it.equipment in profile.equipment)
+        it.id != id && it.pattern == get(id).pattern && PlanPolicy.allows(it, profile)
     }
 }

@@ -34,12 +34,13 @@ import com.adhils.fitness.core.*
     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         listOf(
             "Home Gym" to setOf("Bodyweight","Dumbbells","Bands"),
-            "Commercial Gym" to setOf("Bodyweight","Dumbbells","Bands","Bench"),
+            // Gyms differ, so start from bodyweight and let the user tick what theirs has.
+            "Commercial Gym" to setOf("Bodyweight"),
             "Bodyweight / Travel" to setOf("Bodyweight")
         ).forEach { (preset,eq) ->
             FilterChip(
                 selected=p.gymPreset==preset,
-                onClick={p=p.copy(gymPreset=preset,equipment=eq)},
+                onClick={if(preset!=p.gymPreset) p=p.copy(gymPreset=preset,equipment=p.savedEquipment[preset] ?: eq,savedEquipment=p.savedEquipment+(p.gymPreset to p.equipment))},
                 label={Text(preset)},
                 modifier=Modifier.heightIn(min=48.dp)
             )
@@ -50,7 +51,8 @@ import com.adhils.fitness.core.*
         listOf(
             Triple("Free Weights","Dumbbells","Adjustable or fixed dumbbells (goblet squats, presses, rows, curls)"),
             Triple("Benches & Racks","Bench","Flat or incline workout bench (bench press, hip thrusts, split squats, step-ups)"),
-            Triple("Bands & Cables","Bands","Loop or handle resistance bands (band rows, face pulls, band RDLs, pressdowns)"),
+            Triple("Bands","Bands","Loop or handle resistance bands (band rows, face pulls, band RDLs, pressdowns)"),
+            Triple("Machines","Machines","Selectorized machines such as a supported chest press"),
             Triple("Bodyweight","Bodyweight","Calisthenics & floor movements (push-ups, planks, lunges, bridges)")
         ).forEach { (category,eqKey,desc) ->
             val checked=eqKey in p.equipment
@@ -88,7 +90,7 @@ import com.adhils.fitness.core.*
         }
     }
     OutlinedTextField(value=p.restrictions,onValueChange={p=p.copy(restrictions=it.take(1000))},label={Text("Limitations or preferences (optional)")},modifier=Modifier.fillMaxWidth())
-    Text("Use the exclusions below to prevent exercises from appearing. Notes are shared with your selected AI provider when you ask for coaching; they are not a medical assessment.")
+    Text("Use the exclusions below to prevent exercises from appearing. Notes are a reminder for you. They are not applied to workouts automatically and are not sent to the AI coach.")
     var exclusions by remember { mutableStateOf(false) }
     TextButton(onClick={exclusions=!exclusions}) {Text("Exercise exclusions (${p.excluded.size})")}
     if(exclusions) Catalog.exercises.forEach { e -> Row(Modifier.fillMaxWidth()) {
@@ -97,7 +99,8 @@ import com.adhils.fitness.core.*
     } }
     PrimaryButton("Save profile",p.name.isNotBlank()) {onSave(p)}
 }
-@Composable fun ProfilePicker(store:ProfileStore,onSelect:(String)->Unit,onAdd:(String)->Unit,onDismiss:()->Unit) {
+@Composable fun ProfilePicker(store:ProfileStore,onSelect:(String)->Unit,onAdd:(String)->Unit,onRemove:(String)->Unit,onDismiss:()->Unit) {
+    var remove by remember { mutableStateOf<ProfileRecord?>(null) }
     var name by remember { mutableStateOf("") }
     AlertDialog(onDismissRequest=onDismiss,title={Text("Switch profile")},text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -107,7 +110,11 @@ import com.adhils.fitness.core.*
             HorizontalDivider()
             OutlinedTextField(value=name,onValueChange={name=it.take(80)},label={Text("New profile name")},singleLine=true)
             Button(onClick={onAdd(name)},enabled=name.isNotBlank() && store.profiles.size<20) {Text("Add profile")}
+            if(store.profiles.size>1) TextButton(onClick={remove=store.selected}) {Text("Remove ${store.selected.state.profile.name.ifBlank{"this profile"}}",color=MaterialTheme.colorScheme.error)}
             SmallLabel("Each profile keeps its own active workout. Profiles are not password-protected accounts.")
         }
     },confirmButton={TextButton(onClick=onDismiss) {Text("Done")}})
+    remove?.let { r -> AlertDialog(onDismissRequest={remove=null},title={Text("Remove ${r.state.profile.name.ifBlank{"this profile"}}?")},
+        text={Text("This permanently deletes the profile's workouts, diary, meals, photos and waiting photo requests from this phone."+if(r.state.profile.backendUserId!=null) " Its copy on your home server stays. To delete that too, cancel and use “Delete backend copy” in Settings first." else "")},
+        confirmButton={TextButton(onClick={remove=null;onRemove(r.id)}) {Text("Remove profile")}},dismissButton={TextButton(onClick={remove=null}) {Text("Cancel")}}) }
 }

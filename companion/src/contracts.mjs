@@ -7,15 +7,18 @@ const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const short = (x,n) => typeof x === 'string' && x.length>0 && x.length<=n;
 export const digest = text => createHash('sha256').update(text).digest('hex');
 
+// Mirrors Catalog.kt.
 export const CATALOG_IDS = new Set([
-  'goblet-squat','bodyweight-squat','reverse-lunge','dumbbell-split-squat','bulgarian-split-squat','sumo-squat','step-up','band-squat','wall-sit',
-  'rdl','bridge','single-leg-rdl','hip-thrust','single-leg-bridge','dumbbell-swing','band-rdl','good-morning',
-  'press','pushup','floor-press','wall-pushup','bench-press','incline-press','incline-pushup','knee-pushup','pike-pushup','arnold-press','band-press','band-chest-press',
-  'row','curl','band-row','band-pull-apart','bent-over-row','chest-supported-row','renegade-row','hammer-curl','incline-curl','concentration-curl','band-curl','band-face-pull','reverse-fly',
-  'lateral-raise','front-raise','tricep-extension','tricep-kickback','bench-dip','calf-raise','dumbbell-shrug','band-lateral-raise','band-tricep-pushdown',
-  'carry','suitcase-carry','overhead-carry',
-  'plank','dead-bug','side-plank','bird-dog','russian-twist','bicycle-crunch','mountain-climber','hollow-hold','glute-bridge-march',
-  'march','cat-cow','world-greatest-stretch','thoracic-rotation','hip-flexor-stretch','arm-circles'
+  'easy-walk','supported-chest-press','seated-hammer-curl','high-bench-sit-to-stand','supported-calf-raise','seated-breathing','goblet-squat','bodyweight-squat',
+  'reverse-lunge','dumbbell-split-squat','bulgarian-split-squat','sumo-squat','step-up','band-squat','wall-sit','rdl',
+  'bridge','single-leg-rdl','hip-thrust','single-leg-bridge','dumbbell-swing','band-rdl','good-morning','press',
+  'pushup','floor-press','wall-pushup','bench-press','incline-press','incline-pushup','knee-pushup','pike-pushup',
+  'arnold-press','band-press','band-chest-press','row','curl','band-row','band-pull-apart','bent-over-row',
+  'chest-supported-row','hammer-curl','incline-curl','reverse-fly','band-face-pull','band-curl','superman-pull','plank',
+  'bird-dog','dead-bug','side-plank','hollow-hold','mountain-climber','russian-twist','suitcase-hold','pallof-press',
+  'calf-raise','lateral-raise','weighted-calf-raise','front-raise','tricep-extension','tricep-kickback','bench-dip','shrug',
+  'band-pushdown','band-lateral-raise','march','arm-circles','hip-openers','inchworm','cat-cow','thoracic-rotation',
+  'worlds-greatest-stretch','childs-pose'
 ]);
 
 export const replySchema = {

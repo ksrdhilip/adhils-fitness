@@ -584,7 +584,7 @@ fun MuscleRecoveryView(
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF14151C), RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(12.dp))
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
@@ -594,7 +594,7 @@ fun MuscleRecoveryView(
                     "$daysSinceLastWorkout",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 SmallLabel("DAYS SINCE LAST WORKOUT")
             }

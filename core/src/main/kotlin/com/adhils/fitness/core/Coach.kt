@@ -35,8 +35,13 @@ object CoachChanges {
         val weight = existing?.weightKg ?: (state?.let { Training.nextLoad(c.exerciseId, it).weightKg } ?: 0.0)
         return PlannedExercise(
             exerciseId = c.exerciseId, sets = c.sets.coerceIn(1, 10),
-            minReps = minR, maxReps = maxR, weightKg = weight, seconds = sec, restSeconds = rest
+            minReps = minR, maxReps = maxR, weightKg = weight, seconds = sec, restSeconds = rest,
+            supersetGroup = existing?.supersetGroup
         )
+    }
+    private fun requireAllowed(change: PlanChange, state: AppState) {
+        val exercise = Catalog.get(change.exerciseId)
+        require(PlanPolicy.allows(exercise, state.profile)) { "${exercise.name} doesn't match your exclusions or equipment." }
     }
     fun apply(session: Session, proposal: CoachProposal, state: AppState? = null): Session {
         require(session.finishedAt == null && (proposal.sessionId.isNullOrBlank() || session.id == proposal.sessionId) && session.revision == proposal.revision) {
@@ -49,9 +54,10 @@ object CoachChanges {
             require(change.sets in 1..5) { "Sets must be between 1 and 5." }
             val logged = session.results.filter { it.exerciseId == change.exerciseId }.maxOfOrNull { it.setIndex + 1 } ?: 0
             require(change.sets >= logged) { "Completed sets cannot be removed." }
+            if (state != null && session.plan.none { it.exerciseId == change.exerciseId }) requireAllowed(change, state)
         }
-        val hasNewExercises = proposal.changes.any { c -> session.plan.none { it.exerciseId == c.exerciseId } }
-        val newPlan = if (proposal.replacePlan || hasNewExercises || proposal.changes.size >= 2) {
+        // Only an explicit replacement may drop exercises the proposal does not mention.
+        val newPlan = if (proposal.replacePlan) {
             val lockedLogged = session.plan.filter { p ->
                 session.results.any { it.exerciseId == p.exerciseId } && proposal.changes.none { it.exerciseId == p.exerciseId }
             }
@@ -62,12 +68,15 @@ object CoachChanges {
         } else {
             session.plan.map { p ->
                 proposal.changes.find { it.exerciseId == p.exerciseId }?.let { c -> toPlanned(c, p, state) } ?: p
-            }
+            } + proposal.changes.filter { c -> session.plan.none { it.exerciseId == c.exerciseId } }.map { toPlanned(it, null, state) }
         }
+        require(newPlan.size <= 30) { "A workout can have at most 30 exercises." }
         require(newPlan.isNotEmpty())
         return session.copy(
             title = proposal.title?.takeIf { it.isNotBlank() }?.take(80) ?: session.title,
             plan = newPlan,
+            programId = if (proposal.replacePlan) null else session.programId,
+            light = session.light && !proposal.replacePlan,
             currentExercise = session.currentExercise.coerceIn(newPlan.indices),
             revision = session.revision + 1
         )
@@ -83,6 +92,7 @@ object CoachChanges {
             proposal.changes.forEach { change ->
                 require(Catalog.byId.containsKey(change.exerciseId)) { "Unknown workout exercise: ${change.exerciseId}" }
                 require(change.sets in 1..5) { "Sets must be between 1 and 5." }
+                requireAllowed(change, state)
             }
             val plan = proposal.changes.map { c -> toPlanned(c, null, state) }
             val created = Session(

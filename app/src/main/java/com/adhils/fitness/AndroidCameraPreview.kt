@@ -36,7 +36,7 @@ fun AndroidCameraPreview(
     modifier: Modifier,
     isFrontCamera: Boolean,
     onPermissionGranted: (Boolean) -> Unit,
-    onPoseDetected: (List<Joint>) -> Unit
+    onPoseDetected: (List<Joint>, Float) -> Unit
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -141,6 +141,7 @@ fun AndroidCameraPreview(
                             }
 
                             val orientedBmp = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, matrix, true)
+                            val ratio = orientedBmp.width.toFloat() / orientedBmp.height
                             val mpImage = BitmapImageBuilder(orientedBmp).build()
                             val result = detector?.detectForVideo(mpImage, now)
 
@@ -150,11 +151,11 @@ fun AndroidCameraPreview(
                                     Joint(lm.x(), lm.y(), lm.visibility().orElse(0.85f))
                                 }
                                 mainExecutor.execute {
-                                    if (!disposed.get()) onPoseDetected(joints)
+                                    if (!disposed.get()) onPoseDetected(joints, ratio)
                                 }
                             } else {
                                 mainExecutor.execute {
-                                    if (!disposed.get()) onPoseDetected(emptyList())
+                                    if (!disposed.get()) onPoseDetected(emptyList(), ratio)
                                 }
                             }
                         }
