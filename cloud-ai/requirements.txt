@@ -1,0 +1,9 @@
+# Direct dependencies, pinned. requirements.lock pins everything they need; the image installs from the lock file.
+fastapi==0.170.9
+google-cloud-firestore==2.34.3
+google-genai==3.12.0
+pillow==13.0.0
+pydantic==2.14.4
+python-multipart==0.0.37
+tzdata==2026.6
+uvicorn==0.58.0
