@@ -1,0 +1,4417 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "ADhils Fitness Cloud AI",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "The process is running. Never touches Google.",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   }
+  },
+  "/ready": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Configuration and the budget store work. Never calls Gemini.",
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/v1/food/estimate": {
+   "post": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Estimate one food photo",
+    "operationId": "food_estimate_api_v1_food_estimate_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "properties": {
+         "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+         },
+         "consent_external_ai": {
+          "type": "string",
+          "enum": [
+           "true"
+          ]
+         },
+         "photo": {
+          "type": "string",
+          "format": "binary"
+         },
+         "hints": {
+          "type": "string",
+          "description": "JSON list of at most 10 dish names"
+         },
+         "complex_meal": {
+          "type": "string",
+          "enum": [
+           "true",
+           "false"
+          ]
+         },
+         "user_initiated": {
+          "type": "string",
+          "enum": [
+           "true",
+           "false"
+          ]
+         }
+        },
+        "type": "object",
+        "required": [
+         "request_id",
+         "consent_external_ai",
+         "photo"
+        ]
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FoodAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/status": {
+   "get": {
+    "tags": [
+     "coach"
+    ],
+    "summary": "What works right now. Never calls Gemini.",
+    "operationId": "status_api_v1_ai_status_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StatusAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/chat": {
+   "post": {
+    "tags": [
+     "coach"
+    ],
+    "summary": "Chat",
+    "operationId": "chat_api_v1_ai_chat_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChatRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChatAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/generate-workout": {
+   "post": {
+    "tags": [
+     "workout"
+    ],
+    "summary": "Generate Workout",
+    "operationId": "generate_workout_api_v1_ai_generate_workout_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkoutRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkoutAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/adjust-workout": {
+   "post": {
+    "tags": [
+     "workout"
+    ],
+    "summary": "Adjust Workout",
+    "operationId": "adjust_workout_api_v1_ai_adjust_workout_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdjustRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdjustAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/nutrition-suggestion": {
+   "post": {
+    "tags": [
+     "nutrition"
+    ],
+    "summary": "Nutrition Suggestion",
+    "operationId": "nutrition_suggestion_api_v1_ai_nutrition_suggestion_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NutritionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NutritionAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/progress-analysis": {
+   "post": {
+    "tags": [
+     "progress"
+    ],
+    "summary": "Progress Analysis",
+    "operationId": "progress_analysis_api_v1_ai_progress_analysis_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProgressRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProgressAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/usage": {
+   "get": {
+    "tags": [
+     "usage"
+    ],
+    "summary": "Token counts and estimated cost this month, by feature and model",
+    "operationId": "usage_api_v1_ai_usage_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/budget": {
+   "get": {
+    "tags": [
+     "usage"
+    ],
+    "summary": "The shared monthly budget",
+    "operationId": "budget_api_v1_ai_budget_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/status": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Status",
+    "operationId": "status_v1_status_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/food/analyze": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Food",
+    "operationId": "food_v1_food_analyze_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "properties": {
+         "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+         },
+         "consent_external_ai": {
+          "type": "string",
+          "enum": [
+           "true"
+          ]
+         },
+         "photo": {
+          "type": "string",
+          "format": "binary"
+         },
+         "hints": {
+          "type": "string",
+          "description": "JSON list of at most 10 dish names"
+         },
+         "complex_meal": {
+          "type": "string",
+          "enum": [
+           "true",
+           "false"
+          ]
+         },
+         "user_initiated": {
+          "type": "string",
+          "enum": [
+           "true",
+           "false"
+          ]
+         }
+        },
+        "type": "object",
+        "required": [
+         "request_id",
+         "consent_external_ai",
+         "photo"
+        ]
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/label/read": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Label",
+    "operationId": "label_v1_label_read_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "properties": {
+         "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+         },
+         "consent_external_ai": {
+          "type": "string",
+          "enum": [
+           "true"
+          ]
+         },
+         "photo": {
+          "type": "string",
+          "format": "binary"
+         }
+        },
+        "type": "object",
+        "required": [
+         "request_id",
+         "consent_external_ai",
+         "photo"
+        ]
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/checkin/analyze": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Checkin",
+    "operationId": "checkin_v1_checkin_analyze_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "properties": {
+         "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+         },
+         "consent_external_ai": {
+          "type": "string",
+          "enum": [
+           "true"
+          ]
+         },
+         "front_photo": {
+          "type": "string",
+          "format": "binary"
+         },
+         "side_photo": {
+          "type": "string",
+          "format": "binary"
+         },
+         "previous_photo": {
+          "type": "string",
+          "format": "binary"
+         },
+         "archetype": {
+          "type": "string"
+         }
+        },
+        "type": "object",
+        "required": [
+         "request_id",
+         "consent_external_ai",
+         "front_photo"
+        ]
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/coach/chat": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Chat",
+    "operationId": "chat_v1_coach_chat_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChatRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/coach/workout": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Workout",
+    "operationId": "workout_v1_coach_workout_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkoutRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/nutrition/suggest": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Nutrition",
+    "operationId": "nutrition_v1_nutrition_suggest_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NutritionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/barcode/lookup": {
+   "post": {
+    "tags": [
+     "app compatibility"
+    ],
+    "summary": "Not offered here: it needs a food database, not AI",
+    "operationId": "barcode_v1_barcode_lookup_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BarcodeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Unsupported Media Type",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Gateway Timeout",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Activity": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "minutes": {
+      "type": "integer",
+      "title": "Minutes"
+     },
+     "intensity": {
+      "type": "string",
+      "enum": [
+       "easy",
+       "moderate"
+      ],
+      "title": "Intensity"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "minutes",
+     "intensity"
+    ],
+    "title": "Activity"
+   },
+   "AdjustAnswer": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BudgetState"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "archetype_focus": {
+      "type": "string",
+      "title": "Archetype Focus"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "plan": {
+      "items": {
+       "$ref": "#/components/schemas/PlannedItem"
+      },
+      "type": "array",
+      "title": "Plan"
+     },
+     "activities": {
+      "items": {
+       "$ref": "#/components/schemas/Activity"
+      },
+      "type": "array",
+      "title": "Activities"
+     },
+     "estimated_minutes": {
+      "type": "integer",
+      "title": "Estimated Minutes"
+     },
+     "source": {
+      "type": "string",
+      "const": "gemini",
+      "title": "Source"
+     },
+     "added": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Added"
+     },
+     "removed": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Removed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "model",
+     "title",
+     "archetype_focus",
+     "explanation",
+     "plan",
+     "activities",
+     "estimated_minutes",
+     "source",
+     "added",
+     "removed"
+    ],
+    "title": "AdjustAnswer"
+   },
+   "AdjustRequest": {
+    "properties": {
+     "consent_external_ai": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Consent External Ai",
+      "description": "True only when the user currently allows external AI. Required on /api/v1."
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,80}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Request Id",
+      "description": "Repeat the same ID when retrying, so one request isn't paid for twice."
+     },
+     "user_initiated": {
+      "type": "boolean",
+      "title": "User Initiated",
+      "description": "False for automatic requests. They stop first when the budget runs low.",
+      "default": true
+     },
+     "archetype": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 0,
+      "title": "Archetype",
+      "default": "Athletic Lean"
+     },
+     "equipment": {
+      "items": {
+       "type": "string",
+       "maxLength": 60,
+       "minLength": 0
+      },
+      "type": "array",
+      "maxItems": 20,
+      "title": "Equipment",
+      "description": "Only what is really available. Nothing is assumed about a gym."
+     },
+     "excluded": {
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,80}$"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Excluded"
+     },
+     "allowed_exercise_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "type": "array",
+        "maxItems": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Allowed Exercise Ids",
+      "description": "The app's own catalog after its own checks. Use it when the app is newer than this service."
+     },
+     "restrictions": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 0,
+      "title": "Restrictions",
+      "default": ""
+     },
+     "duration_minutes": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 180.0,
+        "minimum": 5.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Minutes"
+     },
+     "recovery": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Recovery"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "plan": {
+      "items": {
+       "$ref": "#/components/schemas/PlanItem"
+      },
+      "type": "array",
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Plan"
+     },
+     "change": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Change"
+     }
+    },
+    "type": "object",
+    "required": [
+     "plan",
+     "change"
+    ],
+    "title": "AdjustRequest"
+   },
+   "BarcodeRequest": {
+    "properties": {
+     "gtin": {
+      "type": "string",
+      "pattern": "^\\d{8,14}$",
+      "title": "Gtin"
+     }
+    },
+    "type": "object",
+    "required": [
+     "gtin"
+    ],
+    "title": "BarcodeRequest"
+   },
+   "BudgetState": {
+    "properties": {
+     "level": {
+      "type": "string",
+      "enum": [
+       "normal",
+       "warning",
+       "saving",
+       "exhausted"
+      ],
+      "title": "Level"
+     },
+     "percent_used": {
+      "type": "integer",
+      "title": "Percent Used"
+     },
+     "resets_at": {
+      "type": "string",
+      "title": "Resets At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "level",
+     "percent_used",
+     "resets_at"
+    ],
+    "title": "BudgetState"
+   },
+   "ChatAnswer": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BudgetState"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "reply": {
+      "type": "string",
+      "title": "Reply"
+     },
+     "source": {
+      "type": "string",
+      "const": "gemini",
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "model",
+     "reply",
+     "source"
+    ],
+    "title": "ChatAnswer"
+   },
+   "ChatRequest": {
+    "properties": {
+     "consent_external_ai": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Consent External Ai",
+      "description": "True only when the user currently allows external AI. Required on /api/v1."
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,80}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Request Id",
+      "description": "Repeat the same ID when retrying, so one request isn't paid for twice."
+     },
+     "user_initiated": {
+      "type": "boolean",
+      "title": "User Initiated",
+      "description": "False for automatic requests. They stop first when the budget runs low.",
+      "default": true
+     },
+     "message": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Message"
+     },
+     "history": {
+      "items": {
+       "$ref": "#/components/schemas/Message"
+      },
+      "type": "array",
+      "maxItems": 40,
+      "title": "History",
+      "description": "Only the last 6 are used."
+     },
+     "goal_archetype": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 0,
+      "title": "Goal Archetype",
+      "default": ""
+     },
+     "equipment": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0,
+      "title": "Equipment",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "message"
+    ],
+    "title": "ChatRequest"
+   },
+   "ErrorAnswer": {
+    "properties": {
+     "error": {
+      "$ref": "#/components/schemas/ErrorBody"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "required": [
+     "error",
+     "detail"
+    ],
+    "title": "ErrorAnswer"
+   },
+   "ErrorBody": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "retryable": {
+      "type": "boolean",
+      "title": "Retryable"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Request Id"
+     },
+     "retry_after_seconds": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retry After Seconds"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "code",
+     "message",
+     "retryable"
+    ],
+    "title": "ErrorBody"
+   },
+   "FoodAnswer": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BudgetState"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "estimated",
+       "no_food",
+       "unclear",
+       "no_estimate"
+      ],
+      "title": "Status"
+     },
+     "code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Code"
+     },
+     "v": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "V"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "portion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Portion"
+     },
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kcal"
+     },
+     "kcal_low": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kcal Low"
+     },
+     "kcal_high": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kcal High"
+     },
+     "protein_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Protein G"
+     },
+     "carbs_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Carbs G"
+     },
+     "fat_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fat G"
+     },
+     "fiber_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fiber G"
+     },
+     "sugar_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sugar G"
+     },
+     "sodium_mg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sodium Mg"
+     },
+     "items": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/FoodItem"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Items"
+     },
+     "data_source": {
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ai_estimate"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data Source"
+     },
+     "verified": {
+      "anyOf": [
+       {
+        "type": "boolean",
+        "const": false
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verified"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "model",
+     "status"
+    ],
+    "title": "FoodAnswer",
+    "description": "Only `status` \"estimated\" has values. The others carry `code`: NO_FOOD_DETECTED or NO_RELIABLE_ESTIMATE."
+   },
+   "FoodItem": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "portion": {
+      "type": "string",
+      "title": "Portion"
+     },
+     "kcal": {
+      "type": "integer",
+      "title": "Kcal"
+     },
+     "kcal_low": {
+      "type": "integer",
+      "title": "Kcal Low"
+     },
+     "kcal_high": {
+      "type": "integer",
+      "title": "Kcal High"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quantity"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "grams": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grams"
+     },
+     "grams_low": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grams Low"
+     },
+     "grams_high": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grams High"
+     },
+     "preparation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preparation"
+     },
+     "matches": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Matches"
+     },
+     "portion_uncertainty": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Portion Uncertainty"
+     },
+     "ingredient_uncertainty": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ingredient Uncertainty"
+     },
+     "protein_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Protein G"
+     },
+     "carbs_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Carbs G"
+     },
+     "fat_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fat G"
+     },
+     "fiber_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fiber G"
+     },
+     "sugar_g": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sugar G"
+     },
+     "sodium_mg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sodium Mg"
+     },
+     "nutrients_dropped": {
+      "type": "boolean",
+      "title": "Nutrients Dropped"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "portion",
+     "kcal",
+     "kcal_low",
+     "kcal_high",
+     "matches",
+     "nutrients_dropped"
+    ],
+    "title": "FoodItem"
+   },
+   "Idea": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "why": {
+      "type": "string",
+      "title": "Why"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/IdeaItem"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "why",
+     "items"
+    ],
+    "title": "Idea"
+   },
+   "IdeaItem": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "grams": {
+      "type": "number",
+      "title": "Grams"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "grams"
+    ],
+    "title": "IdeaItem"
+   },
+   "Message": {
+    "properties": {
+     "role": {
+      "type": "string",
+      "enum": [
+       "you",
+       "user",
+       "coach",
+       "model",
+       "assistant"
+      ],
+      "title": "Role"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 4000,
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "role",
+     "text"
+    ],
+    "title": "Message"
+   },
+   "NutritionAnswer": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BudgetState"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "status": {
+      "type": "string",
+      "const": "ok",
+      "title": "Status"
+     },
+     "suggestions": {
+      "items": {
+       "$ref": "#/components/schemas/Idea"
+      },
+      "type": "array",
+      "title": "Suggestions"
+     },
+     "avoid_checked": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Avoid Checked"
+     },
+     "source": {
+      "type": "string",
+      "const": "gemini",
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "model",
+     "status",
+     "suggestions",
+     "avoid_checked",
+     "source"
+    ],
+    "title": "NutritionAnswer"
+   },
+   "NutritionRequest": {
+    "properties": {
+     "consent_external_ai": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Consent External Ai",
+      "description": "True only when the user currently allows external AI. Required on /api/v1."
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,80}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Request Id",
+      "description": "Repeat the same ID when retrying, so one request isn't paid for twice."
+     },
+     "user_initiated": {
+      "type": "boolean",
+      "title": "User Initiated",
+      "description": "False for automatic requests. They stop first when the budget runs low.",
+      "default": true
+     },
+     "remaining": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Remaining"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "foods": {
+      "items": {
+       "type": "string",
+       "maxLength": 60,
+       "minLength": 0
+      },
+      "type": "array",
+      "maxItems": 20,
+      "title": "Foods"
+     },
+     "avoid": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 0,
+      "title": "Avoid",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "title": "NutritionRequest"
+   },
+   "PlanItem": {
+    "properties": {
+     "exerciseId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$",
+      "title": "Exerciseid"
+     },
+     "targetSets": {
+      "type": "integer",
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Targetsets",
+      "default": 3
+     },
+     "targetReps": {
+      "type": "string",
+      "maxLength": 20,
+      "minLength": 0,
+      "title": "Targetreps",
+      "default": "8-12"
+     },
+     "targetSeconds": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3600.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Targetseconds"
+     },
+     "restSeconds": {
+      "type": "integer",
+      "maximum": 600.0,
+      "minimum": 0.0,
+      "title": "Restseconds",
+      "default": 60
+     }
+    },
+    "type": "object",
+    "required": [
+     "exerciseId"
+    ],
+    "title": "PlanItem"
+   },
+   "PlannedItem": {
+    "properties": {
+     "exerciseId": {
+      "type": "string",
+      "title": "Exerciseid"
+     },
+     "targetSets": {
+      "type": "integer",
+      "title": "Targetsets"
+     },
+     "targetReps": {
+      "type": "string",
+      "title": "Targetreps"
+     },
+     "targetSeconds": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Targetseconds"
+     },
+     "restSeconds": {
+      "type": "integer",
+      "title": "Restseconds"
+     },
+     "coachingCue": {
+      "type": "string",
+      "title": "Coachingcue"
+     }
+    },
+    "type": "object",
+    "required": [
+     "exerciseId",
+     "targetSets",
+     "targetReps",
+     "targetSeconds",
+     "restSeconds",
+     "coachingCue"
+    ],
+    "title": "PlannedItem"
+   },
+   "ProgressAnswer": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BudgetState"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "status": {
+      "type": "string",
+      "const": "ok",
+      "title": "Status"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "wins": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Wins"
+     },
+     "focus": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Focus"
+     },
+     "next_steps": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Next Steps"
+     },
+     "source": {
+      "type": "string",
+      "const": "gemini",
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "model",
+     "status",
+     "summary",
+     "wins",
+     "focus",
+     "next_steps",
+     "source"
+    ],
+    "title": "ProgressAnswer"
+   },
+   "ProgressRequest": {
+    "properties": {
+     "consent_external_ai": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Consent External Ai",
+      "description": "True only when the user currently allows external AI. Required on /api/v1."
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,80}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Request Id",
+      "description": "Repeat the same ID when retrying, so one request isn't paid for twice."
+     },
+     "user_initiated": {
+      "type": "boolean",
+      "title": "User Initiated",
+      "description": "False for automatic requests. They stop first when the budget runs low.",
+      "default": true
+     },
+     "archetype": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 0,
+      "title": "Archetype",
+      "default": "Athletic Lean"
+     },
+     "week": {
+      "$ref": "#/components/schemas/Week"
+     },
+     "previous_week": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Week"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "week"
+    ],
+    "title": "ProgressRequest"
+   },
+   "Recovery": {
+    "properties": {
+     "sleep_hours": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 24.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sleep Hours"
+     },
+     "readiness": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "low",
+         "normal",
+         "high"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Readiness"
+     },
+     "sore_muscles": {
+      "items": {
+       "type": "string",
+       "maxLength": 40,
+       "minLength": 0
+      },
+      "type": "array",
+      "maxItems": 12,
+      "title": "Sore Muscles"
+     },
+     "days_since_last_workout": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 365.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days Since Last Workout"
+     }
+    },
+    "type": "object",
+    "title": "Recovery"
+   },
+   "Remaining": {
+    "properties": {
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 20000.0,
+        "minimum": -20000.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kcal"
+     },
+     "protein_g": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": -2000.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Protein G"
+     },
+     "carbs_g": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": -2000.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Carbs G"
+     },
+     "fat_g": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": -2000.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fat G"
+     },
+     "fiber_g": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 500.0,
+        "minimum": -500.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fiber G"
+     }
+    },
+    "type": "object",
+    "title": "Remaining"
+   },
+   "StatusAnswer": {
+    "properties": {
+     "service": {
+      "type": "string",
+      "const": "adhils-ai",
+      "title": "Service"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "gemini": {
+      "type": "boolean",
+      "title": "Gemini"
+     },
+     "photos": {
+      "type": "boolean",
+      "title": "Photos"
+     },
+     "remaining_today": {
+      "type": "integer",
+      "title": "Remaining Today"
+     },
+     "budget": {
+      "$ref": "#/components/schemas/BudgetState"
+     }
+    },
+    "type": "object",
+    "required": [
+     "service",
+     "version",
+     "gemini",
+     "photos",
+     "remaining_today",
+     "budget"
+    ],
+    "title": "StatusAnswer"
+   },
+   "Week": {
+    "properties": {
+     "workouts_completed": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 50.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Workouts Completed"
+     },
+     "workouts_planned": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 50.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Workouts Planned"
+     },
+     "active_minutes": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10080.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Active Minutes"
+     },
+     "total_sets": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Sets"
+     },
+     "volume_change_percent": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1000.0,
+        "minimum": -100.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Volume Change Percent"
+     },
+     "weight_change_kg": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 20.0,
+        "minimum": -20.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weight Change Kg"
+     },
+     "average_sleep_hours": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 24.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Sleep Hours"
+     },
+     "average_kcal": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Kcal"
+     },
+     "average_protein_g": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Protein G"
+     },
+     "average_water_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Water Ml"
+     },
+     "average_steps": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 200000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Steps"
+     },
+     "days_logged": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 7.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days Logged"
+     }
+    },
+    "type": "object",
+    "title": "Week",
+    "description": "Totals only. There is no field for names, notes, photos or single entries."
+   },
+   "WorkoutAnswer": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BudgetState"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "archetype_focus": {
+      "type": "string",
+      "title": "Archetype Focus"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "plan": {
+      "items": {
+       "$ref": "#/components/schemas/PlannedItem"
+      },
+      "type": "array",
+      "title": "Plan"
+     },
+     "activities": {
+      "items": {
+       "$ref": "#/components/schemas/Activity"
+      },
+      "type": "array",
+      "title": "Activities"
+     },
+     "estimated_minutes": {
+      "type": "integer",
+      "title": "Estimated Minutes"
+     },
+     "source": {
+      "type": "string",
+      "const": "gemini",
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "model",
+     "title",
+     "archetype_focus",
+     "explanation",
+     "plan",
+     "activities",
+     "estimated_minutes",
+     "source"
+    ],
+    "title": "WorkoutAnswer"
+   },
+   "WorkoutRequest": {
+    "properties": {
+     "consent_external_ai": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Consent External Ai",
+      "description": "True only when the user currently allows external AI. Required on /api/v1."
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,80}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Request Id",
+      "description": "Repeat the same ID when retrying, so one request isn't paid for twice."
+     },
+     "user_initiated": {
+      "type": "boolean",
+      "title": "User Initiated",
+      "description": "False for automatic requests. They stop first when the budget runs low.",
+      "default": true
+     },
+     "archetype": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 0,
+      "title": "Archetype",
+      "default": "Athletic Lean"
+     },
+     "equipment": {
+      "items": {
+       "type": "string",
+       "maxLength": 60,
+       "minLength": 0
+      },
+      "type": "array",
+      "maxItems": 20,
+      "title": "Equipment",
+      "description": "Only what is really available. Nothing is assumed about a gym."
+     },
+     "excluded": {
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,80}$"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Excluded"
+     },
+     "allowed_exercise_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "type": "array",
+        "maxItems": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Allowed Exercise Ids",
+      "description": "The app's own catalog after its own checks. Use it when the app is newer than this service."
+     },
+     "restrictions": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 0,
+      "title": "Restrictions",
+      "default": ""
+     },
+     "duration_minutes": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 180.0,
+        "minimum": 5.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Minutes"
+     },
+     "recovery": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Recovery"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "full",
+       "daily"
+      ],
+      "title": "Mode",
+      "description": "daily is a lighter, cheaper suggestion for today",
+      "default": "full"
+     },
+     "focus": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "strength",
+         "cardio",
+         "recovery",
+         "mobility"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Focus"
+     },
+     "experience": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "beginner",
+         "intermediate",
+         "advanced"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience"
+     },
+     "fresh_muscles": {
+      "items": {
+       "type": "string",
+       "maxLength": 40,
+       "minLength": 0
+      },
+      "type": "array",
+      "maxItems": 12,
+      "title": "Fresh Muscles"
+     }
+    },
+    "type": "object",
+    "title": "WorkoutRequest"
+   }
+  },
+  "securitySchemes": {
+   "device": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "Access token issued for one device"
+   }
+  }
+ },
+ "security": [
+  {
+   "device": []
+  }
+ ]
+}

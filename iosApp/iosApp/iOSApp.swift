@@ -1,5 +1,6 @@
 import SwiftUI
 import UserNotifications
+import shared
 
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(
@@ -30,6 +31,7 @@ struct iOSApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .onOpenURL { _ = PairingLink.shared.open(link: $0.absoluteString) }
         }
     }
 }
