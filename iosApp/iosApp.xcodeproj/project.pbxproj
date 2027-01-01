@@ -13,6 +13,7 @@
 		0C914A0F344F4B57820C16FE /* shared.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7E3E56D9D37F4052BEA5DCCE /* shared.xcframework */; };
 		02D9E1EDD8FF40A6BB088F6C /* shared.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 7E3E56D9D37F4052BEA5DCCE /* shared.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		A0B1C2D3E4F5A6B7C8D9E0F1 /* videos in Resources */ = {isa = PBXBuildFile; fileRef = A0B1C2D3E4F5A6B7C8D9E0F2 /* videos */; };
+		F00DDB00C0DE4A10B0000001 /* nutrition-core.db in Resources */ = {isa = PBXBuildFile; fileRef = F00DDB00C0DE4A10B0000002 /* nutrition-core.db */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -37,6 +38,7 @@
 		4DE4B65C14A84FDF8630851E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7E3E56D9D37F4052BEA5DCCE /* shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = shared.xcframework; path = ../shared/build/XCFrameworks/debug/shared.xcframework; sourceTree = "<group>"; };
 		A0B1C2D3E4F5A6B7C8D9E0F2 /* videos */ = {isa = PBXFileReference; lastKnownFileType = folder; name = videos; path = ../videos; sourceTree = "<group>"; };
+		F00DDB00C0DE4A10B0000002 /* nutrition-core.db */ = {isa = PBXFileReference; lastKnownFileType = file; name = "nutrition-core.db"; path = "../../nutrition-engine/datasets/bundled/nutrition-core.db"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -68,6 +70,7 @@
 				6D391FFD2E544DEFB022FE21 /* Info.plist */,
 				4DE4B65C14A84FDF8630851E /* Assets.xcassets */,
 				A0B1C2D3E4F5A6B7C8D9E0F2 /* videos */,
+				F00DDB00C0DE4A10B0000002 /* nutrition-core.db */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -148,6 +151,7 @@
 			files = (
 				4643519090C643ACAD0CBA00 /* Assets.xcassets in Resources */,
 				A0B1C2D3E4F5A6B7C8D9E0F1 /* videos in Resources */,
+				F00DDB00C0DE4A10B0000001 /* nutrition-core.db in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

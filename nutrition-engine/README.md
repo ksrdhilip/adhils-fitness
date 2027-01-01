@@ -2,7 +2,7 @@
 
 Offline nutrition for ADhils Fitness: food matching, portions, calories and macros, recipes, personal meals and diary totals. Kotlin Multiplatform for Android (as a JVM library) and iOS.
 
-**Status:** complete and tested as a module. Not connected to the app or the cloud service. Accuracy on real photos and measured meals has not been tested.
+**Status:** complete and tested as a module. The app uses its food database and name matching through `shared/.../FoodDatabase.kt`. The app keeps its own diary, saved meals, portions and AI reply reading, so those parts of this module are not used. Accuracy on real photos and measured meals has not been tested.
 
 ## Use
 

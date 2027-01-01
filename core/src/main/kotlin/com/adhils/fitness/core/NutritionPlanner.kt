@@ -96,8 +96,8 @@ object NutritionCoach {
         val own = ideas(s); val used = mutableSetOf<String>()
         val meals = slots.map { (slot, share) ->
             val goal = target * share
-            val starter = starters.getValue(slot).mapNotNull(FoodIndex::byId).mapNotNull { r ->
-                val grams = r.portions.firstOrNull()?.grams ?: return@mapNotNull null
+            val starter = starters.getValue(slot).mapNotNull(FoodIndex::byId).map { FoodIndex.match(listOf(it.name)) ?: it }.mapNotNull { r ->
+                val grams = (r.portions.firstOrNull { "serving" in it.units } ?: r.portions.firstOrNull())?.grams ?: return@mapNotNull null
                 val item = NutritionEngine.fromRecord(r, grams); MealIdea(r.name, "Starter idea · estimated recipe", 1.0, item.nutrients, items = listOf(item))
             }
             fun fit(i: MealIdea): Pair<MealIdea, Double>? {

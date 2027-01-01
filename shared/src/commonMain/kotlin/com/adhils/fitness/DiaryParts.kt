@@ -119,6 +119,7 @@ fun PhotoEntryCard(entry: FoodEntry, state: AppState, vm: FitnessViewModel, onUs
                     if (entry.kcal != null && entry.items.isNotEmpty()) {
                         SmallLabel(entry.items.joinToString(", ") { it.name + (it.grams?.let { g -> " ${decimalPlain(g)} g" } ?: "") })
                         SmallLabel(listOf(Nutrient.PROTEIN, Nutrient.CARBS, Nutrient.FAT).joinToString(" · ") { "${it.label} ${amount(it, entry.nutrients[it]).lowercase()}" })
+                        entry.items.mapNotNull { i -> i.doubt?.takeIf { !i.adjusted }?.let { "${i.name} was calculated as “$it”" } }.ifEmpty { null }?.let { SmallLabel("Please check: " + it.joinToString("; ") + ".") }
                         if (entry.items.any { it.usualPortion != null }) SmallLabel("Your usual portion was used.")
                     }
                     if (entry.kcal != null) DiaryRules.total(state.diary.foodOn(entry.epochDay)).let { t ->

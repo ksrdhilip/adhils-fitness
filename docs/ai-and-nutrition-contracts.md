@@ -69,7 +69,8 @@ The home server has no label, meal idea or product routes; the app treats those 
 
 ## 2. Nutrition data (`nutrition/` → `core/src/main/kotlin/com/adhils/fitness/core/NutritionData.kt`)
 
-Generated Kotlin, so Android and iOS share it without any resource loading. Never edited by hand.
+Generated Kotlin, so Android and iOS share it without any resource loading. Never edited by hand. Since the larger food database was
+added this is the fallback; see [nutrition data](nutrition-data.md).
 
 ```kotlin
 package com.adhils.fitness.core

@@ -21,6 +21,8 @@ android {
     splits {
         abi { isEnable = true; reset(); include("arm64-v8a", "x86_64"); isUniversalApk = false }
     }
+    // One copy of the food database for Android and iOS.
+    sourceSets { getByName("main") { assets.srcDir(rootProject.file("nutrition-engine/datasets/bundled")) } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
     packaging { resources.excludes += setOf("META-INF/AL2.0", "META-INF/LGPL2.1", "META-INF/LICENSE*", "META-INF/NOTICE*") }
 }

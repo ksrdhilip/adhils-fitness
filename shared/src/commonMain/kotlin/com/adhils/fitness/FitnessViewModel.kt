@@ -1005,6 +1005,7 @@ open class FitnessViewModel(
 
     // Last on purpose: launched work starts immediately and needs every property above to exist.
     init {
+        if (background) { FoodIndex.use(::openFoodCatalogue); work.launch(Dispatchers.Default) { FoodIndex.prepare() } }
         open()
         if (background) { work.launch { autoSync() }; work.launch { autoAnalyse() }; network.onConnected { work.launch { reconnected() } } }
     }

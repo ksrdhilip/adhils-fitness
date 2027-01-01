@@ -11,7 +11,7 @@ Download the Samsung APK and checksum from [GitHub Releases](https://github.com/
 - Sets/reps/weight/hold logging, warm-up tagging, notes, previous performance, rest timer, exercise substitutions, workout summaries and saved routines.
 - Daily suggestion with rest days, based on goal, confirmed equipment, exclusions and recovery. It can be changed or skipped before anything starts.
 - Today screen with one-tap water glasses, food photo logging, sleep diary, habits and the day's workout suggestion.
-- Food diary with 1,654 USDA foods and 95 estimated Indian recipes offline, calories and macros, your own targets, trends, saved meals and recipes, barcode and label entry.
+- Food diary with 9,353 USDA foods and 213 estimated recipes offline, in 39 languages, calories and macros, your own targets, trends, saved meals and recipes, barcode and label entry.
 - Activity coach: on-device suggestions from your logged training, with the evidence and dates behind each. Nothing changes without your confirmation.
 - Automatic camera counting for goblet and bodyweight squats, dumbbell Romanian deadlift, shoulder press, push-up, dumbbell and hammer curls, plus timed holds. Other exercises use manual counting. Counts return to an editable form before saving.
 - Exercise instructions, placement illustrations, and optional personal demonstration videos selected on the device.

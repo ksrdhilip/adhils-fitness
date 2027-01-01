@@ -1,8 +1,8 @@
 {
   "comment": "Other names for USDA foods, lower case. All ids in one group are forms of the same food, so they may share these aliases. Dish names belong to the recipes in recipes.json. The build fails when unrelated entries share a name.",
   "groups": [
-    {"ids": ["usda-sr:168878"], "aliases": ["rice", "cooked rice", "cooked white rice", "white rice", "white rice cooked", "arisi sadam", "சோறு", "சாதம்", "வெள்ளை சாதம்"]},
-    {"ids": ["usda-sr:168877"], "aliases": ["raw rice", "uncooked rice", "pacharisi", "arisi", "ponni rice", "sona masoori", "basmati rice", "அரிசி", "பச்சரிசி"]},
+    {"ids": ["usda-sr:168878"], "aliases": ["rice", "cooked rice", "cooked white rice", "white rice", "white rice cooked", "basmati rice", "ponni rice", "sona masoori", "arisi sadam", "சோறு", "சாதம்", "வெள்ளை சாதம்"]},
+    {"ids": ["usda-sr:168877"], "aliases": ["raw rice", "uncooked rice", "pacharisi", "arisi", "அரிசி", "பச்சரிசி"]},
     {"ids": ["usda-sr:169707", "usda-sr:169708"], "aliases": ["parboiled rice", "boiled rice grain", "puzhungal arisi", "idli rice", "புழுங்கல் அரிசி", "இட்லி அரிசி"]},
     {"ids": ["usda-sr:169703"], "aliases": ["brown rice raw", "kaikuthal arisi", "கைக்குத்தல் அரிசி"]},
     {"ids": ["usda-sr:173912"], "aliases": ["puffed rice", "pori", "murmura", "muri", "பொரி"]},

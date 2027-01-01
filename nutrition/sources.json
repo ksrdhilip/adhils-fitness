@@ -1,6 +1,6 @@
 {
-  "version": "2026.12-2",
-  "content_sha256": "5b1ae305cdfc9da7b7da8068a6c0b289c67b93ee399568a89754335ad1dd29b0",
+  "version": "2026.12-3",
+  "content_sha256": "6ca43e0841ccfc2bd1b50f2c6007bc6ecbb978140598f091d7caa8aac7bd28bc",
   "licence": "CC0 1.0 Universal (public domain), as stated on https://fdc.nal.usda.gov/api-guide/",
   "citation": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, 2019. fdc.nal.usda.gov.",
   "files": {

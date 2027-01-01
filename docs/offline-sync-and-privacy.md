@@ -31,7 +31,7 @@ The phone is the primary copy. Everything in the first table reads and writes lo
 |---|---|
 | Daily suggestion, rest days, swaps, "no gym today" | Rules on the phone; no AI |
 | Activity coach | Fixed rules on the phone; no AI |
-| Food search, recipes, saved meals, macros, trends, meal ideas, day plan | 1,654 USDA foods and 95 estimated recipes are in the app |
+| Food search, recipes, saved meals, macros, trends, meal ideas, day plan | 9,353 USDA foods and 213 estimated recipes are in the app |
 | Water, food by hand, sleep diary, habits, wind-down reminder | |
 | Taking and keeping food photos | Calories need your entry or an estimate |
 | Starting, logging, editing and finishing workouts, timers | Saved after every change |

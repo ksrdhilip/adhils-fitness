@@ -1,6 +1,24 @@
 # Offline nutrition data
 
-The app looks up food offline in `core/src/main/kotlin/com/adhils/fitness/core/NutritionData.kt`. That file is generated.
+The app has two sets of food data. Both work offline.
+
+1. **The food database**, `nutrition-engine/datasets/bundled/nutrition-core.db`: 9,353 USDA foods and 213 recipes. It is used first.
+2. **The compiled-in data**, `NutritionData.kt`: 1,654 USDA foods and 95 recipes. It is used when the database can't be opened or has no match,
+   for restaurant versions of recipes, and for diary entries saved before the database was added.
+
+## The food database
+
+- `nutrition-engine/tools/build-catalog.sh` builds it and copies it to `datasets/bundled`. Android and iOS package that one file (10.6 MB).
+- Then set `FOOD_DATABASE_ID` in `shared/.../FoodDatabase.kt` to the start of the file's new SHA-256. A test fails if they differ. Without this, phones keep the old file.
+- On first use the app copies it to private storage that isn't backed up. An app update with a new ID replaces the copy. It holds no personal data.
+- `FoodIndex` in `core` is the only place the app looks up food. `SqlFoodData` in `shared` connects it to the database.
+- A rough match, for example after correcting a spelling, is used only if it agrees with the AI's calories to within about 0.6 to 1.7 times. The entry then asks the user to check it.
+- Raw or dry staples are matched only when the name or preparation says so.
+- Sources and licences: [nutrition-engine/docs/DATA_LICENSING.md](../nutrition-engine/docs/DATA_LICENSING.md).
+
+## The compiled-in data
+
+The rest of this page is about `core/src/main/kotlin/com/adhils/fitness/core/NutritionData.kt`. That file is generated.
 Do not edit it by hand. The line format is in section 2 of `docs/ai-and-nutrition-contracts.md`.
 
 ## Sources and licence
@@ -17,7 +35,7 @@ Suggested citation: U.S. Department of Agriculture, Agricultural Research Servic
 
 `nutrition/sources.json` holds the download addresses, sizes and SHA-256 sums. The downloads are not kept in the project.
 
-Every nutrient number in the app data comes from these two files.
+Every nutrient number in the compiled-in data comes from these two files.
 
 ## Files
 

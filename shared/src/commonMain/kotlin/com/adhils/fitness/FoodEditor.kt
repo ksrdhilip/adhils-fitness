@@ -18,6 +18,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.adhils.fitness.core.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 /** A nearly full-screen form, because these are too long for a small dialog. */
@@ -41,7 +44,13 @@ fun FormDialog(title: String, onDismiss: () -> Unit, action: String?, enabled: B
 fun FoodSearchDialog(state: AppState, title: String = "Find a food", onPick: (FoodRecord) -> Unit, onManual: (() -> Unit)? = null, onDismiss: () -> Unit) {
     var query by remember { mutableStateOf("") }
     val mine = remember(state.memory) { state.memory.foods.mapNotNull { it.record() } }
-    val found = remember(query, mine) { FoodIndex.search(query, 40).let { list -> mine.filter { r -> FoodIndex.normal(query).let { q -> q.isNotEmpty() && (r.aliases + r.name).any { q in FoodIndex.normal(it) } } } + list } }
+    var searched by remember { mutableStateOf("") }
+    val found = produceState(emptyList<FoodRecord>(), query, mine) {
+        // Typing stays smooth: the database is read in the background, once the user pauses.
+        if (query.isNotBlank()) delay(120)
+        value = withContext(Dispatchers.Default) { val q = FoodIndex.normal(query); (mine.filter { r -> q.isNotEmpty() && (r.aliases + r.name).any { q in FoodIndex.normal(it) } } + FoodIndex.search(query, 40)).distinctBy { it.id } }
+        searched = query
+    }.value
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxWidth().widthIn(max = 620.dp).fillMaxHeight(.94f).padding(12.dp), shape = RoundedCornerShape(26.dp), color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.imePadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -57,7 +66,7 @@ fun FoodSearchDialog(state: AppState, title: String = "Find a food", onPick: (Fo
                         }
                         HorizontalDivider()
                     }
-                    if (query.isNotBlank() && found.isEmpty()) item { Text("No match. Try another spelling, or type the values yourself.", Modifier.padding(vertical = 12.dp)) }
+                    if (query.isNotBlank() && searched == query && found.isEmpty()) item { Text("No match. Try another spelling, or type the values yourself.", Modifier.padding(vertical = 12.dp)) }
                 }
                 onManual?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Type calories instead") } }
                 SmallLabel(FoodIndex.SOURCES + ". Recipes are estimates.")
@@ -110,6 +119,7 @@ fun FoodEditor(state: AppState, vm: FitnessViewModel, entry: FoodEntry?, start: 
                         Column(Modifier.weight(1f)) {
                             Text(d.item.name, fontWeight = FontWeight.SemiBold)
                             SmallLabel((now ?: d.item).let { i -> listOfNotNull(if (i.adjusted && i.source == ValueSource.USER) "Your value" else i.source.label, d.record?.origin?.takeIf { i.source == ValueSource.DATABASE }, "your portion".takeIf { i.adjusted && i.source != ValueSource.USER }, i.usualPortion?.let { "usual portion used" }, i.preparation).joinToString(" · ") })
+                            d.item.doubt?.let { Text("Calculated as “$it”. Is that right? If not, choose Change food.", style = MaterialTheme.typography.bodySmall) }
                         }
                         Text(now?.nutrients?.kcal?.let { "${it.roundToInt()} kcal" } ?: "–", fontWeight = FontWeight.Bold)
                         IconButton(onClick = { drafts.remove(d) }, modifier = Modifier.size(48.dp)) { Icon(Icons.Default.Delete, "Remove ${d.item.name}") }
@@ -119,7 +129,7 @@ fun FoodEditor(state: AppState, vm: FitnessViewModel, entry: FoodEntry?, start: 
                         d.record?.let { r -> (r.portions.take(4) + state.memory.measures.map { Portion(it.key, it.value) }.take(3)).forEach { p -> AssistChip(onClick = { d.grams = decimalPlain(p.grams) }, label = { Text("${p.label} · ${decimalPlain(p.grams)} g") }) } }
                         AssistChip(onClick = { swapping = d }, label = { Text("Change food") })
                         // The same dish as cooked at home or in a restaurant.
-                        d.record?.let { r -> FoodIndex.all.firstOrNull { it.family == r.family && it.id != r.id } }?.let { other -> AssistChip(onClick = { d.grams.number()?.takeIf { it in 0.1..5000.0 }?.let { g -> drafts[drafts.indexOf(d)] = Draft(NutritionEngine.fromRecord(other, g).copy(adjusted = true)) } }, label = { Text(if (other.id.endsWith("@restaurant")) "Restaurant version" else "Home version") }) }
+                        d.record?.let { r -> remember(r.id) { FoodIndex.otherVersion(r) } }?.let { other -> AssistChip(onClick = { d.grams.number()?.takeIf { it in 0.1..5000.0 }?.let { g -> drafts[drafts.indexOf(d)] = Draft(NutritionEngine.fromRecord(other, g).copy(adjusted = true)) } }, label = { Text(if (other.id.endsWith("@restaurant")) "Restaurant version" else "Home version") }) }
                         if (!asMeal && d.item.foodId != null && now != null && (now.adjusted || entry?.photo != null)) AssistChip(onClick = { vm.rememberPortion(now) }, label = { Text("Remember 1 ${now.unit?.takeIf { it.isNotBlank() } ?: "portion"} = ${decimalPlain(NutritionEngine.round1((now.grams ?: 0.0) / (now.quantity?.takeIf { it > 0 } ?: 1.0)))} g") })
                     }
                 }
@@ -129,7 +139,7 @@ fun FoodEditor(state: AppState, vm: FitnessViewModel, entry: FoodEntry?, start: 
         SmallLabel("Cooked with more than usual?")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(Triple("+1 tsp oil", listOf("vegetable oil", "oil", "sunflower oil"), 4.5), Triple("+1 tsp ghee", listOf("ghee"), 4.5), Triple("+1 tsp sugar", listOf("sugar", "white sugar"), 4.0)).forEach { (label, names, g) ->
-                FoodIndex.match(names)?.let { r -> AssistChip(onClick = { val old = drafts.firstOrNull { it.item.foodId == r.id }; if (old == null) add(r, g) else old.grams = decimalPlain((old.grams.number() ?: 0.0) + g) }, label = { Text(label) }) }
+                remember(label) { FoodIndex.match(names) }?.let { r -> AssistChip(onClick = { val old = drafts.firstOrNull { it.item.foodId == r.id }; if (old == null) add(r, g) else old.grams = decimalPlain((old.grams.number() ?: 0.0) + g) }, label = { Text(label) }) }
             }
         }
         NumberField(servings, if (asMeal) "Makes how many servings" else "Servings", { servings = it }, problem = q == null)

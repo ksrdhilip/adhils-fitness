@@ -54,12 +54,15 @@ import kotlin.math.roundToInt
     /** Name of the household measure or usual portion of the user's that set the weight. */
     val usualPortion: String? = null,
     /** The user changed this item. Later answers never replace it. */
-    val adjusted: Boolean = false
+    val adjusted: Boolean = false,
+    /** Name of the record used, when it only roughly fits what was seen. The user is asked to check it. */
+    val doubt: String? = null
 ) {
     val nutrients: Nutrients get() = if (per100 != null && grams != null) per100 * (grams / 100.0) else direct ?: Nutrients()
 }
 
-data class Portion(val label: String, val grams: Double)
+/** [units] are the words this portion is one of, for example "piece". */
+data class Portion(val label: String, val grams: Double, val units: Set<String> = emptySet())
 @Serializable data class RecipeIngredient(val foodId: String?, val name: String, val grams: Double, val role: String = "main", val per100: Nutrients)
 
 /** A food the app can calculate with, from the bundled data or from the user's own recipes. */
@@ -81,15 +84,41 @@ object NutritionMath {
     fun source(items: List<FoodItem>): ValueSource? = items.map { it.source }.distinct().let { if (it.size > 1) ValueSource.MIXED else it.singleOrNull() }
 }
 
-/** Offline search over the bundled foods. Built once, on first use. */
+/** [doubt]: the record fits only roughly, for example after a spelling was corrected. */
+data class FoodMatch(val record: FoodRecord, val doubt: Boolean = false)
+
+/** A larger food database than the one compiled into the app. Every call works offline. */
+interface FoodCatalogue {
+    val version: String
+    val sources: String
+    fun byId(id: String): FoodRecord?
+    fun match(names: List<String>, preparation: String?): FoodMatch?
+    fun search(query: String, limit: Int): List<FoodRecord>
+}
+
+/**
+ * Every food lookup in the app. Uses the catalogue file when it can be opened. The smaller compiled-in data stays as the
+ * fallback, holds the restaurant versions of our recipes, and explains ids saved before the catalogue existed.
+ */
 object FoodIndex {
-    const val VERSION = NutritionData.VERSION
-    const val SOURCES = NutritionData.SOURCES
+    private var opener: () -> FoodCatalogue? = { null }
+    private var opened: Lazy<FoodCatalogue?> = lazyOf(null)
+    private val catalogue: FoodCatalogue? get() = opened.value
+    /** [open] runs once, on first use. A catalogue that can't be opened leaves the compiled-in data in charge. */
+    fun use(open: () -> FoodCatalogue?) { opener = open; opened = lazy { runCatching(opener).getOrNull() } }
+    /** Opens the catalogue now, so the first search doesn't wait. Returns whether it is in use. */
+    fun prepare(): Boolean = catalogue != null
+
+    val VERSION: String get() = catalogue?.version ?: NutritionData.VERSION
+    val SOURCES: String get() = catalogue?.sources ?: NutritionData.SOURCES
 
     private class Data(val all: List<FoodRecord>, val exact: Map<String, List<FoodRecord>>, val folded: Map<String, List<FoodRecord>>, val byId: Map<String, FoodRecord>)
     private val data by lazy { load() }
+    /** The compiled-in foods only. */
     val all: List<FoodRecord> get() = data.all
-    fun byId(id: String): FoodRecord? = data.byId[id]
+    fun byId(id: String): FoodRecord? = orNull { it.byId(id) } ?: data.byId[id]
+    /** A damaged catalogue must never stop the user from logging food. */
+    private fun <T> orNull(ask: (FoodCatalogue) -> T?): T? = catalogue?.let { c -> runCatching { ask(c) }.getOrNull() }
 
     private fun pairs(text: String) = text.split(';').filter { '=' in it }
     private fun load(): Data {
@@ -132,20 +161,34 @@ object FoodIndex {
     private fun best(found: List<FoodRecord>, cooked: Boolean, restaurant: Boolean): FoodRecord? = found.minByOrNull { r ->
         (if (r.source == ValueSource.DATABASE) 0 else 1) + (if (cooked && r.state == "raw") 4 else 0) + (if (r.id.endsWith("@restaurant") != restaurant) 2 else 0)
     }
-    /**
-     * Finds the food with exactly this name or alias, allowing for spelling. Anything less certain returns null:
-     * a wrong food is worse than none.
-     */
-    fun match(names: List<String>, preparation: String? = null): FoodRecord? {
-        val how = normal(preparation.orEmpty()); val cooked = how != "raw"; val restaurant = "restaurant" in how
+    fun match(names: List<String>, preparation: String? = null): FoodRecord? = find(names, preparation)?.record
+    /** Finds the food meant by these names. Returns null when nothing fits well: a wrong food is worse than none. */
+    fun find(names: List<String>, preparation: String? = null): FoodMatch? {
+        val built = builtIn(names, preparation)
+        // Only the compiled-in recipes have a restaurant version.
+        if (built != null && built.id.endsWith("@restaurant") && "restaurant" in normal(preparation.orEmpty())) return FoodMatch(built)
+        return orNull { it.match(names, preparation) } ?: built?.let(::FoodMatch)
+    }
+    private val uncooked = setOf("raw", "dry", "dried", "uncooked"); private val cookFirst = setOf("grains", "legumes", "meat", "poultry", "fish")
+    /** Exactly this name or alias, allowing for spelling. */
+    internal fun builtIn(names: List<String>, preparation: String? = null): FoodRecord? {
+        val how = normal(preparation.orEmpty()); val restaurant = "restaurant" in how
         for (name in names) {
-            val hits = data.exact[normal(name)] ?: data.folded[folded(name)] ?: continue
-            best(hits, cooked, restaurant)?.let { return it }
+            val raw = (how.split(' ') + normal(name).split(' ')).any { it in uncooked }
+            // Food on a plate is cooked: "basmati rice" must not get the calories of dry grains.
+            val hits = (data.exact[normal(name)] ?: data.folded[folded(name)] ?: continue).filter { raw || it.state != "raw" || it.category !in cookFirst }
+            best(hits, !raw, restaurant)?.let { return it }
         }
         return null
     }
+    /** The same dish as cooked at home, or in a restaurant. */
+    fun otherVersion(r: FoodRecord): FoodRecord? {
+        if (r.source != ValueSource.RECIPE) return null
+        if (r.id.endsWith("@restaurant")) return find(listOf(r.name.substringBefore(" (")))?.takeIf { !it.doubt && it.record.source == ValueSource.RECIPE && !it.record.id.endsWith("@restaurant") }?.record
+        return builtIn(listOf(r.name.substringBefore(" (")), "restaurant")?.takeIf { it.id.endsWith("@restaurant") }
+    }
     /** Every word must appear at the start of a word in the name or an alias. */
-    fun search(query: String, limit: Int = 30): List<FoodRecord> = search(query, data.all, limit)
+    fun search(query: String, limit: Int = 30): List<FoodRecord> = orNull { it.search(query, limit) }?.ifEmpty { null } ?: search(query, data.all, limit)
     internal fun search(query: String, among: List<FoodRecord>, limit: Int): List<FoodRecord> {
         val plain = normal(query); if (plain.isEmpty()) return emptyList()
         val words = folded(query).split(' ')
@@ -180,6 +223,7 @@ object NutritionEngine {
         memory.measures[key]?.let { return it }
         // "1 cup" also matches "1 cup, cooked", but never "1/2 cup".
         val food = unitKey(record.name.substringBefore(','))
+        record.portions.firstOrNull { key in it.units }?.let { return it.grams }
         return record.portions.firstOrNull { p ->
             val label = p.label.trim(); label.startsWith("1 ") && unitKey(label.drop(2).substringBefore(',').substringBefore('(').trim()).let { it == key || (key == "piece" && (it == food || it == "item" || it == "medium")) }
         }?.grams
@@ -188,11 +232,13 @@ object NutritionEngine {
     /** Works out one recognised food. Falls back to the clearly labelled AI estimate rather than to a doubtful match. */
     fun item(seen: SeenFood, memory: FoodMemory): FoodItem {
         val names = listOf(seen.name) + seen.matches
-        val record = memory.match(names) ?: FoodIndex.match(names, seen.preparation)
+        val found = memory.match(names)?.let(::FoodMatch) ?: FoodIndex.find(names, seen.preparation); val record = found?.record
         val ai = FoodItem(name = seen.name, grams = seen.grams, quantity = seen.quantity, unit = seen.unit, preparation = seen.preparation, source = ValueSource.AI,
             direct = seen.nutrients.copy(kcal = seen.kcal.toDouble()), low = seen.low, high = seen.high)
         if (record?.per100?.kcal == null) return ai
-        val usual = memory.portionFor(record.id, seen.unit)
+        val own = record.source == ValueSource.USER
+        // Portions remembered before the catalogue was added are kept under the compiled-in food's id.
+        val usual = memory.portionFor(record.id, seen.unit) ?: if (own || found.doubt || memory.portions.isEmpty()) null else FoodIndex.builtIn(names, seen.preparation)?.let { memory.portionFor(it.id, seen.unit) }
         val quantity = seen.quantity ?: 1.0
         // "ml" without an amount says nothing about how much there was.
         val bare = seen.quantity == null && unitKey(seen.unit).let { it == "g" || it == "gram" || it in ml }
@@ -201,17 +247,18 @@ object NutritionEngine {
         val kcal = record.per100.kcal * grams / 100
         // A very different energy density means the match is probably wrong, for example dry against cooked rice.
         val density = seen.grams?.takeIf { it > 0 }?.let { seen.kcal / it * 100 }
-        val own = record.source == ValueSource.USER
-        if (!own && density != null && density >= 15 && record.per100.kcal / density !in 0.4..2.5) return ai
+        // A rough match has to agree more closely before it replaces the estimate.
+        val near = if (found.doubt) 0.6..1.67 else 0.4..2.5
+        if (!own && density != null && density >= 15 && record.per100.kcal / density !in near) return ai
         // The same check when the weight came from a household measure.
-        if (!own && usual == null && seen.grams == null && seen.kcal >= 15 && kcal / seen.kcal !in 0.4..2.5) return ai
+        if (!own && usual == null && seen.grams == null && seen.kcal >= 15 && kcal / seen.kcal !in near) return ai
         var low = seen.gramsLow?.takeIf { usual == null }?.let { record.per100.kcal * it / 100 } ?: kcal
         var high = seen.gramsHigh?.takeIf { usual == null }?.let { record.per100.kcal * it / 100 } ?: kcal
         if (!own && seen.ingredientUncertainty in setOf("medium", "high")) { seen.low?.let { low = minOf(low, it.toDouble()) }; seen.high?.let { high = maxOf(high, it.toDouble()) } }
         val known = low < kcal || high > kcal
         return FoodItem(name = seen.name, grams = round1(grams), quantity = seen.quantity, unit = seen.unit, preparation = seen.preparation, foodId = record.id,
             dataVersion = record.version, source = if (own) ValueSource.RECIPE else record.source, per100 = record.per100,
-            low = if (known) minOf(low, kcal).roundToInt() else null, high = if (known) maxOf(high, kcal).roundToInt() else null, usualPortion = usual?.name)
+            low = if (known) minOf(low, kcal).roundToInt() else null, high = if (known) maxOf(high, kcal).roundToInt() else null, usualPortion = usual?.name, doubt = record.name.takeIf { found.doubt })
     }
     fun fromRecord(record: FoodRecord, grams: Double, name: String = record.name): FoodItem {
         require(grams.isFinite() && grams in 0.1..5000.0) { "Enter a weight from 0.1 to 5000 g." }

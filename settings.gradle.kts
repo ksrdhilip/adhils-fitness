@@ -4,4 +4,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "ADhilsFitness"
-include(":app", ":core", ":shared")
+include(":app", ":core", ":shared", ":nutrition-engine")

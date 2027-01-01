@@ -63,6 +63,23 @@ class SqlFoodCatalog(driver: SqlDriver) : FoodCatalog {
         return ids.mapNotNull { foods[it] }
     }
 
+    /** For a search box: foods with a name or alias in which every typed word starts a word. Closest names first. */
+    fun startingWith(text: String, limit: Int): List<Food> {
+        val key = TextNormalizer.normalize(text)
+        val words = key.split(' ').filter { it.isNotEmpty() }.take(8)
+        if (words.isEmpty()) return emptyList()
+        // Normalized text holds no wildcard characters.
+        val each = words.joinToString(" AND ") { "(n.norm LIKE ? OR n.norm LIKE ?)" }
+        val ids = sql.query(
+            """SELECT f.id, MIN(CASE WHEN n.norm = ? THEN 0 WHEN n.norm LIKE ? THEN 1 ELSE 2 END) AS fit
+               FROM (SELECT id AS food_id, norm FROM food UNION ALL SELECT food_id, norm FROM alias) n JOIN food f ON f.id = n.food_id
+               WHERE $each GROUP BY f.id ORDER BY fit, f.priority DESC, length(f.name), f.id LIMIT ?""",
+            key, "$key%", *words.flatMap { listOf("$it%", "% $it%") }.toTypedArray(), limit,
+        ) { it.getLong(0)!! }
+        val foods = loadIds(ids)
+        return ids.mapNotNull { foods[it] }
+    }
+
     override fun termWeight(term: String) = weights[term]
 
     override fun similarTerms(term: String): List<String> {

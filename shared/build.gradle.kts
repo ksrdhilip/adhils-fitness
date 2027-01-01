@@ -18,12 +18,14 @@ kotlin {
             baseName = "shared"
             isStatic = false
             binaryOption("bundleId", "com.adhils.fitness.shared")
+            linkerOpts("-lsqlite3")
         }
     }
     
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))
+            implementation(project(":nutrition-engine"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
@@ -37,6 +39,10 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation("androidx.activity:activity-compose:1.10.1")
+            implementation("app.cash.sqldelight:android-driver:2.1.0")
+        }
+        val androidUnitTest by getting {
+            dependencies { implementation("app.cash.sqldelight:sqlite-driver:2.1.0") }
         }
         iosMain.dependencies {
         }
