@@ -1360,7 +1360,7 @@ actual object PlatformBarcodeScanner {
                 val data = PlatformStorage.readPhoto(path)!!.toNSData()
                 val request = VNDetectBarcodesRequest()
                 VNImageRequestHandler(data, emptyMap<Any?, Any>()).performRequests(listOf(request), null)
-                request.results.orEmpty().firstNotNullOfOrNull { (it as? VNBarcodeObservation)?.payloadStringValue?.let(com.adhils.fitness.core.Barcode::normal) }
+                request.results.orEmpty().firstNotNullOfOrNull { (it as? VNBarcodeObservation)?.payloadStringValue?.let(PackagedFood::barcode) }
             }.getOrNull()
             PlatformStorage.deletePhoto(path)
             dispatch_async(dispatch_get_main_queue()) { onResult(code ?: "") }
@@ -1422,6 +1422,10 @@ actual object PlatformBackendClient : BackendTransport, AiCredentials {
     actual override fun apiKey(): String? = secret()
 
     actual override suspend fun post(url: String, contentType: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): HttpReply? =
+        send(url, headers + ("Content-Type" to contentType), body, timeoutMs)
+    actual override suspend fun get(url: String, headers: Map<String, String>, timeoutMs: Int): HttpReply? = send(url, headers, null, timeoutMs)
+
+    private suspend fun send(url: String, headers: Map<String, String>, body: ByteArray?, timeoutMs: Int): HttpReply? =
         kotlinx.coroutines.suspendCancellableCoroutine { cont ->
             val nsUrl = NSURL.URLWithString(url)
             if (nsUrl == null) {
@@ -1429,11 +1433,10 @@ actual object PlatformBackendClient : BackendTransport, AiCredentials {
                 return@suspendCancellableCoroutine
             }
             val request = NSMutableURLRequest.requestWithURL(nsUrl).apply {
-                setHTTPMethod("POST")
+                setHTTPMethod(if (body == null) "GET" else "POST")
                 setTimeoutInterval(timeoutMs / 1000.0)
-                setValue(contentType, forHTTPHeaderField = "Content-Type")
                 headers.forEach { (name, value) -> setValue(value, forHTTPHeaderField = name) }
-                setHTTPBody(body.toNSData())
+                if (body != null) setHTTPBody(body.toNSData())
             }
             val task = session.dataTaskWithRequest(request) { data, response, _ ->
                 val status = (response as? NSHTTPURLResponse)?.statusCode?.toInt()

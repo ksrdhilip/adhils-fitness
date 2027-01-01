@@ -18,6 +18,9 @@ private class Internet(val home: FakeBackend) : BackendTransport, AiCredentials 
     override fun apiKey() = if (homeKey) KEY else null
     override fun aiToken(origin: String) = tokens[origin]
     override fun saveAiToken(origin: String, value: String) { tokens[origin] = value }
+    /** Public pages read, with the headers sent. */
+    val pages = mutableListOf<Pair<String, Map<String, String>>>(); var page: HttpReply? = null
+    override suspend fun get(url: String, headers: Map<String, String>, timeoutMs: Int): HttpReply? { pages += url to headers; gate?.await(); return page }
     override suspend fun post(url: String, contentType: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): HttpReply? {
         if (!url.startsWith("https://ai")) return home.post(url, contentType, headers, body, timeoutMs)
         if (ai == Ai.OFFLINE) return null
@@ -209,6 +212,18 @@ class AiIndependenceTest {
         assertEquals(160.0, read.nutrients.kcal); assertNull(read.nutrients.fiber); assertFalse("label" in storage.photos); assertTrue(vm.foods().isEmpty())
         vm.lookUpBarcode("012345678905"); val p = assertIs<FitnessViewModel.Scan.Found>(vm.labelResult.value).value; assertEquals("Test bar", p.name); assertNull(p.per100.fat); assertTrue(vm.foods().isEmpty())
         vm.lookUpBarcode("012345678900"); assertIs<FitnessViewModel.Scan.Failed>(vm.labelResult.value)
+    }
+    @Test fun openFoodFactsIsAskedOnlyWhenTheUserTapsAndGetsOnlyTheNumber() {
+        val vm = app() // no AI service and no permissions at all
+        home.mode = FakeBackend.Mode.OFFLINE; vm.lookUpBarcode("04252614")
+        val missing = assertIs<FitnessViewModel.Scan.Failed>(vm.labelResult.value).gtin!!; assertEquals("042100005264", missing); assertTrue(net.pages.isEmpty())
+        vm.lookUpOpenFoodFacts(missing); assertEquals(missing, assertIs<FitnessViewModel.Scan.Failed>(vm.labelResult.value).gtin, "offline: can be tried again")
+        net.page = HttpReply(404, "{}".encodeToByteArray()); vm.lookUpOpenFoodFacts(missing); assertNull(assertIs<FitnessViewModel.Scan.Failed>(vm.labelResult.value).gtin)
+        net.page = HttpReply(503, ByteArray(0)); vm.lookUpOpenFoodFacts(missing); assertNotNull(assertIs<FitnessViewModel.Scan.Failed>(vm.labelResult.value).gtin)
+        net.page = HttpReply(200, """{"code":"0042100005264","product":{"code":"0042100005264","product_name":"Test soup","nutriments":{"energy-kcal_100g":50}}}""".encodeToByteArray()); vm.lookUpOpenFoodFacts(missing)
+        assertEquals("Test soup", assertIs<FitnessViewModel.Scan.Found>(vm.labelResult.value).value.name); assertTrue(vm.foods().isEmpty())
+        assertTrue(net.pages.all { (url, headers) -> url.startsWith("https://world.openfoodfacts.org/api/v2/product/0042100005264.json") && headers.keys == setOf("User-Agent", "Accept") && headers.values.none { "adhil" in it.lowercase() || TOKEN in it } })
+        vm.labelResult.value = null; net.gate = CompletableDeferred(); vm.lookUpOpenFoodFacts(missing); vm.labelResult.value = null; net.gate!!.complete(Unit); assertNull(vm.labelResult.value, "closed before the answer came")
     }
     @Test fun aiMealIdeasGetTheirNumbersFromThePhone() {
         val vm = ready(); vm.askForIdeas(); val list = assertIs<FitnessViewModel.Ideas.Ready>(vm.ideas.value).list

@@ -167,17 +167,21 @@ fun TotalsDialog(vm: FitnessViewModel, entry: FoodEntry?, product: Product? = nu
     val texts = remember { mutableStateMapOf<Nutrient, String>().apply { Nutrient.entries.forEach { n -> base[n]?.let { put(n, decimalPlain(it)) } } } }
     var servings by remember { mutableStateOf(decimalPlain(entry?.servings ?: 1.0)) }
     var grams by remember { mutableStateOf(decimalPlain(product?.servingGrams ?: label?.servingGrams ?: label?.servingMl ?: 100.0)) }
+    // With the weight of a serving, values per serving can also be used for any other weight.
+    var servingWeight by remember { mutableStateOf(label?.servingGrams?.takeIf { label.basis == "serving" }?.let(::decimalPlain).orEmpty()) }
     var keep by remember { mutableStateOf(gtin != null || product != null) }
     // Untouched text keeps the exact stored value, which may have more decimals than are shown.
     val n = Nutrients.of { x -> texts[x]?.let { t -> base[x]?.takeIf { decimalPlain(it) == t } ?: t.number() } }; val scan = product != null || label != null || gtin != null
     val q = servings.number()?.takeIf { it in 0.01..99.0 }; val g = grams.number()?.takeIf { it in 0.1..5000.0 }
     val one = if (weighed) g?.let { n * (it / 100) } else n; val kcal = one?.kcal?.roundToInt()?.takeIf { it in 0..9999 }
-    val warning = if (scan && weighed) NutritionEngine.labelProblem(n) else null
-    FormDialog(if (scan) "Check the values" else if (entry == null) "Type calories" else "Edit totals", onDismiss, if (entry == null) "Add to diary" else "Save changes", name.isNotBlank() && kcal != null && q != null, {
+    val volume = product?.perVolume == true || label?.basis == "100ml"
+    val sw = servingWeight.number()?.takeIf { it in 0.1..5000.0 }; val swOk = servingWeight.isBlank() || sw != null
+    val checked = if (!scan) null else PackagedFood.check(n, if (!weighed) "serving" else if (volume) "100ml" else "100g", sw)
+    FormDialog(if (scan) "Check the values" else if (entry == null) "Type calories" else "Edit totals", onDismiss, if (entry == null) "Add to diary" else "Save changes", name.isNotBlank() && kcal != null && q != null && (weighed || !scan || swOk), {
         val source = if (scan) (if (product != null) ValueSource.DATABASE else ValueSource.LABEL) else ValueSource.USER
         if (scan) {
-            val item = FoodItem(name = name.trim(), grams = if (weighed) g else label?.servingGrams, foodId = product?.fdcId?.ifBlank { null }?.let { "usda-branded:$it" }, dataVersion = product?.let { it.published ?: it.source }, source = if (product != null && n != product.per100) ValueSource.USER else source,
-                per100 = if (weighed) n else null, direct = if (weighed) null else n)
+            val item = FoodItem(name = name.trim(), grams = if (weighed) g else sw, foodId = product?.foodId, dataVersion = product?.let { it.published ?: it.source }, source = if (product != null && n != product.per100) ValueSource.USER else source,
+                per100 = if (weighed) n else checked?.per100, direct = if (weighed || checked?.per100 != null) null else n)
             vm.addItems(name, listOf(item), q!!, id)
             if (keep) vm.saveMeal(MyFood(name = name, kind = MyFoodKind.PRODUCT, items = listOf(item.copy(id = newId())), yieldGrams = item.grams, barcode = product?.gtin ?: gtin, updatedAt = 0))
         } else if (entry == null) vm.addTotals(id, name, kcal!!, n, q!!) else vm.editTotals(entry.id, name, kcal!!, n, q!!)
@@ -185,11 +189,13 @@ fun TotalsDialog(vm: FitnessViewModel, entry: FoodEntry?, product: Product? = nu
     }) {
         if (scan) Text(when { product != null -> "From ${product.source}. Compare it with the package before you save."; label != null -> "Read from your photo. Compare each number with the label before you save."; else -> "Type the values from the package. They are remembered for this barcode." })
         else if (entry != null && entry.items.isNotEmpty()) Text("Changing a number here replaces the list of foods with your totals.")
+        product?.note?.let { SmallLabel(it) }
         OutlinedTextField(name, { name = it.take(80) }, label = { Text("Food or meal") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        SmallLabel(if (weighed) "PER 100 ${if (product?.perVolume == true || label?.basis == "100ml") "ML" else "G"}" else "PER SERVING" + (label?.servingText?.let { " · $it" } ?: ""))
+        SmallLabel(if (weighed) "PER 100 ${if (volume) "ML" else "G"}" else "PER SERVING" + (label?.servingText?.let { " · $it" } ?: ""))
         Nutrient.entries.forEach { x -> NumberField(texts[x].orEmpty(), "${x.label} (${x.unit})" + if (x == Nutrient.KCAL) "" else ", optional", { texts[x] = it }) }
-        warning?.let { Text("$it Please check.", color = MaterialTheme.colorScheme.error) }
-        if (weighed) NumberField(grams, "How much is one serving (${if (product?.perVolume == true || label?.basis == "100ml") "mL" else "g"})", { grams = it }, problem = g == null)
+        if (scan && !weighed) NumberField(servingWeight, "Weight of one serving in grams, optional", { servingWeight = it }, problem = !swOk)
+        checked?.problem?.let { Text("$it Please check.", color = MaterialTheme.colorScheme.error) }
+        if (weighed) NumberField(grams, "How much is one serving (${if (volume) "mL" else "g"})", { grams = it }, problem = g == null)
         NumberField(servings, "Servings", { servings = it }, problem = q == null)
         if (scan) Toggle("Keep in my meals", "Then it also works offline", keep) { keep = it }
         Text(if (kcal == null || q == null) "Enter calories and servings to see the total." else "${grouped((kcal * q).roundToInt())} kcal", Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -254,16 +260,20 @@ fun SaveUsualDialog(vm: FitnessViewModel, entry: FoodEntry, onDismiss: () -> Uni
 fun ScanDialog(state: AppState, vm: FitnessViewModel, onDismiss: () -> Unit) {
     val scan by vm.labelResult.collectAsState(); var code by remember { mutableStateOf("") }; var gtin by remember { mutableStateOf<String?>(null) }; var typing by remember { mutableStateOf(false) }
     val close = { vm.labelResult.value = null; onDismiss() }
-    fun lookUp(text: String) { Barcode.normal(text)?.let { gtin = it }; val own = state.memory.foods.firstOrNull { Barcode.same(it.barcode, Barcode.normal(text)) }; if (own != null) { vm.logMeal(own, 1.0, newId()); vm.notice.value = "Added ${own.name} from your products."; close() } else vm.lookUpBarcode(text) }
+    fun lookUp(text: String) { gtin = PackagedFood.barcode(text); val own = state.memory.foods.firstOrNull { Barcode.same(it.barcode, gtin) }; if (own != null) { vm.logMeal(own, 1.0, newId()); vm.notice.value = "Added ${own.name} from your products."; close() } else vm.lookUpBarcode(text) }
     when (val s = scan) {
         is FitnessViewModel.Scan.Label -> TotalsDialog(vm, null, label = s.value, gtin = gtin, onDismiss = close)
         is FitnessViewModel.Scan.Found -> TotalsDialog(vm, null, product = s.value, gtin = gtin, onDismiss = close)
         else -> if (typing) TotalsDialog(vm, null, gtin = gtin, onDismiss = close) else FormDialog("Packaged food", close, null, true, {}) {
             if (s == FitnessViewModel.Scan.Working) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { CircularProgressIndicator(Modifier.size(28.dp)); Text("Looking it up…") }
             if (s is FitnessViewModel.Scan.Failed) Text(s.text, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            (s as? FitnessViewModel.Scan.Failed)?.gtin?.let { missing ->
+                OutlinedButton(onClick = { vm.lookUpOpenFoodFacts(missing) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Look on Open Food Facts") }
+                SmallLabel("A public database kept by volunteers. Your phone contacts openfoodfacts.org directly and sends only the barcode number.")
+            }
             if (PlatformBarcodeScanner.available) PrimaryButton("Scan barcode") { PlatformBarcodeScanner.scan { found -> if (found != null) lookUp(found) } }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(code, { code = it.filter(Char::isDigit).take(14) }, label = { Text("Or type the barcode") }, singleLine = true, modifier = Modifier.weight(1f)); Button(onClick = { lookUp(code) }, enabled = Barcode.normal(code) != null) { Text("Find") }
+                OutlinedTextField(code, { code = it.filter(Char::isDigit).take(14) }, label = { Text("Or type the barcode") }, singleLine = true, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number), modifier = Modifier.weight(1f)); Button(onClick = { lookUp(code) }, enabled = PackagedFood.barcode(code) != null) { Text("Find") }
             }
             SmallLabel("Your own saved products work offline. Others are looked up in the USDA database through your AI service, which receives only the number.")
             HorizontalDivider()

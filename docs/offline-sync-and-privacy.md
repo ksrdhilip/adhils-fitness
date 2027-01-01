@@ -47,7 +47,10 @@ The phone is the primary copy. Everything in the first table reads and writes lo
 | AI-written plans | Uses the phone's own generator |
 | AI photo analysis | Check-in is saved; analysis isn't retried automatically |
 | Food photo analysis | Says "Saved on this device. Waiting for AI analysis." and adds nothing to the total |
-| Label photos, AI meal ideas, product lookup | Says so; type the values instead. Saved products work offline |
+| Label photos, AI meal ideas, product lookup | Says so; type the values instead. Saved products work offline. Checking a label's values works offline too |
+
+When the AI service doesn't know a barcode, or isn't set up, the user can tap "Look on Open Food Facts". Only then does the phone
+contact openfoodfacts.org directly. It sends the barcode number and a generic app name, with no account, profile, photo or token.
 
 Sync needs the home server. Until it can be reached, changes wait on the phone.
 

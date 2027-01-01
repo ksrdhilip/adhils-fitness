@@ -806,13 +806,25 @@ open class FitnessViewModel(
     }
     /** Looks at the user's own products first, which works offline. */
     fun lookUpBarcode(code: String) {
-        val gtin = Barcode.normal(code)
+        val gtin = PackagedFood.barcode(code)
         if (gtin == null) { labelResult.value = Scan.Failed("That isn't a complete product barcode."); return }
         val id = store.value.selectedId; val epoch = epochOf(id)
         labelResult.value = Scan.Working
         work.launch {
             val result = try { route(id).product(gtin)?.let { Scan.Found(it) } ?: Scan.Failed("This product isn't in the USDA database. Scan its label or type the values, and it will be remembered.", gtin) }
                 catch (e: AiProblem) { Scan.Failed((if (e.kind == AiProblem.Kind.UNSUPPORTED) "Product lookup isn't set up on your AI service." else e.kind.text) + " Scan its label or type the values, and it will be remembered.", gtin) }
+            if (store.value.selectedId == id && epochOf(id) == epoch && labelResult.value == Scan.Working) labelResult.value = result
+        }
+    }
+
+    /** Only when the user taps for it, because the number goes to an outside website. */
+    fun lookUpOpenFoodFacts(gtin: String) {
+        val id = store.value.selectedId; val epoch = epochOf(id)
+        if (labelResult.value == Scan.Working) return
+        labelResult.value = Scan.Working
+        work.launch {
+            val result = try { api.openFoodFacts(gtin)?.let { Scan.Found(it) } ?: Scan.Failed("Open Food Facts doesn't have usable values for this product. Scan its label or type the values, and it will be remembered.") }
+                catch (e: AiProblem) { Scan.Failed(if (e.kind == AiProblem.Kind.OFFLINE) "Open Food Facts can't be reached right now." else "Open Food Facts is busy. Try again later.", gtin) }
             if (store.value.selectedId == id && epochOf(id) == epoch && labelResult.value == Scan.Working) labelResult.value = result
         }
     }

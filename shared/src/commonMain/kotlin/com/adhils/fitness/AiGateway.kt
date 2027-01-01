@@ -25,7 +25,8 @@ class AiProblem(val kind: Kind) : Exception(kind.text) {
 data class AiInfo(val gemini: Boolean, val photos: Boolean)
 data class LabelReading(val name: String?, val basis: String, val servingGrams: Double?, val servingMl: Double?, val servingText: String?, val nutrients: Nutrients)
 sealed interface LabelAnswer { data class Read(val value: LabelReading) : LabelAnswer; data class None(val reason: String) : LabelAnswer }
-data class Product(val gtin: String, val name: String, val brand: String?, val servingGrams: Double?, val servingText: String?, val perVolume: Boolean, val per100: Nutrients, val source: String, val fdcId: String, val published: String?)
+data class Product(val gtin: String, val name: String, val brand: String?, val servingGrams: Double?, val servingText: String?, val perVolume: Boolean, val per100: Nutrients, val source: String, val fdcId: String, val published: String?,
+    val foodId: String? = fdcId.ifBlank { null }?.let { "usda-branded:$it" }, /** Shown with the values, for example a credit the source asks for. */ val note: String? = null)
 data class AiIdea(val title: String, val why: String, val items: List<Pair<String, Double>>)
 
 /** One way to reach AI. Every method throws [AiProblem] when there is no answer. */

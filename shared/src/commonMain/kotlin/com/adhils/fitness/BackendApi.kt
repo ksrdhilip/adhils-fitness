@@ -18,6 +18,8 @@ interface BackendTransport {
     fun aiToken(origin: String): String? = null
     /** Returns null when nothing answered. */
     suspend fun post(url: String, contentType: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): HttpReply?
+    /** Reads a public page. No key or token is ever added. Returns null when nothing answered. */
+    suspend fun get(url: String, headers: Map<String, String>, timeoutMs: Int): HttpReply? = null
 }
 interface PhotoFiles {
     fun readPhoto(path: String): ByteArray?
@@ -39,6 +41,15 @@ class BackendApi(private val transport: BackendTransport, private val photos: Ph
     /** The separate AI service at [address]. It shares nothing with this backend except the phone's network code. */
     fun cloud(address: String): AiRoute = CloudAi(transport, photos, address, cpu)
     fun home(host: String, userId: String, serverId: String?, info: AiInfo): AiRoute = HomeAi(this, host, userId, serverId, photos, info)
+
+    /** Asks Open Food Facts about one barcode. Nothing else is sent. Null when it doesn't have usable values. */
+    suspend fun openFoodFacts(gtin: String): Product? {
+        val url = PackagedFood.openRequest(gtin) ?: return null
+        val r = transport.get(url, mapOf("User-Agent" to "NutritionDiary/1.0", "Accept" to "application/json"), 15000) ?: throw AiProblem(AiProblem.Kind.OFFLINE)
+        if (r.status == 404) return null
+        if (r.status !in 200..299) throw AiProblem(AiProblem.Kind.BUSY)
+        return withContext(cpu) { PackagedFood.openProduct(r.body.decodeToString(), gtin) }
+    }
 
     private class Reply(val status: Int, val body: ByteArray, val serverId: String) {
         val ok get() = status in 200..299

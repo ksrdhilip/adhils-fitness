@@ -60,6 +60,13 @@ Other statuses: `no_label`, `unclear`, `unavailable`. The user reviews label val
 "nutrients":{same keys as labels, per 100 g or 100 mL, number or null},"source":"USDA FoodData Central Branded Foods","fdc_id":int,"published":str|null}`,
 or `not_found`, or `unavailable` (no `FDC_API_KEY` configured, or USDA did not answer). Only an exact GTIN match counts.
 
+### What the app does with these answers
+
+`PackagedFood` in `shared` passes barcodes and label values through the nutrition engine. Short UPC-E codes are expanded before the
+lookup, so the service always gets a full GTIN. Values per serving with a serving weight are stored per 100 g. Values that contradict
+each other are questioned, never changed. If the service has no answer, the user can ask Open Food Facts from the phone (ODbL 1.0,
+credited next to the values); those results are kept only if the user saves the product.
+
 ### Home server additions
 
 `GET /health` also returns `"sync_kinds": [...]`, the record kinds its sync store accepts. An app talking

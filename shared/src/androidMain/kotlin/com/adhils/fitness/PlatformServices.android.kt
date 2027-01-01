@@ -804,6 +804,10 @@ actual object PlatformBackendClient : BackendTransport, AiCredentials {
     actual override fun apiKey(): String? = secret()
 
     actual override suspend fun post(url: String, contentType: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): HttpReply? =
+        send(url, headers + ("Content-Type" to contentType), body, timeoutMs)
+    actual override suspend fun get(url: String, headers: Map<String, String>, timeoutMs: Int): HttpReply? = send(url, headers, null, timeoutMs)
+
+    private suspend fun send(url: String, headers: Map<String, String>, body: ByteArray?, timeoutMs: Int): HttpReply? =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             var conn: java.net.HttpURLConnection? = null
             try {
@@ -811,13 +815,11 @@ actual object PlatformBackendClient : BackendTransport, AiCredentials {
                     connectTimeout = minOf(timeoutMs, 5000)
                     readTimeout = timeoutMs
                     instanceFollowRedirects = false
-                    requestMethod = "POST"
-                    doOutput = true
-                    setFixedLengthStreamingMode(body.size)
-                    setRequestProperty("Content-Type", contentType)
+                    requestMethod = if (body == null) "GET" else "POST"
+                    if (body != null) { doOutput = true; setFixedLengthStreamingMode(body.size) }
                     headers.forEach { (name, value) -> setRequestProperty(name, value) }
                 }
-                conn.outputStream.use { it.write(body) }
+                if (body != null) conn.outputStream.use { it.write(body) }
                 val status = conn.responseCode
                 val stream = if (status in 200..299) conn.inputStream else conn.errorStream
                 val out = java.io.ByteArrayOutputStream()

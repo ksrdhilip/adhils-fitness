@@ -132,4 +132,5 @@ expect object PlatformBackendClient : BackendTransport, AiCredentials {
     fun hasApiKey(): Boolean
     override fun apiKey(): String?
     override suspend fun post(url: String, contentType: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): HttpReply?
+    override suspend fun get(url: String, headers: Map<String, String>, timeoutMs: Int): HttpReply?
 }
