@@ -1,0 +1,6 @@
+{"schemaVersion":"1.0","requestId":"fixture-mix-1","mealEntryId":"entry-mix-1","mealName":"Chicken biryani",
+ "items":[
+  {"id":"dish","name":"Chicken biryani","estimatedGrams":380,"ingredients":[{"name":"basmati rice","grams":230},{"name":"chicken","grams":120},{"name":"oil","grams":15}]},
+  {"id":"rice","name":"Basmati rice","estimatedGrams":230,"componentOf":"dish"},
+  {"id":"chicken","name":"Chicken","estimatedGrams":120,"componentOf":"dish"},
+  {"id":"raita","name":"Raita","estimatedGrams":80}]}

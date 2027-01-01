@@ -1,0 +1,6 @@
+.gradle/
+.kotlin/
+build/
+datasets/dist/
+datasets/raw/
+__pycache__/

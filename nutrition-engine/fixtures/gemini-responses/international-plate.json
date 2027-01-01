@@ -1,0 +1,4 @@
+{"schemaVersion":"1.0","requestId":"fixture-int-1","mealEntryId":"entry-int-1","mealName":"Mezze plate",
+ "items":[
+  {"name":"Hummus","estimatedGrams":80},{"name":"Falafel","quantity":{"amount":3,"unit":"piece"},"estimatedGrams":51},
+  {"name":"Chicken shawarma","estimatedGrams":150,"preparation":"grilled"},{"name":"Tabbouleh","estimatedGrams":90}]}

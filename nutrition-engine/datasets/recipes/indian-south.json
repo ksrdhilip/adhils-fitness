@@ -1,0 +1,7522 @@
+[
+ {
+  "id": "idli",
+  "name": "Idli",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "steamed",
+  "aliases": [
+   {
+    "text": "idly",
+    "lang": "en"
+   },
+   {
+    "text": "idlis",
+    "lang": "en"
+   },
+   {
+    "text": "idlies",
+    "lang": "en"
+   },
+   {
+    "text": "இட்லி",
+    "lang": "ta"
+   },
+   {
+    "text": "इडली",
+    "lang": "hi"
+   },
+   {
+    "text": "ഇഡ്ഡലി",
+    "lang": "ml"
+   },
+   {
+    "text": "ഇഡലി",
+    "lang": "ml"
+   },
+   {
+    "text": "ఇడ్లీ",
+    "lang": "te"
+   },
+   {
+    "text": "ಇಡ್ಲಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 300
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 100
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 3
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 9
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 680,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1050,
+  "servings": 7,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 idli",
+    "grams": 40
+   },
+   {
+    "unit": "plate",
+    "label": "3 idlis",
+    "grams": 120
+   },
+   {
+    "unit": "piece",
+    "label": "1 mini idli",
+    "grams": 12
+   }
+  ]
+ },
+ {
+  "id": "rava-idli",
+  "name": "Rava idli",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "steamed",
+  "aliases": [
+   {
+    "text": "rava idly",
+    "lang": "en"
+   },
+   {
+    "text": "sooji idli",
+    "lang": "en"
+   },
+   {
+    "text": "suji idli",
+    "lang": "en"
+   },
+   {
+    "text": "semolina idli",
+    "lang": "en"
+   },
+   {
+    "text": "ரவா இட்லி",
+    "lang": "ta"
+   },
+   {
+    "text": "ரவை இட்லி",
+    "lang": "ta"
+   },
+   {
+    "text": "रवा इडली",
+    "lang": "hi"
+   },
+   {
+    "text": "सूजी इडली",
+    "lang": "hi"
+   },
+   {
+    "text": "ರವೆ ಇಡ್ಲಿ",
+    "lang": "kn"
+   },
+   {
+    "text": "రవ్వ ఇడ్లీ",
+    "lang": "te"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Semolina (rava)",
+    "fdc": 168933,
+    "grams": 250
+   },
+   {
+    "name": "Curd (whole milk yogurt)",
+    "fdc": 171284,
+    "grams": 250
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 40
+   },
+   {
+    "name": "Cashew nuts",
+    "fdc": 170162,
+    "grams": 15
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 20
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 5
+   },
+   {
+    "name": "Coriander leaves",
+    "fdc": 169997,
+    "grams": 5
+   },
+   {
+    "name": "Baking soda",
+    "fdc": 175040,
+    "grams": 3
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 220,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 760,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 rava idli",
+    "grams": 50
+   }
+  ]
+ },
+ {
+  "id": "plain-dosa",
+  "name": "Plain dosa",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "dosa",
+    "lang": "en"
+   },
+   {
+    "text": "dosai",
+    "lang": "en"
+   },
+   {
+    "text": "thosai",
+    "lang": "en"
+   },
+   {
+    "text": "dosas",
+    "lang": "en"
+   },
+   {
+    "text": "dose",
+    "lang": "en"
+   },
+   {
+    "text": "sada dosa",
+    "lang": "en"
+   },
+   {
+    "text": "saada dosa",
+    "lang": "en"
+   },
+   {
+    "text": "homemade dosa",
+    "lang": "en"
+   },
+   {
+    "text": "தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "சாதா தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "सादा डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "दोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "ദോശ",
+    "lang": "ml"
+   },
+   {
+    "text": "దోశ",
+    "lang": "te"
+   },
+   {
+    "text": "దోసె",
+    "lang": "te"
+   },
+   {
+    "text": "ದೋಸೆ",
+    "lang": "kn"
+   },
+   {
+    "text": "ಸಾದಾ ದೋಸೆ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 250
+   },
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 50
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 90
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 3
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 45
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 600,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 medium dosa",
+    "grams": 80
+   },
+   {
+    "unit": "piece",
+    "label": "1 large restaurant dosa",
+    "grams": 120
+   }
+  ]
+ },
+ {
+  "id": "potato-masala",
+  "name": "Potato masala (dosa filling)",
+  "cuisine": "south-indian",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "sauteed",
+  "aliases": [
+   {
+    "text": "potato masala",
+    "lang": "en"
+   },
+   {
+    "text": "aloo masala",
+    "lang": "en"
+   },
+   {
+    "text": "masala potato",
+    "lang": "en"
+   },
+   {
+    "text": "potato palya",
+    "lang": "en"
+   },
+   {
+    "text": "urulaikizhangu masala",
+    "lang": "en"
+   },
+   {
+    "text": "urulai kizhangu masala",
+    "lang": "en"
+   },
+   {
+    "text": "poori masala",
+    "lang": "en"
+   },
+   {
+    "text": "puri bhaji potato",
+    "lang": "en"
+   },
+   {
+    "text": "உருளைக்கிழங்கு மசாலா",
+    "lang": "ta"
+   },
+   {
+    "text": "உருளைக்கிழங்கு மசால்",
+    "lang": "ta"
+   },
+   {
+    "text": "பூரி மசாலா",
+    "lang": "ta"
+   },
+   {
+    "text": "आलू मसाला",
+    "lang": "hi"
+   },
+   {
+    "text": "ಆಲೂಗಡ್ಡೆ ಪಲ್ಯ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Potato, peeled",
+    "fdc": 170026,
+    "grams": 500
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 200
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 25
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 8,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 4
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 8
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 6
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 200,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 780,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 130
+   },
+   {
+    "unit": "tablespoon",
+    "label": "1 tablespoon",
+    "grams": 18
+   }
+  ]
+ },
+ {
+  "id": "masala-dosa",
+  "name": "Masala dosa",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "masala dosai",
+    "lang": "en"
+   },
+   {
+    "text": "masala thosai",
+    "lang": "en"
+   },
+   {
+    "text": "masal dosa",
+    "lang": "en"
+   },
+   {
+    "text": "masal dosai",
+    "lang": "en"
+   },
+   {
+    "text": "potato dosa",
+    "lang": "en"
+   },
+   {
+    "text": "aloo dosa",
+    "lang": "en"
+   },
+   {
+    "text": "மசாலா தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "மசால் தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "मसाला डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "മസാല ദോശ",
+    "lang": "ml"
+   },
+   {
+    "text": "మసాలా దోశ",
+    "lang": "te"
+   },
+   {
+    "text": "ಮಸಾಲೆ ದೋಸೆ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 111.11
+   },
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 22.22
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 41.85
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 1.33
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 31.54
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7.25
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 358.97,
+    "water": true
+   },
+   {
+    "name": "Potato, peeled",
+    "fdc": 170026,
+    "grams": 230.77
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 92.31
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 1.38,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 3.69,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 3.69
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 2.77
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 1.85,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 0.46
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 20
+   }
+  ],
+  "cookedYieldGrams": 780,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 masala dosa",
+    "grams": 195
+   }
+  ],
+  "notes": "One dosa with potato filling and a little ghee; sambar and chutney are not included."
+ },
+ {
+  "id": "rava-dosa",
+  "name": "Rava dosa",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "rava dosai",
+    "lang": "en"
+   },
+   {
+    "text": "sooji dosa",
+    "lang": "en"
+   },
+   {
+    "text": "suji dosa",
+    "lang": "en"
+   },
+   {
+    "text": "semolina dosa",
+    "lang": "en"
+   },
+   {
+    "text": "ரவா தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "ரவை தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "रवा डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "सूजी डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "రవ్వ దోశ",
+    "lang": "te"
+   },
+   {
+    "text": "ರವೆ ದೋಸೆ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Semolina (rava)",
+    "fdc": 168933,
+    "grams": 120
+   },
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 120
+   },
+   {
+    "name": "White wheat flour (maida)",
+    "fdc": 169761,
+    "grams": 60
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 80
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 6
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 2
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 50
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 650,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 720,
+  "servings": 7,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 rava dosa",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "id": "onion-dosa",
+  "name": "Onion dosa",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "onion dosai",
+    "lang": "en"
+   },
+   {
+    "text": "vengaya dosai",
+    "lang": "en"
+   },
+   {
+    "text": "pyaz dosa",
+    "lang": "en"
+   },
+   {
+    "text": "onion thosai",
+    "lang": "en"
+   },
+   {
+    "text": "வெங்காய தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "प्याज डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "ఉల్లిపాయ దోశ",
+    "lang": "te"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 94.44
+   },
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 18.89
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 34
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 1.13
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 31
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4.02
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 226.67,
+    "water": true
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 8
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   }
+  ],
+  "cookedYieldGrams": 480,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 onion dosa",
+    "grams": 120
+   }
+  ]
+ },
+ {
+  "id": "podi-dosa",
+  "name": "Podi dosa",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "podi dosai",
+    "lang": "en"
+   },
+   {
+    "text": "gunpowder dosa",
+    "lang": "en"
+   },
+   {
+    "text": "idli podi dosa",
+    "lang": "en"
+   },
+   {
+    "text": "karam dosa",
+    "lang": "en"
+   },
+   {
+    "text": "பொடி தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "पोडी डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "కారం దోశ",
+    "lang": "te"
+   },
+   {
+    "text": "ಪುಡಿ ದೋಸೆ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 100
+   },
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 20
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 50
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 1.2
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 18
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5.2
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 240,
+    "water": true
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 14,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 5
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 6
+   },
+   {
+    "name": "Gingelly (sesame) oil",
+    "fdc": 171016,
+    "grams": 22
+   }
+  ],
+  "cookedYieldGrams": 420,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 podi dosa",
+    "grams": 105
+   }
+  ]
+ },
+ {
+  "id": "uthappam",
+  "name": "Uthappam",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "uttapam",
+    "lang": "en"
+   },
+   {
+    "text": "oothappam",
+    "lang": "en"
+   },
+   {
+    "text": "uthapam",
+    "lang": "en"
+   },
+   {
+    "text": "uttappam",
+    "lang": "en"
+   },
+   {
+    "text": "onion uthappam",
+    "lang": "en"
+   },
+   {
+    "text": "onion tomato uttapam",
+    "lang": "en"
+   },
+   {
+    "text": "vegetable uthappam",
+    "lang": "en"
+   },
+   {
+    "text": "ஊத்தப்பம்",
+    "lang": "ta"
+   },
+   {
+    "text": "வெங்காய ஊத்தப்பம்",
+    "lang": "ta"
+   },
+   {
+    "text": "उत्तपम",
+    "lang": "hi"
+   },
+   {
+    "text": "ఊతప్పం",
+    "lang": "te"
+   },
+   {
+    "text": "ಉತ್ತಪ್ಪ",
+    "lang": "kn"
+   },
+   {
+    "text": "ഊത്തപ്പം",
+    "lang": "ml"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 250
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 80
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 100
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 10
+   },
+   {
+    "name": "Coriander leaves",
+    "fdc": 169997,
+    "grams": 5
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 35
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 480,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 950,
+  "servings": 7,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 uthappam",
+    "grams": 130
+   }
+  ]
+ },
+ {
+  "id": "ven-pongal",
+  "name": "Ven pongal",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "pongal",
+    "lang": "en"
+   },
+   {
+    "text": "khara pongal",
+    "lang": "en"
+   },
+   {
+    "text": "ghee pongal",
+    "lang": "en"
+   },
+   {
+    "text": "milagu pongal",
+    "lang": "en"
+   },
+   {
+    "text": "venn pongal",
+    "lang": "en"
+   },
+   {
+    "text": "வெண் பொங்கல்",
+    "lang": "ta"
+   },
+   {
+    "text": "பொங்கல்",
+    "lang": "ta"
+   },
+   {
+    "text": "வெண்பொங்கல்",
+    "lang": "ta"
+   },
+   {
+    "text": "पोंगल",
+    "lang": "hi"
+   },
+   {
+    "text": "वेन पोंगल",
+    "lang": "hi"
+   },
+   {
+    "text": "కట్టె పొంగలి",
+    "lang": "te"
+   },
+   {
+    "text": "పొంగలి",
+    "lang": "te"
+   },
+   {
+    "text": "ಖಾರ ಪೊಂಗಲ್",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 200
+   },
+   {
+    "name": "Moong dal, dry",
+    "fdc": 174256,
+    "grams": 80,
+    "proxy": "whole mung beans"
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 45
+   },
+   {
+    "name": "Cashew nuts",
+    "fdc": 170162,
+    "grams": 20
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 3
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 4
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 8
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 1100,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1080,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 160
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 230
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "id": "upma",
+  "name": "Upma",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "sauteed and steamed",
+  "aliases": [
+   {
+    "text": "uppuma",
+    "lang": "en"
+   },
+   {
+    "text": "rava upma",
+    "lang": "en"
+   },
+   {
+    "text": "sooji upma",
+    "lang": "en"
+   },
+   {
+    "text": "suji upma",
+    "lang": "en"
+   },
+   {
+    "text": "uppittu",
+    "lang": "en"
+   },
+   {
+    "text": "uppumavu",
+    "lang": "en"
+   },
+   {
+    "text": "உப்புமா",
+    "lang": "ta"
+   },
+   {
+    "text": "ரவா உப்புமா",
+    "lang": "ta"
+   },
+   {
+    "text": "उपमा",
+    "lang": "hi"
+   },
+   {
+    "text": "ഉപ്പുമാവ്",
+    "lang": "ml"
+   },
+   {
+    "text": "ఉప్మా",
+    "lang": "te"
+   },
+   {
+    "text": "ಉಪ್ಪಿಟ್ಟು",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Semolina (rava)",
+    "fdc": 168933,
+    "grams": 200
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 100
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 40
+   },
+   {
+    "name": "French beans",
+    "fdc": 169961,
+    "grams": 30
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 35
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 5
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 5,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 6
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 5
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 600,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 150
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 210
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 220
+   }
+  ]
+ },
+ {
+  "id": "medu-vada",
+  "name": "Medu vada",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "vada",
+    "lang": "en"
+   },
+   {
+    "text": "vadai",
+    "lang": "en"
+   },
+   {
+    "text": "medhu vadai",
+    "lang": "en"
+   },
+   {
+    "text": "ulundu vadai",
+    "lang": "en"
+   },
+   {
+    "text": "urad vada",
+    "lang": "en"
+   },
+   {
+    "text": "uzhunnu vada",
+    "lang": "en"
+   },
+   {
+    "text": "garelu",
+    "lang": "en"
+   },
+   {
+    "text": "uddina vada",
+    "lang": "en"
+   },
+   {
+    "text": "methu vadai",
+    "lang": "en"
+   },
+   {
+    "text": "medu wada",
+    "lang": "en"
+   },
+   {
+    "text": "மெது வடை",
+    "lang": "ta"
+   },
+   {
+    "text": "உளுந்து வடை",
+    "lang": "ta"
+   },
+   {
+    "text": "வடை",
+    "lang": "ta"
+   },
+   {
+    "text": "मेदु वड़ा",
+    "lang": "hi"
+   },
+   {
+    "text": "मेदू वड़ा",
+    "lang": "hi"
+   },
+   {
+    "text": "ഉഴുന്നുവട",
+    "lang": "ml"
+   },
+   {
+    "text": "గారెలు",
+    "lang": "te"
+   },
+   {
+    "text": "ಉದ್ದಿನ ವಡೆ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 250
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 50
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 8
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 6
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 2
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 180,
+    "water": true
+   },
+   {
+    "name": "Frying oil",
+    "fdc": 171017,
+    "grams": 500,
+    "uptake": 0.13
+   }
+  ],
+  "cookedYieldGrams": 500,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 vada",
+    "grams": 45
+   }
+  ]
+ },
+ {
+  "id": "appam",
+  "name": "Appam",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled and steamed",
+  "aliases": [
+   {
+    "text": "palappam",
+    "lang": "en"
+   },
+   {
+    "text": "aappam",
+    "lang": "en"
+   },
+   {
+    "text": "hoppers",
+    "lang": "en"
+   },
+   {
+    "text": "vellayappam",
+    "lang": "en"
+   },
+   {
+    "text": "lace appam",
+    "lang": "en"
+   },
+   {
+    "text": "ஆப்பம்",
+    "lang": "ta"
+   },
+   {
+    "text": "അപ്പം",
+    "lang": "ml"
+   },
+   {
+    "text": "പാലപ്പം",
+    "lang": "ml"
+   },
+   {
+    "text": "വെള്ളയപ്പം",
+    "lang": "ml"
+   },
+   {
+    "text": "अप्पम",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 250
+   },
+   {
+    "name": "White rice, cooked",
+    "fdc": 169757,
+    "grams": 60
+   },
+   {
+    "name": "Coconut milk",
+    "fdc": 170172,
+    "grams": 90
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 12
+   },
+   {
+    "name": "Dry yeast",
+    "fdc": 175043,
+    "grams": 2
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 330,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 690,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 appam",
+    "grams": 60
+   }
+  ]
+ },
+ {
+  "id": "idiyappam",
+  "name": "Idiyappam",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "steamed",
+  "aliases": [
+   {
+    "text": "string hoppers",
+    "lang": "en"
+   },
+   {
+    "text": "idiappam",
+    "lang": "en"
+   },
+   {
+    "text": "nool puttu",
+    "lang": "en"
+   },
+   {
+    "text": "noolappam",
+    "lang": "en"
+   },
+   {
+    "text": "nooputtu",
+    "lang": "en"
+   },
+   {
+    "text": "semige",
+    "lang": "en"
+   },
+   {
+    "text": "இடியாப்பம்",
+    "lang": "ta"
+   },
+   {
+    "text": "ഇടിയപ്പം",
+    "lang": "ml"
+   },
+   {
+    "text": "നൂൽപ്പുട്ട്",
+    "lang": "ml"
+   },
+   {
+    "text": "इडियप्पम",
+    "lang": "hi"
+   },
+   {
+    "text": "ಶಾವಿಗೆ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 250
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 6
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 350,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 590,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 idiyappam",
+    "grams": 45
+   }
+  ]
+ },
+ {
+  "id": "puttu",
+  "name": "Puttu",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "steamed",
+  "aliases": [
+   {
+    "text": "pittu",
+    "lang": "en"
+   },
+   {
+    "text": "rice puttu",
+    "lang": "en"
+   },
+   {
+    "text": "ari puttu",
+    "lang": "en"
+   },
+   {
+    "text": "arisi puttu",
+    "lang": "en"
+   },
+   {
+    "text": "புட்டு",
+    "lang": "ta"
+   },
+   {
+    "text": "அரிசி புட்டு",
+    "lang": "ta"
+   },
+   {
+    "text": "പുട്ട്",
+    "lang": "ml"
+   },
+   {
+    "text": "पुट्टु",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 250
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 90
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 260,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 590,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 cylinder",
+    "grams": 150
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup, crumbled",
+    "grams": 140
+   }
+  ]
+ },
+ {
+  "id": "poori",
+  "name": "Poori",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "puri",
+    "lang": "en"
+   },
+   {
+    "text": "pooris",
+    "lang": "en"
+   },
+   {
+    "text": "puris",
+    "lang": "en"
+   },
+   {
+    "text": "poori bread",
+    "lang": "en"
+   },
+   {
+    "text": "wheat poori",
+    "lang": "en"
+   },
+   {
+    "text": "பூரி",
+    "lang": "ta"
+   },
+   {
+    "text": "पूरी",
+    "lang": "hi"
+   },
+   {
+    "text": "പൂരി",
+    "lang": "ml"
+   },
+   {
+    "text": "పూరీ",
+    "lang": "te"
+   },
+   {
+    "text": "ಪೂರಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Whole wheat flour (atta)",
+    "fdc": 168893,
+    "grams": 250
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 8
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 135,
+    "water": true
+   },
+   {
+    "name": "Frying oil",
+    "fdc": 171017,
+    "grams": 500,
+    "uptake": 0.11
+   }
+  ],
+  "cookedYieldGrams": 390,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 poori",
+    "grams": 26
+   }
+  ]
+ },
+ {
+  "id": "adai",
+  "name": "Adai",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "adai dosa",
+    "lang": "en"
+   },
+   {
+    "text": "adai dosai",
+    "lang": "en"
+   },
+   {
+    "text": "mixed lentil dosa",
+    "lang": "en"
+   },
+   {
+    "text": "lentil crepe adai",
+    "lang": "en"
+   },
+   {
+    "text": "அடை",
+    "lang": "ta"
+   },
+   {
+    "text": "அடை தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "अडई",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 150
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 60,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Toor dal, dry",
+    "fdc": 172436,
+    "grams": 60
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 30
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 5
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 80
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 5,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 45
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 380,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 700,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 adai",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "id": "pesarattu",
+  "name": "Pesarattu",
+  "cuisine": "south-indian",
+  "category": "breakfast",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "pesarattu dosa",
+    "lang": "en"
+   },
+   {
+    "text": "green gram dosa",
+    "lang": "en"
+   },
+   {
+    "text": "moong dal dosa",
+    "lang": "en"
+   },
+   {
+    "text": "moong dosa",
+    "lang": "en"
+   },
+   {
+    "text": "pachai payaru dosai",
+    "lang": "en"
+   },
+   {
+    "text": "pasi payaru dosai",
+    "lang": "en"
+   },
+   {
+    "text": "பெசரட்டு",
+    "lang": "ta"
+   },
+   {
+    "text": "பச்சைப்பயறு தோசை",
+    "lang": "ta"
+   },
+   {
+    "text": "పెసరట్టు",
+    "lang": "te"
+   },
+   {
+    "text": "पेसरट्टू",
+    "lang": "hi"
+   },
+   {
+    "text": "मूंग डोसा",
+    "lang": "hi"
+   },
+   {
+    "text": "ಹೆಸರುಬೇಳೆ ದೋಸೆ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Whole green gram, dry",
+    "fdc": 174256,
+    "grams": 200
+   },
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 30
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 60
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 10
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 10
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 30
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 330,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 590,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 pesarattu",
+    "grams": 90
+   }
+  ]
+ },
+ {
+  "id": "kuzhi-paniyaram",
+  "name": "Kuzhi paniyaram",
+  "cuisine": "south-indian",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "pan-fried",
+  "aliases": [
+   {
+    "text": "paniyaram",
+    "lang": "en"
+   },
+   {
+    "text": "kuli paniyaram",
+    "lang": "en"
+   },
+   {
+    "text": "kara paniyaram",
+    "lang": "en"
+   },
+   {
+    "text": "paddu",
+    "lang": "en"
+   },
+   {
+    "text": "gunta ponganalu",
+    "lang": "en"
+   },
+   {
+    "text": "gundu ponganalu",
+    "lang": "en"
+   },
+   {
+    "text": "appe",
+    "lang": "en"
+   },
+   {
+    "text": "குழிப்பணியாரம்",
+    "lang": "ta"
+   },
+   {
+    "text": "பணியாரம்",
+    "lang": "ta"
+   },
+   {
+    "text": "காரப் பணியாரம்",
+    "lang": "ta"
+   },
+   {
+    "text": "గుంత పొంగణాలు",
+    "lang": "te"
+   },
+   {
+    "text": "ಪಡ್ಡು",
+    "lang": "kn"
+   },
+   {
+    "text": "ಗುಂಡುಪೊಂಗ್ಲು",
+    "lang": "kn"
+   },
+   {
+    "text": "अप्पे",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 200
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 50
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 80
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 8
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 8,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 45
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 380,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 680,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 paniyaram",
+    "grams": 25
+   }
+  ]
+ },
+ {
+  "id": "sambar",
+  "name": "Sambar",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "sambhar",
+    "lang": "en"
+   },
+   {
+    "text": "saambar",
+    "lang": "en"
+   },
+   {
+    "text": "sambaar",
+    "lang": "en"
+   },
+   {
+    "text": "sambar with vegetables",
+    "lang": "en"
+   },
+   {
+    "text": "vegetable sambar",
+    "lang": "en"
+   },
+   {
+    "text": "சாம்பார்",
+    "lang": "ta"
+   },
+   {
+    "text": "सांभर",
+    "lang": "hi"
+   },
+   {
+    "text": "सांबर",
+    "lang": "hi"
+   },
+   {
+    "text": "സാമ്പാർ",
+    "lang": "ml"
+   },
+   {
+    "text": "സാമ്പാര്‍",
+    "lang": "ml"
+   },
+   {
+    "text": "సాంబార్",
+    "lang": "te"
+   },
+   {
+    "text": "సాంబారు",
+    "lang": "te"
+   },
+   {
+    "text": "ಸಾಂಬಾರ್",
+    "lang": "kn"
+   },
+   {
+    "text": "ಸಾಂಬಾರು",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Toor dal, dry",
+    "fdc": 172436,
+    "grams": 100
+   },
+   {
+    "name": "Drumstick pods",
+    "fdc": 170483,
+    "grams": 80,
+    "edible": 0.5
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 60
+   },
+   {
+    "name": "Small onions (sambar onion)",
+    "fdc": 170000,
+    "grams": 80,
+    "proxy": "common onion"
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 100
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 15
+   },
+   {
+    "name": "Sambar powder",
+    "fdc": 170924,
+    "grams": 15,
+    "proxy": "curry powder"
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 18
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 1
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 2
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Coriander leaves",
+    "fdc": 169997,
+    "grams": 5
+   },
+   {
+    "name": "Jaggery",
+    "fdc": 168833,
+    "grams": 5,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 12
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 900,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1150,
+  "servings": 7,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 160
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 240
+   }
+  ]
+ },
+ {
+  "id": "sambar-rice",
+  "name": "Sambar rice",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "sambar sadam",
+    "lang": "en"
+   },
+   {
+    "text": "sambhar rice",
+    "lang": "en"
+   },
+   {
+    "text": "sambar saadham",
+    "lang": "en"
+   },
+   {
+    "text": "bisi bele bath",
+    "lang": "en"
+   },
+   {
+    "text": "bisibelebath",
+    "lang": "en"
+   },
+   {
+    "text": "sambar satham",
+    "lang": "en"
+   },
+   {
+    "text": "சாம்பார் சாதம்",
+    "lang": "ta"
+   },
+   {
+    "text": "सांभर चावल",
+    "lang": "hi"
+   },
+   {
+    "text": "सांबर राइस",
+    "lang": "hi"
+   },
+   {
+    "text": "ಬಿಸಿಬೇಳೆ ಬಾತ್",
+    "lang": "kn"
+   },
+   {
+    "text": "సాంబార్ అన్నం",
+    "lang": "te"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Parboiled rice, dry",
+    "fdc": 169758,
+    "grams": 200
+   },
+   {
+    "name": "Toor dal, dry",
+    "fdc": 172436,
+    "grams": 90
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 60
+   },
+   {
+    "name": "French beans",
+    "fdc": 169961,
+    "grams": 50
+   },
+   {
+    "name": "Small onions (sambar onion)",
+    "fdc": 170000,
+    "grams": 80,
+    "proxy": "common onion"
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 100
+   },
+   {
+    "name": "Drumstick pods",
+    "fdc": 170483,
+    "grams": 60,
+    "edible": 0.5
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 18
+   },
+   {
+    "name": "Sambar powder",
+    "fdc": 170924,
+    "grams": 18,
+    "proxy": "curry powder"
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 25
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 12
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 13
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 1150,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1450,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 230
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 300
+   },
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 160
+   }
+  ]
+ },
+ {
+  "id": "curd-rice",
+  "name": "Curd rice",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "mixed",
+  "aliases": [
+   {
+    "text": "thayir sadam",
+    "lang": "en"
+   },
+   {
+    "text": "thayir saadham",
+    "lang": "en"
+   },
+   {
+    "text": "yogurt rice",
+    "lang": "en"
+   },
+   {
+    "text": "yoghurt rice",
+    "lang": "en"
+   },
+   {
+    "text": "dahi chawal",
+    "lang": "en"
+   },
+   {
+    "text": "perugu annam",
+    "lang": "en"
+   },
+   {
+    "text": "mosaranna",
+    "lang": "en"
+   },
+   {
+    "text": "thayir satham",
+    "lang": "en"
+   },
+   {
+    "text": "daddojanam",
+    "lang": "en"
+   },
+   {
+    "text": "தயிர் சாதம்",
+    "lang": "ta"
+   },
+   {
+    "text": "दही चावल",
+    "lang": "hi"
+   },
+   {
+    "text": "పెరుగు అన్నం",
+    "lang": "te"
+   },
+   {
+    "text": "దద్దోజనం",
+    "lang": "te"
+   },
+   {
+    "text": "ಮೊಸರನ್ನ",
+    "lang": "kn"
+   },
+   {
+    "text": "തൈര് സാദം",
+    "lang": "ml"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 150
+   },
+   {
+    "name": "Curd (whole milk yogurt)",
+    "fdc": 171284,
+    "grams": 350
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 100
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 10
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 3
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 5
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 6
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Coriander leaves",
+    "fdc": 169997,
+    "grams": 4
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 400,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 900,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 220
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 280
+   },
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "id": "lemon-rice",
+  "name": "Lemon rice",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "tempered",
+  "aliases": [
+   {
+    "text": "elumichai sadam",
+    "lang": "en"
+   },
+   {
+    "text": "lemon sadam",
+    "lang": "en"
+   },
+   {
+    "text": "chitranna",
+    "lang": "en"
+   },
+   {
+    "text": "nimbu chawal",
+    "lang": "en"
+   },
+   {
+    "text": "nimmakaya pulihora",
+    "lang": "en"
+   },
+   {
+    "text": "elumichai saadham",
+    "lang": "en"
+   },
+   {
+    "text": "எலுமிச்சை சாதம்",
+    "lang": "ta"
+   },
+   {
+    "text": "லெமன் சாதம்",
+    "lang": "ta"
+   },
+   {
+    "text": "नींबू चावल",
+    "lang": "hi"
+   },
+   {
+    "text": "लेमन राइस",
+    "lang": "hi"
+   },
+   {
+    "text": "నిమ్మకాయ పులిహోర",
+    "lang": "te"
+   },
+   {
+    "text": "ಚಿತ್ರಾನ್ನ",
+    "lang": "kn"
+   },
+   {
+    "text": "നാരങ്ങ ചോറ്",
+    "lang": "ml"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 200
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 40
+   },
+   {
+    "name": "Peanuts",
+    "fdc": 172430,
+    "grams": 30
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 30
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 8,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 5
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 8
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 430,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 690,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 180
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 250
+   },
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 130
+   }
+  ]
+ },
+ {
+  "id": "tamarind-rice",
+  "name": "Tamarind rice",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "tempered",
+  "aliases": [
+   {
+    "text": "puliyodarai",
+    "lang": "en"
+   },
+   {
+    "text": "puliyodharai",
+    "lang": "en"
+   },
+   {
+    "text": "puliyogare",
+    "lang": "en"
+   },
+   {
+    "text": "pulihora",
+    "lang": "en"
+   },
+   {
+    "text": "puli sadam",
+    "lang": "en"
+   },
+   {
+    "text": "puliyotharai",
+    "lang": "en"
+   },
+   {
+    "text": "imli chawal",
+    "lang": "en"
+   },
+   {
+    "text": "புளியோதரை",
+    "lang": "ta"
+   },
+   {
+    "text": "புளி சாதம்",
+    "lang": "ta"
+   },
+   {
+    "text": "పులిహోర",
+    "lang": "te"
+   },
+   {
+    "text": "చింతపండు పులిహోర",
+    "lang": "te"
+   },
+   {
+    "text": "ಪುಳಿಯೋಗರೆ",
+    "lang": "kn"
+   },
+   {
+    "text": "इमली चावल",
+    "lang": "hi"
+   },
+   {
+    "text": "पुलिहोरा",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 200
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 30
+   },
+   {
+    "name": "Gingelly (sesame) oil",
+    "fdc": 171016,
+    "grams": 40
+   },
+   {
+    "name": "Peanuts",
+    "fdc": 172430,
+    "grams": 30
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 10,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 5
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 5
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 1
+   },
+   {
+    "name": "Coriander powder",
+    "fdc": 170922,
+    "grams": 4
+   },
+   {
+    "name": "Jaggery",
+    "fdc": 168833,
+    "grams": 5,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 470,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 710,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 180
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 250
+   },
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 130
+   }
+  ]
+ },
+ {
+  "id": "tomato-rice",
+  "name": "Tomato rice",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "thakkali sadam",
+    "lang": "en"
+   },
+   {
+    "text": "thakkali saadham",
+    "lang": "en"
+   },
+   {
+    "text": "tomato bath",
+    "lang": "en"
+   },
+   {
+    "text": "tomato sadam",
+    "lang": "en"
+   },
+   {
+    "text": "thakkali satham",
+    "lang": "en"
+   },
+   {
+    "text": "tamatar chawal",
+    "lang": "en"
+   },
+   {
+    "text": "தக்காளி சாதம்",
+    "lang": "ta"
+   },
+   {
+    "text": "टमाटर चावल",
+    "lang": "hi"
+   },
+   {
+    "text": "టమాటా రైస్",
+    "lang": "te"
+   },
+   {
+    "text": "టమాటా అన్నం",
+    "lang": "te"
+   },
+   {
+    "text": "ಟೊಮೇಟೊ ಬಾತ್",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 200
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 300
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 35
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 5
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 3
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 1
+   },
+   {
+    "name": "Cloves",
+    "fdc": 171321,
+    "grams": 0.5
+   },
+   {
+    "name": "Mint leaves",
+    "fdc": 173475,
+    "grams": 5
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 350,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 860,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 190
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 260
+   },
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 140
+   }
+  ]
+ },
+ {
+  "id": "coconut-rice",
+  "name": "Coconut rice (South Indian)",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "tempered",
+  "aliases": [
+   {
+    "text": "thengai sadam",
+    "lang": "en"
+   },
+   {
+    "text": "thengai saadham",
+    "lang": "en"
+   },
+   {
+    "text": "kobbari annam",
+    "lang": "en"
+   },
+   {
+    "text": "nariyal chawal",
+    "lang": "en"
+   },
+   {
+    "text": "south indian coconut rice",
+    "lang": "en"
+   },
+   {
+    "text": "thengai satham",
+    "lang": "en"
+   },
+   {
+    "text": "தேங்காய் சாதம்",
+    "lang": "ta"
+   },
+   {
+    "text": "नारियल चावल",
+    "lang": "hi"
+   },
+   {
+    "text": "కొబ్బరి అన్నం",
+    "lang": "te"
+   },
+   {
+    "text": "ಕಾಯಿ ಅನ್ನ",
+    "lang": "kn"
+   },
+   {
+    "text": "തേങ്ങാ ചോറ്",
+    "lang": "ml"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White rice, dry",
+    "fdc": 169756,
+    "grams": 200
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 120
+   },
+   {
+    "name": "Coconut oil",
+    "fdc": 171412,
+    "grams": 25
+   },
+   {
+    "name": "Cashew nuts",
+    "fdc": 170162,
+    "grams": 15
+   },
+   {
+    "name": "Chana dal, dry",
+    "fdc": 173756,
+    "grams": 8,
+    "proxy": "whole chickpeas"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 5
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 6
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 430,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 760,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 180
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 250
+   },
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 130
+   }
+  ]
+ },
+ {
+  "id": "rasam",
+  "name": "Rasam",
+  "cuisine": "south-indian",
+  "category": "soup",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "tomato rasam",
+    "lang": "en"
+   },
+   {
+    "text": "pepper rasam",
+    "lang": "en"
+   },
+   {
+    "text": "milagu rasam",
+    "lang": "en"
+   },
+   {
+    "text": "thakkali rasam",
+    "lang": "en"
+   },
+   {
+    "text": "chaaru",
+    "lang": "en"
+   },
+   {
+    "text": "charu",
+    "lang": "en"
+   },
+   {
+    "text": "saaru",
+    "lang": "en"
+   },
+   {
+    "text": "puli rasam",
+    "lang": "en"
+   },
+   {
+    "text": "ரசம்",
+    "lang": "ta"
+   },
+   {
+    "text": "மிளகு ரசம்",
+    "lang": "ta"
+   },
+   {
+    "text": "தக்காளி ரசம்",
+    "lang": "ta"
+   },
+   {
+    "text": "रसम",
+    "lang": "hi"
+   },
+   {
+    "text": "രസം",
+    "lang": "ml"
+   },
+   {
+    "text": "రసం",
+    "lang": "te"
+   },
+   {
+    "text": "చారు",
+    "lang": "te"
+   },
+   {
+    "text": "ರಸಂ",
+    "lang": "kn"
+   },
+   {
+    "text": "ಸಾರು",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 200
+   },
+   {
+    "name": "Toor dal, dry",
+    "fdc": 172436,
+    "grams": 20
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 12
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 4
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 4
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 2
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 8
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Coriander leaves",
+    "fdc": 169997,
+    "grams": 6
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 850,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 950,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 150
+   },
+   {
+    "unit": "tumbler",
+    "label": "1 tumbler",
+    "grams": 180
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "id": "vegetable-kootu",
+  "name": "Vegetable kootu",
+  "cuisine": "south-indian",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "kootu",
+    "lang": "en"
+   },
+   {
+    "text": "poosanikai kootu",
+    "lang": "en"
+   },
+   {
+    "text": "mixed vegetable kootu",
+    "lang": "en"
+   },
+   {
+    "text": "pusanikkai kootu",
+    "lang": "en"
+   },
+   {
+    "text": "dal vegetable stew kootu",
+    "lang": "en"
+   },
+   {
+    "text": "கூட்டு",
+    "lang": "ta"
+   },
+   {
+    "text": "காய்கறி கூட்டு",
+    "lang": "ta"
+   },
+   {
+    "text": "பூசணிக்காய் கூட்டு",
+    "lang": "ta"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Moong dal, dry",
+    "fdc": 174256,
+    "grams": 80,
+    "proxy": "whole mung beans"
+   },
+   {
+    "name": "Ash gourd",
+    "fdc": 169232,
+    "grams": 300,
+    "proxy": "bottle gourd (calabash)"
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 50
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 6
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 12
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 3
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 450,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 780,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 150
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "id": "beans-poriyal",
+  "name": "Beans poriyal",
+  "cuisine": "south-indian",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "poriyal",
+    "lang": "en"
+   },
+   {
+    "text": "green beans poriyal",
+    "lang": "en"
+   },
+   {
+    "text": "beans thoran",
+    "lang": "en"
+   },
+   {
+    "text": "beans palya",
+    "lang": "en"
+   },
+   {
+    "text": "beans fry south indian",
+    "lang": "en"
+   },
+   {
+    "text": "beans porial",
+    "lang": "en"
+   },
+   {
+    "text": "பீன்ஸ் பொரியல்",
+    "lang": "ta"
+   },
+   {
+    "text": "பொரியல்",
+    "lang": "ta"
+   },
+   {
+    "text": "ബീൻസ് തോരൻ",
+    "lang": "ml"
+   },
+   {
+    "text": "ಬೀನ್ಸ್ ಪಲ್ಯ",
+    "lang": "kn"
+   },
+   {
+    "text": "बीन्स पोरियल",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "French beans",
+    "fdc": 169961,
+    "grams": 400
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 40
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 50
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 15
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 5
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 2
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 80,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 440,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 110
+   },
+   {
+    "unit": "serving",
+    "label": "1 small side",
+    "grams": 60
+   }
+  ]
+ },
+ {
+  "id": "cabbage-poriyal",
+  "name": "Cabbage poriyal",
+  "cuisine": "south-indian",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "stir-fried",
+  "aliases": [
+   {
+    "text": "cabbage thoran",
+    "lang": "en"
+   },
+   {
+    "text": "muttaikose poriyal",
+    "lang": "en"
+   },
+   {
+    "text": "cabbage palya",
+    "lang": "en"
+   },
+   {
+    "text": "muttaikos poriyal",
+    "lang": "en"
+   },
+   {
+    "text": "cabbage porial",
+    "lang": "en"
+   },
+   {
+    "text": "முட்டைக்கோஸ் பொரியல்",
+    "lang": "ta"
+   },
+   {
+    "text": "கோஸ் பொரியல்",
+    "lang": "ta"
+   },
+   {
+    "text": "കാബേജ് തോരൻ",
+    "lang": "ml"
+   },
+   {
+    "text": "ಎಲೆಕೋಸು ಪಲ್ಯ",
+    "lang": "kn"
+   },
+   {
+    "text": "पत्ता गोभी पोरियल",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Cabbage",
+    "fdc": 169975,
+    "grams": 400
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 40
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 40
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 15
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 5
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 6
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 50,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 410,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 100
+   },
+   {
+    "unit": "serving",
+    "label": "1 small side",
+    "grams": 60
+   }
+  ]
+ },
+ {
+  "id": "avial",
+  "name": "Avial",
+  "cuisine": "south-indian",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "aviyal",
+    "lang": "en"
+   },
+   {
+    "text": "avial curry",
+    "lang": "en"
+   },
+   {
+    "text": "mixed vegetable avial",
+    "lang": "en"
+   },
+   {
+    "text": "அவியல்",
+    "lang": "ta"
+   },
+   {
+    "text": "അവിയൽ",
+    "lang": "ml"
+   },
+   {
+    "text": "अवियल",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Elephant yam",
+    "fdc": 170071,
+    "grams": 100,
+    "proxy": "yam"
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 80
+   },
+   {
+    "name": "French beans",
+    "fdc": 169961,
+    "grams": 80
+   },
+   {
+    "name": "Raw banana (green plantain)",
+    "fdc": 168215,
+    "grams": 100
+   },
+   {
+    "name": "Drumstick pods",
+    "fdc": 170483,
+    "grams": 100,
+    "edible": 0.5
+   },
+   {
+    "name": "Ash gourd",
+    "fdc": 169232,
+    "grams": 100,
+    "proxy": "bottle gourd (calabash)"
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 100
+   },
+   {
+    "name": "Curd (whole milk yogurt)",
+    "fdc": 171284,
+    "grams": 100
+   },
+   {
+    "name": "Coconut oil",
+    "fdc": 171412,
+    "grams": 15
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 8
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 5,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 250,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 850,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 150
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 220
+   }
+  ]
+ },
+ {
+  "id": "coconut-chutney",
+  "name": "Coconut chutney",
+  "cuisine": "south-indian",
+  "category": "condiment",
+  "state": "cooked",
+  "preparation": "ground",
+  "aliases": [
+   {
+    "text": "thengai chutney",
+    "lang": "en"
+   },
+   {
+    "text": "nariyal chutney",
+    "lang": "en"
+   },
+   {
+    "text": "white chutney",
+    "lang": "en"
+   },
+   {
+    "text": "kobbari chutney",
+    "lang": "en"
+   },
+   {
+    "text": "thenga chutney",
+    "lang": "en"
+   },
+   {
+    "text": "தேங்காய் சட்னி",
+    "lang": "ta"
+   },
+   {
+    "text": "नारियल चटनी",
+    "lang": "hi"
+   },
+   {
+    "text": "नारियल की चटनी",
+    "lang": "hi"
+   },
+   {
+    "text": "തേങ്ങാ ചട്നി",
+    "lang": "ml"
+   },
+   {
+    "text": "కొబ్బరి చట్నీ",
+    "lang": "te"
+   },
+   {
+    "text": "కొబ్బరి పచ్చడి",
+    "lang": "te"
+   },
+   {
+    "text": "ಕಾಯಿ ಚಟ್ನಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 120
+   },
+   {
+    "name": "Roasted gram (pottukadalai)",
+    "fdc": 173756,
+    "grams": 25,
+    "proxy": "dry chickpeas"
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 6
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 4
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 8
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 2
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 2,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 170,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 330,
+  "servings": 8,
+  "portions": [
+   {
+    "unit": "tablespoon",
+    "label": "1 tablespoon",
+    "grams": 15
+   },
+   {
+    "unit": "ladle",
+    "label": "1 small ladle",
+    "grams": 40
+   },
+   {
+    "unit": "katori",
+    "label": "1 small katori",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "id": "tomato-chutney",
+  "name": "Tomato chutney",
+  "cuisine": "south-indian",
+  "category": "condiment",
+  "state": "cooked",
+  "preparation": "sauteed and ground",
+  "aliases": [
+   {
+    "text": "thakkali chutney",
+    "lang": "en"
+   },
+   {
+    "text": "tomato thokku",
+    "lang": "en"
+   },
+   {
+    "text": "tamatar chutney",
+    "lang": "en"
+   },
+   {
+    "text": "onion tomato chutney",
+    "lang": "en"
+   },
+   {
+    "text": "kara chutney",
+    "lang": "en"
+   },
+   {
+    "text": "red chutney",
+    "lang": "en"
+   },
+   {
+    "text": "தக்காளி சட்னி",
+    "lang": "ta"
+   },
+   {
+    "text": "கார சட்னி",
+    "lang": "ta"
+   },
+   {
+    "text": "टमाटर की चटनी",
+    "lang": "hi"
+   },
+   {
+    "text": "टमाटर चटनी",
+    "lang": "hi"
+   },
+   {
+    "text": "టమాటా పచ్చడి",
+    "lang": "te"
+   },
+   {
+    "text": "టమాటా చట్నీ",
+    "lang": "te"
+   },
+   {
+    "text": "തക്കാളി ചട്നി",
+    "lang": "ml"
+   },
+   {
+    "text": "ಟೊಮೇಟೊ ಚಟ್ನಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 400
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 150
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 5
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 4
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 25
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 5
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   }
+  ],
+  "cookedYieldGrams": 360,
+  "servings": 8,
+  "portions": [
+   {
+    "unit": "tablespoon",
+    "label": "1 tablespoon",
+    "grams": 15
+   },
+   {
+    "unit": "ladle",
+    "label": "1 small ladle",
+    "grams": 40
+   },
+   {
+    "unit": "katori",
+    "label": "1 small katori",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "id": "peanut-chutney",
+  "name": "Peanut chutney",
+  "cuisine": "south-indian",
+  "category": "condiment",
+  "state": "cooked",
+  "preparation": "ground",
+  "aliases": [
+   {
+    "text": "groundnut chutney",
+    "lang": "en"
+   },
+   {
+    "text": "verkadalai chutney",
+    "lang": "en"
+   },
+   {
+    "text": "palli chutney",
+    "lang": "en"
+   },
+   {
+    "text": "kadalai chutney",
+    "lang": "en"
+   },
+   {
+    "text": "moongphali chutney",
+    "lang": "en"
+   },
+   {
+    "text": "shengdana chutney",
+    "lang": "en"
+   },
+   {
+    "text": "வேர்க்கடலை சட்னி",
+    "lang": "ta"
+   },
+   {
+    "text": "கடலை சட்னி",
+    "lang": "ta"
+   },
+   {
+    "text": "मूंगफली की चटनी",
+    "lang": "hi"
+   },
+   {
+    "text": "పల్లీ చట్నీ",
+    "lang": "te"
+   },
+   {
+    "text": "పల్లి పచ్చడి",
+    "lang": "te"
+   },
+   {
+    "text": "ಕಡಲೆಕಾಯಿ ಚಟ್ನಿ",
+    "lang": "kn"
+   },
+   {
+    "text": "ಶೇಂಗಾ ಚಟ್ನಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Peanuts",
+    "fdc": 172430,
+    "grams": 100
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 4
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 4
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 5
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 10
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 2,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 190,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 310,
+  "servings": 8,
+  "portions": [
+   {
+    "unit": "tablespoon",
+    "label": "1 tablespoon",
+    "grams": 15
+   },
+   {
+    "unit": "ladle",
+    "label": "1 small ladle",
+    "grams": 40
+   },
+   {
+    "unit": "katori",
+    "label": "1 small katori",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "id": "chicken-65",
+  "name": "Chicken 65",
+  "cuisine": "south-indian",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "chicken sixty five",
+    "lang": "en"
+   },
+   {
+    "text": "chilli chicken 65",
+    "lang": "en"
+   },
+   {
+    "text": "chicken 65 boneless",
+    "lang": "en"
+   },
+   {
+    "text": "சிக்கன் 65",
+    "lang": "ta"
+   },
+   {
+    "text": "चिकन 65",
+    "lang": "hi"
+   },
+   {
+    "text": "ചിക്കൻ 65",
+    "lang": "ml"
+   },
+   {
+    "text": "చికెన్ 65",
+    "lang": "te"
+   },
+   {
+    "text": "ಚಿಕನ್ 65",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken, boneless skinless",
+    "fdc": 171052,
+    "grams": 500
+   },
+   {
+    "name": "Curd (whole milk yogurt)",
+    "fdc": 171284,
+    "grams": 50
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 50
+   },
+   {
+    "name": "Corn starch",
+    "fdc": 169698,
+    "grams": 40
+   },
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 20
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 8
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 8
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 10
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 5,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Frying oil",
+    "fdc": 171017,
+    "grams": 600,
+    "uptake": 0.08
+   }
+  ],
+  "cookedYieldGrams": 580,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 piece",
+    "grams": 25
+   },
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 180
+   }
+  ]
+ },
+ {
+  "id": "chicken-chettinad",
+  "name": "Chicken Chettinad",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "chettinad chicken",
+    "lang": "en"
+   },
+   {
+    "text": "chettinadu chicken",
+    "lang": "en"
+   },
+   {
+    "text": "chettinad chicken curry",
+    "lang": "en"
+   },
+   {
+    "text": "chicken chettinadu",
+    "lang": "en"
+   },
+   {
+    "text": "chettinad kozhi kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "செட்டிநாடு சிக்கன்",
+    "lang": "ta"
+   },
+   {
+    "text": "செட்டிநாடு கோழி குழம்பு",
+    "lang": "ta"
+   },
+   {
+    "text": "चिकन चेट्टीनाड",
+    "lang": "hi"
+   },
+   {
+    "text": "చెట్టినాడ్ చికెన్",
+    "lang": "te"
+   },
+   {
+    "text": "ചെട്ടിനാട് ചിക്കൻ",
+    "lang": "ml"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chicken, boneless skinless",
+    "fdc": 171052,
+    "grams": 600
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 200
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 150
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 40
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 50
+   },
+   {
+    "name": "Coriander powder",
+    "fdc": 170922,
+    "grams": 8
+   },
+   {
+    "name": "Fennel seeds",
+    "fdc": 171323,
+    "grams": 4
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 5
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Poppy seeds",
+    "fdc": 171330,
+    "grams": 5
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 5
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 10
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 15
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 1
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 5,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 250,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1000,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 170
+   },
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 200
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   }
+  ]
+ },
+ {
+  "id": "south-indian-fish-curry",
+  "name": "Fish curry (South Indian)",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "meen kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "meen kulambu",
+    "lang": "en"
+   },
+   {
+    "text": "meen curry",
+    "lang": "en"
+   },
+   {
+    "text": "south indian fish curry",
+    "lang": "en"
+   },
+   {
+    "text": "chepala pulusu",
+    "lang": "en"
+   },
+   {
+    "text": "fish kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "meen kozhambu",
+    "lang": "en"
+   },
+   {
+    "text": "indian fish curry",
+    "lang": "en"
+   },
+   {
+    "text": "மீன் குழம்பு",
+    "lang": "ta"
+   },
+   {
+    "text": "മീൻ കറി",
+    "lang": "ml"
+   },
+   {
+    "text": "చేపల పులుసు",
+    "lang": "te"
+   },
+   {
+    "text": "ಮೀನು ಸಾರು",
+    "lang": "kn"
+   },
+   {
+    "text": "मछली करी",
+    "lang": "hi"
+   },
+   {
+    "text": "मछली की करी",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Seer fish (king mackerel)",
+    "fdc": 175122,
+    "grams": 500
+   },
+   {
+    "name": "Small onions (sambar onion)",
+    "fdc": 170000,
+    "grams": 120,
+    "proxy": "common onion"
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 150
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 25
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 30
+   },
+   {
+    "name": "Gingelly (sesame) oil",
+    "fdc": 171016,
+    "grams": 35
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 8
+   },
+   {
+    "name": "Coriander powder",
+    "fdc": 170922,
+    "grams": 10
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 2
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 20
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 1
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 5,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 12
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 500,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1130,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 170
+   },
+   {
+    "unit": "serving",
+    "label": "1 fish piece with gravy",
+    "grams": 190
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   }
+  ],
+  "notes": "Fish weight is edible flesh."
+ },
+ {
+  "id": "indian-fish-fry",
+  "name": "Fish fry (South Indian)",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "shallow-fried",
+  "aliases": [
+   {
+    "text": "fish fry",
+    "lang": "en"
+   },
+   {
+    "text": "meen varuval",
+    "lang": "en"
+   },
+   {
+    "text": "masala fish fry",
+    "lang": "en"
+   },
+   {
+    "text": "meen fry",
+    "lang": "en"
+   },
+   {
+    "text": "meen porichathu",
+    "lang": "en"
+   },
+   {
+    "text": "indian fish fry",
+    "lang": "en"
+   },
+   {
+    "text": "vanjaram fry",
+    "lang": "en"
+   },
+   {
+    "text": "vanjaram varuval",
+    "lang": "en"
+   },
+   {
+    "text": "மீன் வறுவல்",
+    "lang": "ta"
+   },
+   {
+    "text": "வஞ்சிரம் வறுவல்",
+    "lang": "ta"
+   },
+   {
+    "text": "മീൻ വറുത്തത്",
+    "lang": "ml"
+   },
+   {
+    "text": "മീൻ പൊരിച്ചത്",
+    "lang": "ml"
+   },
+   {
+    "text": "చేపల వేపుడు",
+    "lang": "te"
+   },
+   {
+    "text": "ಮೀನು ಫ್ರೈ",
+    "lang": "kn"
+   },
+   {
+    "text": "मछली फ्राई",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Seer fish (king mackerel)",
+    "fdc": 175122,
+    "grams": 500
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 10
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 2
+   },
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 15
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 8
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 15
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 8
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 200,
+    "uptake": 0.2
+   }
+  ],
+  "cookedYieldGrams": 460,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 slice",
+    "grams": 90
+   }
+  ],
+  "notes": "Fish weight is edible flesh."
+ },
+ {
+  "id": "mutton-kuzhambu",
+  "name": "Mutton curry (kuzhambu)",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "mutton curry",
+    "lang": "en"
+   },
+   {
+    "text": "mutton kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "mutton kulambu",
+    "lang": "en"
+   },
+   {
+    "text": "aattu kari kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "goat curry indian",
+    "lang": "en"
+   },
+   {
+    "text": "kari kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "mutton gravy",
+    "lang": "en"
+   },
+   {
+    "text": "mutton kozhambu",
+    "lang": "en"
+   },
+   {
+    "text": "mamsam kura",
+    "lang": "en"
+   },
+   {
+    "text": "மட்டன் குழம்பு",
+    "lang": "ta"
+   },
+   {
+    "text": "ஆட்டுக்கறி குழம்பு",
+    "lang": "ta"
+   },
+   {
+    "text": "கறி குழம்பு",
+    "lang": "ta"
+   },
+   {
+    "text": "मटन करी",
+    "lang": "hi"
+   },
+   {
+    "text": "മട്ടൻ കറി",
+    "lang": "ml"
+   },
+   {
+    "text": "ആട്ടിറച്ചി കറി",
+    "lang": "ml"
+   },
+   {
+    "text": "మటన్ కూర",
+    "lang": "te"
+   },
+   {
+    "text": "మటన్ కర్రీ",
+    "lang": "te"
+   },
+   {
+    "text": "ಮಟನ್ ಸಾರು",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Mutton (goat), boneless weight",
+    "fdc": 175303,
+    "grams": 500
+   },
+   {
+    "name": "Small onions (sambar onion)",
+    "fdc": 170000,
+    "grams": 200,
+    "proxy": "common onion"
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 150
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 40
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 40
+   },
+   {
+    "name": "Coriander powder",
+    "fdc": 170922,
+    "grams": 10
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 8
+   },
+   {
+    "name": "Fennel seeds",
+    "fdc": 171323,
+    "grams": 3
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 1
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 12
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 18
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 500,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1050,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 170
+   },
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 200
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   }
+  ],
+  "notes": "Lean goat meat, weighed without bone."
+ },
+ {
+  "id": "indian-egg-curry",
+  "name": "Egg curry (Indian)",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "egg curry",
+    "lang": "en"
+   },
+   {
+    "text": "anda curry",
+    "lang": "en"
+   },
+   {
+    "text": "muttai kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "muttai kulambu",
+    "lang": "en"
+   },
+   {
+    "text": "mutta curry",
+    "lang": "en"
+   },
+   {
+    "text": "egg masala",
+    "lang": "en"
+   },
+   {
+    "text": "kodiguddu kura",
+    "lang": "en"
+   },
+   {
+    "text": "egg kuzhambu",
+    "lang": "en"
+   },
+   {
+    "text": "mutta roast",
+    "lang": "en"
+   },
+   {
+    "text": "முட்டை குழம்பு",
+    "lang": "ta"
+   },
+   {
+    "text": "முட்டை கறி",
+    "lang": "ta"
+   },
+   {
+    "text": "अंडा करी",
+    "lang": "hi"
+   },
+   {
+    "text": "മുട്ട കറി",
+    "lang": "ml"
+   },
+   {
+    "text": "മുട്ടക്കറി",
+    "lang": "ml"
+   },
+   {
+    "text": "కోడిగుడ్డు కూర",
+    "lang": "te"
+   },
+   {
+    "text": "ఎగ్ కర్రీ",
+    "lang": "te"
+   },
+   {
+    "text": "ಮೊಟ್ಟೆ ಸಾರು",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 300
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 180
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 200
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 35
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 30
+   },
+   {
+    "name": "Coriander powder",
+    "fdc": 170922,
+    "grams": 6
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 5
+   },
+   {
+    "name": "Garam masala",
+    "fdc": 170924,
+    "grams": 3,
+    "proxy": "curry powder"
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 8
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 3,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 9
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 350,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 930,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "serving",
+    "label": "1 egg with gravy",
+    "grams": 155
+   },
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 170
+   }
+  ]
+ },
+ {
+  "id": "vegetable-kurma",
+  "name": "Vegetable kurma",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "veg kurma",
+    "lang": "en"
+   },
+   {
+    "text": "vegetable korma",
+    "lang": "en"
+   },
+   {
+    "text": "veg korma",
+    "lang": "en"
+   },
+   {
+    "text": "kurma",
+    "lang": "en"
+   },
+   {
+    "text": "vegetable kuruma",
+    "lang": "en"
+   },
+   {
+    "text": "kuruma",
+    "lang": "en"
+   },
+   {
+    "text": "saagu",
+    "lang": "en"
+   },
+   {
+    "text": "வெஜிடபிள் குருமா",
+    "lang": "ta"
+   },
+   {
+    "text": "காய்கறி குருமா",
+    "lang": "ta"
+   },
+   {
+    "text": "குருமா",
+    "lang": "ta"
+   },
+   {
+    "text": "वेज कोरमा",
+    "lang": "hi"
+   },
+   {
+    "text": "वेजिटेबल कोरमा",
+    "lang": "hi"
+   },
+   {
+    "text": "വെജിറ്റബിൾ കുറുമ",
+    "lang": "ml"
+   },
+   {
+    "text": "వెజిటబుల్ కుర్మా",
+    "lang": "te"
+   },
+   {
+    "text": "ತರಕಾರಿ ಸಾಗು",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 100
+   },
+   {
+    "name": "French beans",
+    "fdc": 169961,
+    "grams": 100
+   },
+   {
+    "name": "Potato, peeled",
+    "fdc": 170026,
+    "grams": 150
+   },
+   {
+    "name": "Green peas",
+    "fdc": 170419,
+    "grams": 80
+   },
+   {
+    "name": "Cauliflower",
+    "fdc": 169986,
+    "grams": 80
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 100
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 70
+   },
+   {
+    "name": "Cashew nuts",
+    "fdc": 170162,
+    "grams": 15
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 30
+   },
+   {
+    "name": "Poppy seeds",
+    "fdc": 171330,
+    "grams": 5
+   },
+   {
+    "name": "Fennel seeds",
+    "fdc": 171323,
+    "grams": 3
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 7
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 8
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 3
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 1
+   },
+   {
+    "name": "Mint leaves",
+    "fdc": 173475,
+    "grams": 3
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 10
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 450,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1050,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 160
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 230
+   }
+  ]
+ },
+ {
+  "id": "keerai-masiyal",
+  "name": "Keerai masiyal",
+  "cuisine": "south-indian",
+  "category": "side",
+  "state": "cooked",
+  "preparation": "boiled and mashed",
+  "aliases": [
+   {
+    "text": "keerai kadaiyal",
+    "lang": "en"
+   },
+   {
+    "text": "keerai kadayal",
+    "lang": "en"
+   },
+   {
+    "text": "spinach masiyal",
+    "lang": "en"
+   },
+   {
+    "text": "arai keerai masiyal",
+    "lang": "en"
+   },
+   {
+    "text": "கீரை மசியல்",
+    "lang": "ta"
+   },
+   {
+    "text": "கீரை கடையல்",
+    "lang": "ta"
+   },
+   {
+    "text": "कीरै मसियल",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Amaranth leaves",
+    "fdc": 168385,
+    "grams": 400
+   },
+   {
+    "name": "Toor dal, dry",
+    "fdc": 172436,
+    "grams": 40
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 10
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 3
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 5
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 10
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 2,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 4
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 300,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 560,
+  "servings": 4,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 140
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 75
+   }
+  ]
+ },
+ {
+  "id": "parotta",
+  "name": "Parotta (South Indian)",
+  "cuisine": "south-indian",
+  "category": "bread",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "parotta",
+    "lang": "en"
+   },
+   {
+    "text": "porotta",
+    "lang": "en"
+   },
+   {
+    "text": "barotta",
+    "lang": "en"
+   },
+   {
+    "text": "kerala parotta",
+    "lang": "en"
+   },
+   {
+    "text": "malabar parotta",
+    "lang": "en"
+   },
+   {
+    "text": "kerala porotta",
+    "lang": "en"
+   },
+   {
+    "text": "malabar paratha",
+    "lang": "en"
+   },
+   {
+    "text": "parota",
+    "lang": "en"
+   },
+   {
+    "text": "maida parotta",
+    "lang": "en"
+   },
+   {
+    "text": "பரோட்டா",
+    "lang": "ta"
+   },
+   {
+    "text": "புரோட்டா",
+    "lang": "ta"
+   },
+   {
+    "text": "പൊറോട്ട",
+    "lang": "ml"
+   },
+   {
+    "text": "केरल परोट्टा",
+    "lang": "hi"
+   },
+   {
+    "text": "मालाबार पराठा",
+    "lang": "hi"
+   },
+   {
+    "text": "పరోటా",
+    "lang": "te"
+   },
+   {
+    "text": "ಪರೋಟ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White wheat flour (maida)",
+    "fdc": 169761,
+    "grams": 300
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 60
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 30
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 20
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 8
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 5
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 165,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 540,
+  "servings": 6,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 parotta",
+    "grams": 90
+   }
+  ]
+ },
+ {
+  "id": "kothu-parotta",
+  "name": "Kothu parotta",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "griddled",
+  "aliases": [
+   {
+    "text": "kottu parotta",
+    "lang": "en"
+   },
+   {
+    "text": "kothu porotta",
+    "lang": "en"
+   },
+   {
+    "text": "egg kothu parotta",
+    "lang": "en"
+   },
+   {
+    "text": "muttai kothu parotta",
+    "lang": "en"
+   },
+   {
+    "text": "kothu barotta",
+    "lang": "en"
+   },
+   {
+    "text": "kottu roti indian",
+    "lang": "en"
+   },
+   {
+    "text": "கொத்து பரோட்டா",
+    "lang": "ta"
+   },
+   {
+    "text": "கொத்து புரோட்டா",
+    "lang": "ta"
+   },
+   {
+    "text": "முட்டை கொத்து பரோட்டா",
+    "lang": "ta"
+   },
+   {
+    "text": "കൊത്ത് പൊറോട്ട",
+    "lang": "ml"
+   },
+   {
+    "text": "कोथु परोटा",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "White wheat flour (maida)",
+    "fdc": 169761,
+    "grams": 166.67
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 56.76
+   },
+   {
+    "name": "Egg",
+    "fdc": 171287,
+    "grams": 116.67
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 11.11
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 4.44
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7.92
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 143.1,
+    "water": true
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 11.43
+   },
+   {
+    "name": "French beans",
+    "fdc": 169961,
+    "grams": 11.43
+   },
+   {
+    "name": "Potato, peeled",
+    "fdc": 170026,
+    "grams": 17.14
+   },
+   {
+    "name": "Green peas",
+    "fdc": 170419,
+    "grams": 9.14
+   },
+   {
+    "name": "Cauliflower",
+    "fdc": 169986,
+    "grams": 9.14
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 133.71
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 91.43
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 8
+   },
+   {
+    "name": "Cashew nuts",
+    "fdc": 170162,
+    "grams": 1.71
+   },
+   {
+    "name": "Poppy seeds",
+    "fdc": 171330,
+    "grams": 0.57
+   },
+   {
+    "name": "Fennel seeds",
+    "fdc": 171323,
+    "grams": 0.34
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 0.8
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 0.91
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 0.34
+   },
+   {
+    "name": "Cinnamon",
+    "fdc": 171320,
+    "grams": 0.11
+   },
+   {
+    "name": "Mint leaves",
+    "fdc": 173475,
+    "grams": 0.34
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 6
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 2
+   }
+  ],
+  "cookedYieldGrams": 680,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 plate",
+    "grams": 230
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "id": "murukku",
+  "name": "Murukku",
+  "cuisine": "south-indian",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "chakli",
+    "lang": "en"
+   },
+   {
+    "text": "murukkus",
+    "lang": "en"
+   },
+   {
+    "text": "chakkuli",
+    "lang": "en"
+   },
+   {
+    "text": "jantikalu",
+    "lang": "en"
+   },
+   {
+    "text": "thenkuzhal",
+    "lang": "en"
+   },
+   {
+    "text": "muruku",
+    "lang": "en"
+   },
+   {
+    "text": "chakri",
+    "lang": "en"
+   },
+   {
+    "text": "chakkli",
+    "lang": "en"
+   },
+   {
+    "text": "முறுக்கு",
+    "lang": "ta"
+   },
+   {
+    "text": "தேன்குழல்",
+    "lang": "ta"
+   },
+   {
+    "text": "चकली",
+    "lang": "hi"
+   },
+   {
+    "text": "മുറുക്ക്",
+    "lang": "ml"
+   },
+   {
+    "text": "జంతికలు",
+    "lang": "te"
+   },
+   {
+    "text": "మురుకులు",
+    "lang": "te"
+   },
+   {
+    "text": "ಚಕ್ಕುಲಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 300
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 60
+   },
+   {
+    "name": "Butter, unsalted",
+    "fdc": 173430,
+    "grams": 30
+   },
+   {
+    "name": "Sesame seeds",
+    "fdc": 170150,
+    "grams": 8
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 4
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 200,
+    "water": true
+   },
+   {
+    "name": "Frying oil",
+    "fdc": 171017,
+    "grams": 700,
+    "uptake": 0.14
+   }
+  ],
+  "cookedYieldGrams": 480,
+  "servings": 16,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 medium murukku",
+    "grams": 20
+   },
+   {
+    "unit": "piece",
+    "label": "1 small murukku",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "id": "sundal",
+  "name": "Sundal",
+  "cuisine": "south-indian",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "boiled and tempered",
+  "aliases": [
+   {
+    "text": "chickpea sundal",
+    "lang": "en"
+   },
+   {
+    "text": "kondakadalai sundal",
+    "lang": "en"
+   },
+   {
+    "text": "chana sundal",
+    "lang": "en"
+   },
+   {
+    "text": "konda kadalai sundal",
+    "lang": "en"
+   },
+   {
+    "text": "guggillu",
+    "lang": "en"
+   },
+   {
+    "text": "white chana sundal",
+    "lang": "en"
+   },
+   {
+    "text": "சுண்டல்",
+    "lang": "ta"
+   },
+   {
+    "text": "கொண்டைக்கடலை சுண்டல்",
+    "lang": "ta"
+   },
+   {
+    "text": "चना सुंडल",
+    "lang": "hi"
+   },
+   {
+    "text": "గుగ్గిళ్ళు",
+    "lang": "te"
+   },
+   {
+    "text": "ಉಸ್ಲಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Chickpeas, dry",
+    "fdc": 173756,
+    "grams": 200
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 40
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 12
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 3,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 3
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 3
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 5
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 4,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 7
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 500,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 500,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 110
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 165
+   }
+  ]
+ },
+ {
+  "id": "bajji",
+  "name": "Bajji",
+  "cuisine": "south-indian",
+  "category": "snack",
+  "state": "cooked",
+  "preparation": "deep-fried",
+  "aliases": [
+   {
+    "text": "bajjis",
+    "lang": "en"
+   },
+   {
+    "text": "bhajji",
+    "lang": "en"
+   },
+   {
+    "text": "vazhakkai bajji",
+    "lang": "en"
+   },
+   {
+    "text": "raw banana bajji",
+    "lang": "en"
+   },
+   {
+    "text": "plantain bajji",
+    "lang": "en"
+   },
+   {
+    "text": "valakkai bajji",
+    "lang": "en"
+   },
+   {
+    "text": "mirchi bajji",
+    "lang": "en"
+   },
+   {
+    "text": "பஜ்ஜி",
+    "lang": "ta"
+   },
+   {
+    "text": "வாழைக்காய் பஜ்ஜி",
+    "lang": "ta"
+   },
+   {
+    "text": "ബജ്ജി",
+    "lang": "ml"
+   },
+   {
+    "text": "బజ్జి",
+    "lang": "te"
+   },
+   {
+    "text": "అరటికాయ బజ్జీ",
+    "lang": "te"
+   },
+   {
+    "text": "ಬಜ್ಜಿ",
+    "lang": "kn"
+   },
+   {
+    "text": "केला बज्जी",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Besan (gram flour)",
+    "fdc": 174288,
+    "grams": 150
+   },
+   {
+    "name": "Rice flour",
+    "fdc": 169714,
+    "grams": 25
+   },
+   {
+    "name": "Raw banana (green plantain)",
+    "fdc": 168215,
+    "grams": 200
+   },
+   {
+    "name": "Red chilli powder",
+    "fdc": 170932,
+    "grams": 5
+   },
+   {
+    "name": "Baking soda",
+    "fdc": 175040,
+    "grams": 1
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 6
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 200,
+    "water": true
+   },
+   {
+    "name": "Frying oil",
+    "fdc": 171017,
+    "grams": 600,
+    "uptake": 0.1
+   }
+  ],
+  "cookedYieldGrams": 530,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 bajji",
+    "grams": 35
+   }
+  ]
+ },
+ {
+  "id": "mysore-pak",
+  "name": "Mysore pak",
+  "cuisine": "south-indian",
+  "category": "sweet",
+  "state": "cooked",
+  "preparation": "cooked in syrup",
+  "aliases": [
+   {
+    "text": "mysorepak",
+    "lang": "en"
+   },
+   {
+    "text": "mysore paak",
+    "lang": "en"
+   },
+   {
+    "text": "ghee mysore pak",
+    "lang": "en"
+   },
+   {
+    "text": "mysore pa",
+    "lang": "en"
+   },
+   {
+    "text": "mysurpa",
+    "lang": "en"
+   },
+   {
+    "text": "மைசூர் பாக்",
+    "lang": "ta"
+   },
+   {
+    "text": "மைசூர்பா",
+    "lang": "ta"
+   },
+   {
+    "text": "मैसूर पाक",
+    "lang": "hi"
+   },
+   {
+    "text": "ಮೈಸೂರು ಪಾಕ್",
+    "lang": "kn"
+   },
+   {
+    "text": "ಮೈಸೂರ್ ಪಾಕ್",
+    "lang": "kn"
+   },
+   {
+    "text": "మైసూర్ పాక్",
+    "lang": "te"
+   },
+   {
+    "text": "മൈസൂർ പാക്ക്",
+    "lang": "ml"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Besan (gram flour)",
+    "fdc": 174288,
+    "grams": 150
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 300
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 250
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 120,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 710,
+  "servings": 18,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 piece",
+    "grams": 40
+   }
+  ]
+ },
+ {
+  "id": "rava-kesari",
+  "name": "Rava kesari",
+  "cuisine": "south-indian",
+  "category": "sweet",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "kesari",
+    "lang": "en"
+   },
+   {
+    "text": "kesari bath",
+    "lang": "en"
+   },
+   {
+    "text": "kesari bhath",
+    "lang": "en"
+   },
+   {
+    "text": "sooji halwa",
+    "lang": "en"
+   },
+   {
+    "text": "suji ka halwa",
+    "lang": "en"
+   },
+   {
+    "text": "sheera",
+    "lang": "en"
+   },
+   {
+    "text": "suji halwa",
+    "lang": "en"
+   },
+   {
+    "text": "rava sheera",
+    "lang": "en"
+   },
+   {
+    "text": "ரவா கேசரி",
+    "lang": "ta"
+   },
+   {
+    "text": "கேசரி",
+    "lang": "ta"
+   },
+   {
+    "text": "ரவை கேசரி",
+    "lang": "ta"
+   },
+   {
+    "text": "सूजी का हलवा",
+    "lang": "hi"
+   },
+   {
+    "text": "केसरी",
+    "lang": "hi"
+   },
+   {
+    "text": "शीरा",
+    "lang": "hi"
+   },
+   {
+    "text": "ಕೇಸರಿ ಬಾತ್",
+    "lang": "kn"
+   },
+   {
+    "text": "రవ్వ కేసరి",
+    "lang": "te"
+   },
+   {
+    "text": "റവ കേസരി",
+    "lang": "ml"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Semolina (rava)",
+    "fdc": 168933,
+    "grams": 150
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 225
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 80
+   },
+   {
+    "name": "Cashew nuts",
+    "fdc": 170162,
+    "grams": 20
+   },
+   {
+    "name": "Raisins",
+    "fdc": 168164,
+    "grams": 15
+   },
+   {
+    "name": "Cardamom",
+    "fdc": 170919,
+    "grams": 1
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 450,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 830,
+  "servings": 7,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 small katori",
+    "grams": 100
+   },
+   {
+    "unit": "serving",
+    "label": "1 serving",
+    "grams": 120
+   }
+  ]
+ },
+ {
+  "id": "semiya-payasam",
+  "name": "Payasam (vermicelli)",
+  "cuisine": "south-indian",
+  "category": "sweet",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "payasam",
+    "lang": "en"
+   },
+   {
+    "text": "semiya payasam",
+    "lang": "en"
+   },
+   {
+    "text": "vermicelli payasam",
+    "lang": "en"
+   },
+   {
+    "text": "semiya kheer",
+    "lang": "en"
+   },
+   {
+    "text": "vermicelli kheer",
+    "lang": "en"
+   },
+   {
+    "text": "seviyan kheer",
+    "lang": "en"
+   },
+   {
+    "text": "paal payasam semiya",
+    "lang": "en"
+   },
+   {
+    "text": "sevai kheer",
+    "lang": "en"
+   },
+   {
+    "text": "payasa",
+    "lang": "en"
+   },
+   {
+    "text": "சேமியா பாயசம்",
+    "lang": "ta"
+   },
+   {
+    "text": "பாயசம்",
+    "lang": "ta"
+   },
+   {
+    "text": "பாயாசம்",
+    "lang": "ta"
+   },
+   {
+    "text": "सेवई खीर",
+    "lang": "hi"
+   },
+   {
+    "text": "सेवइयां",
+    "lang": "hi"
+   },
+   {
+    "text": "सेवई की खीर",
+    "lang": "hi"
+   },
+   {
+    "text": "സേമിയ പായസം",
+    "lang": "ml"
+   },
+   {
+    "text": "പായസം",
+    "lang": "ml"
+   },
+   {
+    "text": "సేమియా పాయసం",
+    "lang": "te"
+   },
+   {
+    "text": "పాయసం",
+    "lang": "te"
+   },
+   {
+    "text": "ಶಾವಿಗೆ ಪಾಯಸ",
+    "lang": "kn"
+   },
+   {
+    "text": "ಪಾಯಸ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Wheat vermicelli, dry",
+    "fdc": 168927,
+    "grams": 80,
+    "proxy": "dry pasta"
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 1000
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 120
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 20
+   },
+   {
+    "name": "Cashew nuts",
+    "fdc": 170162,
+    "grams": 15
+   },
+   {
+    "name": "Raisins",
+    "fdc": 168164,
+    "grams": 15
+   },
+   {
+    "name": "Cardamom",
+    "fdc": 170919,
+    "grams": 1
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 100,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1080,
+  "servings": 7,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 150
+   },
+   {
+    "unit": "tumbler",
+    "label": "1 tumbler",
+    "grams": 170
+   },
+   {
+    "unit": "cup",
+    "label": "1 cup",
+    "grams": 240
+   }
+  ]
+ },
+ {
+  "id": "filter-coffee-sugar",
+  "name": "Filter coffee (with milk and sugar)",
+  "cuisine": "south-indian",
+  "category": "beverage",
+  "state": "cooked",
+  "preparation": "brewed",
+  "aliases": [
+   {
+    "text": "filter coffee",
+    "lang": "en"
+   },
+   {
+    "text": "south indian filter coffee",
+    "lang": "en"
+   },
+   {
+    "text": "filter kaapi",
+    "lang": "en"
+   },
+   {
+    "text": "kaapi",
+    "lang": "en"
+   },
+   {
+    "text": "kapi",
+    "lang": "en"
+   },
+   {
+    "text": "degree coffee",
+    "lang": "en"
+   },
+   {
+    "text": "madras coffee",
+    "lang": "en"
+   },
+   {
+    "text": "mysore coffee",
+    "lang": "en"
+   },
+   {
+    "text": "kumbakonam degree coffee",
+    "lang": "en"
+   },
+   {
+    "text": "indian filter coffee",
+    "lang": "en"
+   },
+   {
+    "text": "filter coffee with sugar",
+    "lang": "en"
+   },
+   {
+    "text": "காபி",
+    "lang": "ta"
+   },
+   {
+    "text": "ஃபில்டர் காபி",
+    "lang": "ta"
+   },
+   {
+    "text": "பில்டர் காபி",
+    "lang": "ta"
+   },
+   {
+    "text": "காப்பி",
+    "lang": "ta"
+   },
+   {
+    "text": "फिल्टर कॉफी",
+    "lang": "hi"
+   },
+   {
+    "text": "ഫിൽട്ടർ കാപ്പി",
+    "lang": "ml"
+   },
+   {
+    "text": "ఫిల్టర్ కాఫీ",
+    "lang": "te"
+   },
+   {
+    "text": "ಫಿಲ್ಟರ್ ಕಾಫಿ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Strong coffee decoction",
+    "fdc": 171891,
+    "grams": 50,
+    "proxy": "espresso"
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 100
+   },
+   {
+    "name": "Sugar",
+    "fdc": 169655,
+    "grams": 10
+   }
+  ],
+  "cookedYieldGrams": 155,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "tumbler",
+    "label": "1 tumbler",
+    "grams": 155
+   },
+   {
+    "unit": "cup",
+    "label": "1 large cup",
+    "grams": 230
+   }
+  ],
+  "notes": "About two level teaspoons of sugar per tumbler."
+ },
+ {
+  "id": "filter-coffee-no-sugar",
+  "name": "Filter coffee without sugar",
+  "cuisine": "south-indian",
+  "category": "beverage",
+  "state": "cooked",
+  "preparation": "brewed",
+  "aliases": [
+   {
+    "text": "sugarless filter coffee",
+    "lang": "en"
+   },
+   {
+    "text": "filter coffee no sugar",
+    "lang": "en"
+   },
+   {
+    "text": "unsweetened filter coffee",
+    "lang": "en"
+   },
+   {
+    "text": "sugar free filter coffee",
+    "lang": "en"
+   },
+   {
+    "text": "kaapi without sugar",
+    "lang": "en"
+   },
+   {
+    "text": "sugarless coffee with milk",
+    "lang": "en"
+   },
+   {
+    "text": "filter coffee with milk no sugar",
+    "lang": "en"
+   },
+   {
+    "text": "சர்க்கரை இல்லாத காபி",
+    "lang": "ta"
+   },
+   {
+    "text": "சர்க்கரை இல்லாத ஃபில்டர் காபி",
+    "lang": "ta"
+   },
+   {
+    "text": "बिना चीनी की फिल्टर कॉफी",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Strong coffee decoction",
+    "fdc": 171891,
+    "grams": 50,
+    "proxy": "espresso"
+   },
+   {
+    "name": "Whole milk",
+    "fdc": 171265,
+    "grams": 100
+   }
+  ],
+  "cookedYieldGrams": 146,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "tumbler",
+    "label": "1 tumbler",
+    "grams": 146
+   },
+   {
+    "unit": "cup",
+    "label": "1 large cup",
+    "grams": 230
+   }
+  ]
+ },
+ {
+  "id": "neer-mor",
+  "name": "Buttermilk (neer mor)",
+  "cuisine": "south-indian",
+  "category": "beverage",
+  "state": "raw",
+  "preparation": "churned",
+  "aliases": [
+   {
+    "text": "neer mor",
+    "lang": "en"
+   },
+   {
+    "text": "neer moru",
+    "lang": "en"
+   },
+   {
+    "text": "neermor",
+    "lang": "en"
+   },
+   {
+    "text": "spiced buttermilk",
+    "lang": "en"
+   },
+   {
+    "text": "sambharam",
+    "lang": "en"
+   },
+   {
+    "text": "chaas",
+    "lang": "en"
+   },
+   {
+    "text": "chhaas",
+    "lang": "en"
+   },
+   {
+    "text": "chaach",
+    "lang": "en"
+   },
+   {
+    "text": "majjiga",
+    "lang": "en"
+   },
+   {
+    "text": "majjige",
+    "lang": "en"
+   },
+   {
+    "text": "masala chaas",
+    "lang": "en"
+   },
+   {
+    "text": "moru",
+    "lang": "en"
+   },
+   {
+    "text": "indian buttermilk",
+    "lang": "en"
+   },
+   {
+    "text": "masala buttermilk",
+    "lang": "en"
+   },
+   {
+    "text": "நீர் மோர்",
+    "lang": "ta"
+   },
+   {
+    "text": "மோர்",
+    "lang": "ta"
+   },
+   {
+    "text": "छाछ",
+    "lang": "hi"
+   },
+   {
+    "text": "मट्ठा",
+    "lang": "hi"
+   },
+   {
+    "text": "സംഭാരം",
+    "lang": "ml"
+   },
+   {
+    "text": "മോര്",
+    "lang": "ml"
+   },
+   {
+    "text": "మజ్జిగ",
+    "lang": "te"
+   },
+   {
+    "text": "ಮಜ್ಜಿಗೆ",
+    "lang": "kn"
+   },
+   {
+    "text": "છાશ",
+    "lang": "gu"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Curd (whole milk yogurt)",
+    "fdc": 171284,
+    "grams": 150
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 3
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 3
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 2,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Coriander leaves",
+    "fdc": 169997,
+    "grams": 3
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 4
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 450,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 610,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "tumbler",
+    "label": "1 tumbler",
+    "grams": 200
+   },
+   {
+    "unit": "cup",
+    "label": "1 glass",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "id": "kerala-fish-moilee",
+  "name": "Kerala fish moilee",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "simmered",
+  "aliases": [
+   {
+    "text": "fish moilee",
+    "lang": "en"
+   },
+   {
+    "text": "meen moilee",
+    "lang": "en"
+   },
+   {
+    "text": "fish molee",
+    "lang": "en"
+   },
+   {
+    "text": "meen molee",
+    "lang": "en"
+   },
+   {
+    "text": "fish moily",
+    "lang": "en"
+   },
+   {
+    "text": "kerala fish stew",
+    "lang": "en"
+   },
+   {
+    "text": "fish molly",
+    "lang": "en"
+   },
+   {
+    "text": "மீன் மொய்லி",
+    "lang": "ta"
+   },
+   {
+    "text": "മീൻ മോളി",
+    "lang": "ml"
+   },
+   {
+    "text": "ഫിഷ് മോളി",
+    "lang": "ml"
+   },
+   {
+    "text": "മീൻ മോയ്‌ലി",
+    "lang": "ml"
+   },
+   {
+    "text": "फिश मोइली",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Seer fish (king mackerel)",
+    "fdc": 175122,
+    "grams": 500
+   },
+   {
+    "name": "Coconut milk",
+    "fdc": 170172,
+    "grams": 300
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 120
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 80
+   },
+   {
+    "name": "Coconut oil",
+    "fdc": 171412,
+    "grams": 25
+   },
+   {
+    "name": "Ginger",
+    "fdc": 169231,
+    "grams": 12
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 12
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 12
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 1
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 1
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 6,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Lemon juice",
+    "fdc": 167747,
+    "grams": 10
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 9
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 200,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 1080,
+  "servings": 5,
+  "portions": [
+   {
+    "unit": "katori",
+    "label": "1 katori",
+    "grams": 170
+   },
+   {
+    "unit": "serving",
+    "label": "1 fish piece with gravy",
+    "grams": 200
+   },
+   {
+    "unit": "ladle",
+    "label": "1 ladle",
+    "grams": 80
+   }
+  ],
+  "notes": "Fish weight is edible flesh."
+ },
+ {
+  "id": "ragi-kali",
+  "name": "Ragi kali (ragi mudde)",
+  "cuisine": "south-indian",
+  "category": "main",
+  "state": "cooked",
+  "preparation": "boiled",
+  "aliases": [
+   {
+    "text": "ragi kali",
+    "lang": "en"
+   },
+   {
+    "text": "ragi mudde",
+    "lang": "en"
+   },
+   {
+    "text": "ragi mudhi",
+    "lang": "en"
+   },
+   {
+    "text": "ragi ball",
+    "lang": "en"
+   },
+   {
+    "text": "ragi sangati",
+    "lang": "en"
+   },
+   {
+    "text": "finger millet ball",
+    "lang": "en"
+   },
+   {
+    "text": "ragi mudda",
+    "lang": "en"
+   },
+   {
+    "text": "ragi balls",
+    "lang": "en"
+   },
+   {
+    "text": "ragi sankati",
+    "lang": "en"
+   },
+   {
+    "text": "kelvaragu kali",
+    "lang": "en"
+   },
+   {
+    "text": "ராகி களி",
+    "lang": "ta"
+   },
+   {
+    "text": "கேழ்வரகு களி",
+    "lang": "ta"
+   },
+   {
+    "text": "களி",
+    "lang": "ta"
+   },
+   {
+    "text": "ರಾಗಿ ಮುದ್ದೆ",
+    "lang": "kn"
+   },
+   {
+    "text": "రాగి సంగటి",
+    "lang": "te"
+   },
+   {
+    "text": "రాగి ముద్ద",
+    "lang": "te"
+   },
+   {
+    "text": "रागी मुद्दे",
+    "lang": "hi"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Ragi (finger millet) flour",
+    "fdc": 172023,
+    "grams": 200,
+    "proxy": "millet flour"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 3
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 500,
+    "water": true
+   }
+  ],
+  "cookedYieldGrams": 640,
+  "servings": 3,
+  "portions": [
+   {
+    "unit": "piece",
+    "label": "1 ball",
+    "grams": 200
+   },
+   {
+    "unit": "piece",
+    "label": "1 small ball",
+    "grams": 130
+   }
+  ],
+  "notes": "Macros follow generic millet flour; real ragi has less protein and fat and far more calcium."
+ },
+ {
+  "id": "south-indian-meals",
+  "name": "South Indian meals",
+  "cuisine": "south-indian",
+  "category": "meal",
+  "state": "cooked",
+  "preparation": "assorted",
+  "aliases": [
+   {
+    "text": "meals",
+    "lang": "en"
+   },
+   {
+    "text": "south indian thali",
+    "lang": "en"
+   },
+   {
+    "text": "full meals",
+    "lang": "en"
+   },
+   {
+    "text": "veg meals",
+    "lang": "en"
+   },
+   {
+    "text": "tamil nadu meals",
+    "lang": "en"
+   },
+   {
+    "text": "sappadu",
+    "lang": "en"
+   },
+   {
+    "text": "saapadu",
+    "lang": "en"
+   },
+   {
+    "text": "banana leaf meal",
+    "lang": "en"
+   },
+   {
+    "text": "andhra meals",
+    "lang": "en"
+   },
+   {
+    "text": "சாப்பாடு",
+    "lang": "ta"
+   },
+   {
+    "text": "முழு சாப்பாடு",
+    "lang": "ta"
+   },
+   {
+    "text": "மீல்ஸ்",
+    "lang": "ta"
+   },
+   {
+    "text": "சைவ சாப்பாடு",
+    "lang": "ta"
+   },
+   {
+    "text": "दक्षिण भारतीय थाली",
+    "lang": "hi"
+   },
+   {
+    "text": "ഊണ്",
+    "lang": "ml"
+   },
+   {
+    "text": "భోజనం",
+    "lang": "te"
+   },
+   {
+    "text": "ಊಟ",
+    "lang": "kn"
+   }
+  ],
+  "ingredients": [
+   {
+    "name": "Toor dal, dry",
+    "fdc": 172436,
+    "grams": 13.2
+   },
+   {
+    "name": "Drumstick pods",
+    "fdc": 170483,
+    "grams": 9.04,
+    "edible": 0.5
+   },
+   {
+    "name": "Carrot",
+    "fdc": 170393,
+    "grams": 6.78
+   },
+   {
+    "name": "Small onions (sambar onion)",
+    "fdc": 170000,
+    "grams": 9.04,
+    "proxy": "common onion"
+   },
+   {
+    "name": "Tomato",
+    "fdc": 170457,
+    "grams": 30.25
+   },
+   {
+    "name": "Tamarind pulp",
+    "fdc": 167763,
+    "grams": 2.83
+   },
+   {
+    "name": "Sambar powder",
+    "fdc": 170924,
+    "grams": 1.7,
+    "proxy": "curry powder"
+   },
+   {
+    "name": "Cooking oil",
+    "fdc": 171017,
+    "grams": 4.99
+   },
+   {
+    "name": "Mustard seeds",
+    "fdc": 170929,
+    "grams": 1.08,
+    "proxy": "ground mustard seed"
+   },
+   {
+    "name": "Fenugreek seeds",
+    "fdc": 171324,
+    "grams": 0.11
+   },
+   {
+    "name": "Dried red chilli",
+    "fdc": 168570,
+    "grams": 0.67
+   },
+   {
+    "name": "Curry leaves",
+    "fdc": 169997,
+    "grams": 1.38,
+    "proxy": "coriander leaves"
+   },
+   {
+    "name": "Coriander leaves",
+    "fdc": 169997,
+    "grams": 1.13
+   },
+   {
+    "name": "Jaggery",
+    "fdc": 168833,
+    "grams": 0.57,
+    "proxy": "brown sugar"
+   },
+   {
+    "name": "Salt",
+    "fdc": 173468,
+    "grams": 3.77
+   },
+   {
+    "name": "Water",
+    "fdc": 0,
+    "grams": 232.65,
+    "water": true
+   },
+   {
+    "name": "Black pepper",
+    "fdc": 170931,
+    "grams": 0.38
+   },
+   {
+    "name": "Cumin seeds",
+    "fdc": 170923,
+    "grams": 0.65
+   },
+   {
+    "name": "Garlic",
+    "fdc": 169230,
+    "grams": 0.76
+   },
+   {
+    "name": "Ghee",
+    "fdc": 171314,
+    "grams": 4.76
+   },
+   {
+    "name": "Turmeric powder",
+    "fdc": 172231,
+    "grams": 0.18
+   },
+   {
+    "name": "French beans",
+    "fdc": 169961,
+    "grams": 50
+   },
+   {
+    "name": "Fresh coconut, grated",
+    "fdc": 170169,
+    "grams": 9.49
+   },
+   {
+    "name": "Onion",
+    "fdc": 170000,
+    "grams": 6.25
+   },
+   {
+    "name": "Urad dal, dry",
+    "fdc": 174259,
+    "grams": 0.89
+   },
+   {
+    "name": "Moong dal, dry",
+    "fdc": 174256,
+    "grams": 7.18,
+    "proxy": "whole mung beans"
+   },
+   {
+    "name": "Ash gourd",
+    "fdc": 169232,
+    "grams": 26.92,
+    "proxy": "bottle gourd (calabash)"
+   },
+   {
+    "name": "Green chilli",
+    "fdc": 170497,
+    "grams": 0.54
+   },
+   {
+    "name": "Parboiled rice, cooked",
+    "fdc": 169759,
+    "grams": 280
+   },
+   {
+    "name": "Curd (whole milk yogurt)",
+    "fdc": 171284,
+    "grams": 80
+   },
+   {
+    "name": "Papad",
+    "fdc": 168106,
+    "grams": 8
+   },
+   {
+    "name": "Frying oil",
+    "fdc": 171017,
+    "grams": 40,
+    "uptake": 0.08
+   }
+  ],
+  "cookedYieldGrams": 715,
+  "servings": 1,
+  "portions": [
+   {
+    "unit": "plate",
+    "label": "1 full plate",
+    "grams": 715
+   },
+   {
+    "unit": "plate",
+    "label": "1 small plate",
+    "grams": 450
+   }
+  ],
+  "notes": "Composed from this project's own component templates in the proportions of one plate. Dessert and pickle are not included."
+ }
+]

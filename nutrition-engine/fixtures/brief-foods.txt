@@ -1,0 +1,10 @@
+Idli, Rava idli, Plain dosa, Masala dosa, Rava dosa, Onion dosa, Podi dosa, Uthappam, Pongal, Upma, Medu vada, Appam, Idiyappam, Puttu, Poori, Chapati, Adai, Pesarattu, Kuzhi paniyaram
+White rice, Brown rice, Ponni rice, Basmati rice, Sambar rice, Curd rice, Lemon rice, Tamarind rice, Tomato rice, Coconut rice, Vegetable biryani, Chicken biryani, Mutton biryani, Pulao, Khichdi, South Indian meals, Vegetarian thali, Non-vegetarian thali
+Sambar, Rasam, Kootu, Poriyal, Avial, Coconut chutney, Tomato chutney, Peanut chutney, Chicken curry, Chicken 65, Chicken Chettinad, Butter chicken, Chicken tikka, Fish curry, Fish fry, Mutton curry, Egg curry, Paneer butter masala, Chana masala, Dal, Rajma, Kurma, Potato masala, Keerai, Raita
+Roti, Naan, Paratha, Parotta, Kothu parotta, Murukku, Mixture, Sundal, Samosa, Pakora, Bajji, Laddu, Jalebi, Gulab jamun, Mysore pak, Kesari, Payasam
+Filter coffee, Chai, Milk tea, Buttermilk, Lassi, Tender coconut water, Badam milk
+Chicken, Turkey, Beef, Pork, Lamb, Goat, Fish, Shrimp, Eggs, Tofu, Tempeh, Paneer, Milk, Cheese, Yogurt, Greek yogurt, Cottage cheese, Curd, Cream, Butter, Ghee
+Pizza, Pasta, Burger, Sandwich, Wrap, Burrito, Taco, Salad, Grilled chicken, Steak, Sushi, Ramen, Noodles, Fried rice, Dumplings, Stir-fry, Shawarma, Falafel, Hummus, Kebab, Soup, Breakfast bowl, Smoothie bowl
+Oatmeal, Cereal, Pancakes, Waffles, Toast, Omelet, Bagel, Avocado toast, Breakfast sandwich
+Water, Coffee, Tea, Fruit juice, Smoothie, Protein shake, Energy drink, Soft drink, Sports drink, Beer, Wine
+Chips, Cookies, Chocolate, Ice cream, Cake, Pastry, Nuts, Protein bar, Granola bar, Whey protein, Plant protein, Mass gainer, Meal replacement powder

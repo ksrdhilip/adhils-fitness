@@ -1,0 +1,2 @@
+{"schemaVersion":"1.0","requestId":"fixture-pack-1","mealEntryId":"entry-pack-1","mealName":"Protein shake",
+ "items":[{"name":"Protein shake","estimatedGrams":330},{"name":"Banana","quantity":{"amount":1,"unit":"piece","size":"medium"}}]}
