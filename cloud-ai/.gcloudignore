@@ -1,0 +1,7 @@
+*
+!app/
+!app/**
+!Dockerfile
+!.dockerignore
+!requirements.lock
+**/__pycache__/**

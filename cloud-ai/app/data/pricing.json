@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-31.1",
+  "source": "https://ai.google.dev/gemini-api/docs/pricing (standard paid tier)",
+  "verified_on": "2026-12-31",
+  "unit": "microdollars per 1,000,000 tokens",
+  "models": {
+    "gemini-helium": [
+      {"from": "2026-12-18", "input": 1500000, "cached_input": 75000, "output": 7500000}
+    ],
+    "gemini-3.8-flash": [
+      {"from": "2026-12-01", "input": 750000, "cached_input": 75000, "output": 3750000},
+      {"from": "2027-01-01", "input": 1500000, "cached_input": 150000, "output": 7500000}
+    ]
+  }
+}

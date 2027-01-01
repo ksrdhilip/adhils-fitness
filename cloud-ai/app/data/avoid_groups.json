@@ -1,0 +1,13 @@
+{
+  "peanut": {"asked": ["peanut", "groundnut", "verkadalai", "kadalai", "moongphali"], "foods": ["peanut", "groundnut", "verkadalai", "moongphali", "chikki", "satay"]},
+  "nuts": {"asked": ["nut", "tree nut", "cashew", "almond", "walnut", "pistachio"], "foods": ["nut", "cashew", "almond", "walnut", "pistachio", "pista", "badam", "kaju", "hazelnut", "pecan", "macadamia", "praline", "marzipan", "korma", "kurma", "trail mix", "granola"]},
+  "dairy": {"asked": ["dairy", "milk", "lactose", "curd", "yogurt", "yoghurt", "cheese", "paneer", "butter", "ghee", "whey", "casein"], "foods": ["dairy", "milk", "curd", "yogurt", "yoghurt", "dahi", "thayir", "cheese", "paneer", "butter", "ghee", "cream", "buttermilk", "mor", "moru", "lassi", "raita", "whey", "casein", "khoa", "kheer", "payasam", "makhani", "kulfi", "ice cream", "gulab jamun", "rasgulla", "rasmalai", "mysore pak", "filter coffee", "chai", "latte", "custard"]},
+  "shellfish": {"asked": ["shellfish", "seafood", "prawn", "shrimp", "crab", "crustacean", "lobster"], "foods": ["shellfish", "seafood", "prawn", "shrimp", "crab", "lobster", "eral", "nandu", "squid", "mussel", "clam", "oyster", "scallop"]},
+  "fish": {"asked": ["fish", "seafood"], "foods": ["fish", "seafood", "meen", "salmon", "tuna", "sardine", "anchovy", "mackerel", "cod", "tilapia", "pomfret", "kingfish", "seer", "trout"]},
+  "egg": {"asked": ["egg", "muttai"], "foods": ["egg", "muttai", "omelette", "omelet", "mayonnaise", "mayo", "frittata", "meringue"]},
+  "gluten": {"asked": ["gluten", "wheat", "celiac", "coeliac"], "foods": ["gluten", "wheat", "atta", "maida", "chapati", "chapathi", "roti", "phulka", "naan", "parotta", "porotta", "paratha", "poori", "puri", "kulcha", "upma", "uppuma", "rava", "sooji", "semolina", "kesari", "bread", "toast", "pasta", "noodle", "biscuit", "cookie", "cake", "samosa", "bun", "wrap", "tortilla", "couscous", "bulgur", "barley", "rye", "cracker", "sandwich", "burger", "pizza", "oat", "asafoetida", "hing"]},
+  "soy": {"asked": ["soy", "soya"], "foods": ["soy", "soya", "tofu", "tempeh", "edamame", "miso"]},
+  "sesame": {"asked": ["sesame", "til", "ellu"], "foods": ["sesame", "til", "ellu", "gingelly", "tahini", "hummus"]},
+  "mustard": {"asked": ["mustard"], "foods": ["mustard", "kadugu"]},
+  "meat": {"asked": ["meat", "non veg", "nonveg"], "foods": ["meat", "chicken", "mutton", "lamb", "goat", "beef", "pork", "bacon", "ham", "turkey", "duck", "kozhi", "keema", "sausage", "liver", "salami"]}
+}

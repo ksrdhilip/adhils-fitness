@@ -1,0 +1,54 @@
+# Filled in by deploy.sh. Request-based billing, scales to zero, never more than one instance.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ${SERVICE}
+  annotations:
+    run.googleapis.com/ingress: all            # phones come from any network; the service checks device tokens itself
+spec:
+  template:
+    metadata:
+      name: ${SERVICE}-${TAG}
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/cpu-throttling: "true"       # request-based billing
+        run.googleapis.com/startup-cpu-boost: "true"
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      serviceAccountName: ${SERVICE}-run@${PROJECT_ID}.iam.gserviceaccount.com
+      containerConcurrency: 4
+      timeoutSeconds: 90
+      containers:
+        - image: ${IMAGE}
+          ports: [{containerPort: 8080}]
+          resources:
+            limits: {cpu: "1", memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /health}
+            periodSeconds: 2
+            failureThreshold: 20
+          env:
+            - {name: APP_ENV, value: production}
+            - {name: GOOGLE_CLOUD_PROJECT, value: "${PROJECT_ID}"}
+            - {name: BUDGET_STORE, value: firestore}
+            - {name: GEMINI_PRIMARY_MODEL, value: gemini-helium}
+            - {name: GEMINI_PAID_TIER_CONFIRMED, value: "${PAID_TIER_CONFIRMED}"}
+            - {name: AI_MONTHLY_BUDGET_USD, value: "5.00"}
+            - {name: AI_WARNING_THRESHOLD_PERCENT, value: "80"}
+            - {name: AI_SECOND_WARNING_PERCENT, value: "90"}
+            - {name: AI_COST_RESERVE_USD, value: "0.25"}
+            - {name: AI_BUDGET_ENFORCEMENT, value: "true"}
+            - {name: BUDGET_TIMEZONE, value: America/Los_Angeles}
+            - {name: DEVICE_TOKENS_FILE, value: /secrets/devices/devices.json}
+            - name: GEMINI_API_KEY
+              valueFrom: {secretKeyRef: {name: ai-gemini-api-key, key: latest}}
+          volumeMounts:
+            - {name: devices, mountPath: /secrets/devices, readOnly: true}
+      volumes:
+        - name: devices
+          secret:
+            secretName: ai-device-tokens
+            items: [{key: latest, path: devices.json}]
+  traffic:
+    - {percent: 100, latestRevision: true}
