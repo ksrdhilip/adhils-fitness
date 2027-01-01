@@ -1,0 +1,38 @@
+[
+    {
+        "packId": "nutrition-core",
+        "version": "1.0.0",
+        "title": "Everyday foods, ingredients and recipe templates",
+        "fileName": "nutrition-core.db",
+        "sha256": "ba00009ec19c5be665f4d56072081b92e750dcf10e4b53cea6067b7a85280acf",
+        "sizeBytes": 11137024,
+        "foodCount": 9566,
+        "schemaVersion": 1,
+        "license": "CC0 1.0 Universal (public domain); Project-authored",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov. Original recipe estimates calculated from USDA FoodData Central ingredients."
+    },
+    {
+        "packId": "nutrition-extended",
+        "version": "1.0.0",
+        "title": "More USDA records: branded, baby, baked and meat cuts",
+        "fileName": "nutrition-extended-1.0.0.db",
+        "sha256": "df896870604bf0e39d609519e03a42428e6d459b48a562b8f809d4d37ae4c033",
+        "sizeBytes": 4165632,
+        "foodCount": 3873,
+        "schemaVersion": 1,
+        "license": "CC0 1.0 Universal (public domain)",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov."
+    },
+    {
+        "packId": "nutrition-restaurants",
+        "version": "1.0.0",
+        "title": "US chain and restaurant items (USDA, 2018 or older)",
+        "fileName": "nutrition-restaurants-1.0.0.db",
+        "sha256": "f4ccf6ba0b66c33a9372315e7b8950788396ea1ebe758fdd0196cac5c27c6765",
+        "sizeBytes": 524288,
+        "foodCount": 417,
+        "schemaVersion": 1,
+        "license": "CC0 1.0 Universal (public domain)",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov."
+    }
+]
