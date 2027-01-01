@@ -115,6 +115,8 @@ private fun AppContent(vm: FitnessViewModel, store: ProfileStore, state: AppStat
         back()
     }
 
+    PairingDialog(vm) { navigateTo("settings") }
+
     // Keep screen awake while workout is started/active or camera is open
     val isWorkoutActive = state.active != null || route == "active" || route.startsWith("camera")
     DisposableEffect(isWorkoutActive) {
