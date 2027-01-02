@@ -4,6 +4,100 @@ Personal fitness app for Android and iPhone. Shared Kotlin/Compose UI, private s
 
 Download the Samsung APK and checksum from [GitHub Releases](https://github.com/ksrdhilip/adhils-fitness/releases). Sign in to the account with access to this private repository. Release notes describe tested behavior and remaining device validation.
 
+## Quick start
+
+You can use the app without an account, a server or AI. Steps 1 and 2 are enough for workouts, food, water, sleep and the camera coach. Steps 3 and 4 add the AI assistant.
+
+### 1. Install the app
+
+**Android:** follow [Build Android](#build-android), or install the APK from the releases page above.
+
+**iPhone** (iOS 17 or later): you need a Mac with Apple silicon, Xcode, and Android Studio with its SDK, because the shared code is built with the same tools. From the project folder:
+
+```bash
+./scripts/bootstrap.sh --skip-model
+```
+```bash
+./scripts/build.sh :shared:linkDebugFrameworkIosArm64 :shared:linkDebugFrameworkIosSimulatorArm64
+```
+```bash
+xcodebuild -create-xcframework \
+  -framework shared/build/bin/iosArm64/debugFramework/shared.framework \
+  -framework shared/build/bin/iosSimulatorArm64/debugFramework/shared.framework \
+  -output shared/build/XCFrameworks/debug/shared.xcframework
+```
+```bash
+open iosApp/iosApp.xcodeproj
+```
+
+In Xcode, open the `iosApp` target's **Signing & Capabilities**, choose your own team and change the bundle identifier to one of yours. Then pick your iPhone or a simulator and press **Run**. To build again after changing the shared code, delete `shared/build/XCFrameworks/debug/shared.xcframework` first and repeat the last three steps. Apps signed with a free Apple account stop opening after 7 days; run them from Xcode again and your data stays.
+
+### 2. Set up your profile
+
+Open the app and answer the questions about your goal, body and equipment. Then log something on **Today**, or start the suggested workout. Everything is saved on the phone first and works offline.
+
+### 3. Run the home backend (optional)
+
+The home backend runs on your own computer. It passes AI requests to Google Gemini and stores anything you choose to sync. These steps are for macOS and have been used with Python 3.12.
+
+1. Install its Python packages. Some are large, and InsightFace may need Xcode's command line tools to build.
+
+   ```bash
+   python3.12 -m venv .venv_faceswap
+   ```
+   ```bash
+   .venv_faceswap/bin/pip install -r backend/requirements.txt
+   ```
+
+2. Create a `.env` file with a random access key. This leaves an existing `.env` alone.
+
+   ```bash
+   [ -e .env ] || (umask 077; printf 'BACKEND_SECRET_KEY=%s\n' "$(openssl rand -hex 32)" > .env)
+   ```
+
+   Git ignores this file. Keep a safe copy of the key: stored photos and synced records can't be read without it.
+
+3. For AI, open `.env` in a text editor and add a line `GEMINI_API_KEY=` followed by your own key from Google AI Studio. Google may charge for its use.
+
+4. Start the backend. Replace `YOUR_COMPUTER_ADDRESS` with your computer's address on your home network, shown in its network settings.
+
+   ```bash
+   BACKEND_HOST=YOUR_COMPUTER_ADDRESS ./scripts/run_backend.sh
+   ```
+
+   The first start may download a face model for the optional picture feature. Leave the window open and the computer awake. Use a trusted network only, and don't forward the port from your router.
+
+5. In a second window, check that it answers:
+
+   ```bash
+   curl http://YOUR_COMPUTER_ADDRESS:8000/health
+   ```
+
+   `Unauthorized` is the right answer here: the backend is running and wants its key. `Backend secret is not configured` means the key is missing or shorter than 32 characters.
+
+### 4. Connect the app and turn on AI (optional)
+
+**iPhone on the same network:** run this on the Mac, from the project folder:
+
+```bash
+swift scripts/pairing_code.swift
+```
+
+Scan the code with the Camera app, open the link, check the address and tap **Connect**. Allow local network access if iOS asks. The code contains your access key, so don't share it, and clear the window afterwards.
+
+**Android, or without the code:** in **Settings → Home server**, enter the address and the key, then tap **Test & Connect**. An Android phone needs an HTTPS address. See [Local backend](docs/backend-and-media.md#local-backend) for that and for emulator addresses.
+
+**Home server** now says "Connected". AI stays off until you allow it, separately for each use, in **Settings → AI assistant**:
+
+- **AI assistant for questions and plans** is for the coach. Ask it something in **Workout → Coach**.
+- **Analyse food photos** is for calorie estimates. Then use **Food photo** on **Today** or **Nutrition**. Estimates can be wrong, and you can edit or undo them.
+
+What you allow goes through your backend to Google Gemini. With the **AI service address** empty, the app uses the home backend for AI, so this works only while the phone can reach it. AI meal ideas and nutrition label photos aren't available through the home backend.
+
+**AI away from home** needs a separate service that you deploy and pay for in your own Google Cloud account. This repository has the code but no running service. Start with [cloud-ai/README.md](cloud-ai/README.md).
+
+**Sync** is separate from AI and off by default. Choose what to copy under **Settings → Personal sync**.
+
 ## What this preview implements
 
 - Separate profiles: preferences, exclusions, workouts, measurements, routines, chats, progression, and unfinished workouts.
